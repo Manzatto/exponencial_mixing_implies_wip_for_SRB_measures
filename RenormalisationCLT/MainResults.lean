@@ -1,0 +1,119 @@
+import RenormalisationCLT.MainTheoremsHigherOrder
+import RenormalisationCLT.MainTheoremsCorollaryBReal
+import RenormalisationCLT.MainTheoremCRiemannian
+import RenormalisationCLT.ZeroStartPaths
+
+/-! The three main results in the order of the manuscript. -/
+
+open Bundle Filter MeasureTheory Set Topology
+open scoped ContDiff Manifold
+
+noncomputable section
+
+namespace RenormalisationCLT
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [Nontrivial E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
+  [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
+  [IsRiemannianManifold I M] [CompactSpace M] [ConnectedSpace M] [MeasurableSpace M] [BorelSpace M]
+
+/-- (EM) at regularity order `α`. A finite chart cover specifies the norm. -/
+def ExponentiallyMixing (α : ℝ) (T : M → M) (μ : Measure M) : Prop :=
+  ∃ C : Manifold.CompactChartCover I M, C.ExpMixingReal α T μ
+
+/-- The CLT with the Green–Kubo variance. -/
+def SatisfiesCLT (T : M → M) (μ : Measure M) [IsProbabilityMeasure μ] (f : M → ℝ) : Prop :=
+  Tendsto (fun n : ℕ => law μ (fun x => birkhoffSum T f n x / Real.sqrt n)) atTop
+    (𝓝 (gaussian (greenKubo T μ f)))
+
+/-- The WIP with the Green–Kubo variance. -/
+def SatisfiesWIP (T : M → M) (μ : Measure M) [IsProbabilityMeasure μ] (f : M → ℝ) : Prop :=
+  ∃ P : ProbabilityMeasure ZeroStartPath,
+    IsBrownianLawZeroStart (Real.sqrt (greenKubo T μ f)) (P : Measure ZeroStartPath) ∧
+    Tendsto (fun n : ℕ => law μ (polygonalZeroStart T f n)) atTop (𝓝 P)
+
+/-- Asymptotic independence of the past and future polygonal paths of length `m`. -/
+def AsymptoticallyIndependent (T : M ≃ₘ^1⟮I, I⟯ M) (μ : Measure M)
+    [IsProbabilityMeasure μ] (f : M → ℝ) : Prop :=
+  let W := polygonalZeroStart T f
+  let P (m : ℕ) := (law μ (W m) : Measure ZeroStartPath)
+  Tendsto (fun m : ℕ => dBLProdSumSeparate
+    (μ.map (fun x => (W m ((T.symm : M → M)^[m] x), W m x)))
+    ((P m).prod (P m))) atTop (𝓝 0)
+
+private theorem continuous_of_realRegular {α : ℝ} (hα : 0 < α) {f : M → ℝ}
+    (hf : IsRealRegularObservable I α f) : Continuous f := by
+  unfold IsRealRegularObservable at hf
+  split at hf
+  · exact isHolder_continuous hα hf
+  · rename_i h
+    exact (hf.contMDiff I 𝓘(ℝ) (k := 1) (by simpa using le_of_not_gt h)).continuous
+
+/-- **Theorem A.** Exponentially mixing SRB measures satisfy the CLT and the WIP.
+Variance zero is equivalent to being an `L²` coboundary, and some smooth observable
+has strictly positive variance. -/
+theorem Theorem_A {β : ℝ} (T : M ≃ₘ^1⟮I, I⟯ M) (hβ : 0 < β)
+    (hT : Pesin.IsContMDiffReal I I (1 + β) T)
+    (hInv : Pesin.IsContMDiffReal I I (1 + β) T.symm)
+    (μ : Measure M) [IsProbabilityMeasure μ] (hμ : MeasurePreserving T μ μ)
+    (hSRB : Pesin.IsSRB I (min 1 β) T.toHomeomorph μ)
+    {α : ℝ} (hα : 0 < α) (hMix : ExponentiallyMixing I α T μ)
+    (f : M → ℝ) (hf : IsRealRegularObservable I α f) (hf₀ : ∫ x, f x ∂μ = 0) :
+    (Summable (fun i : ℕ => |∫ x, f x * f (T^[i] x) ∂μ|) ∧
+      0 ≤ greenKubo T μ f ∧ SatisfiesCLT T μ f) ∧
+    SatisfiesWIP T μ f ∧
+    ((greenKubo T μ f = 0 ↔ ∃ g : M → ℝ, MemLp g 2 μ ∧ f =ᵐ[μ] fun x => g x - g (T x)) ∧
+      ∃ f₀ : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ f₀ ∧ ∫ x, f₀ x ∂μ = 0 ∧ 0 < greenKubo T μ f₀) := by
+  obtain ⟨C, hC⟩ := hMix
+  have hSRB' : Pesin.IsSRB I (min 1 ((1 + β) - 1)) T.toHomeomorph μ := by
+    rwa [add_sub_cancel_left]
+  obtain ⟨hObs, hPositive⟩ :=
+    Theorem_A_Riemannian_of_real_orders I T (lt_add_of_pos_right 1 hβ) hT hInv μ hμ hSRB' C hα hC
+  obtain ⟨hCLT, hWIP, hCoboundary⟩ := hObs α hα f hf hf₀
+  exact ⟨hCLT, (wip_zeroStart_iff T μ f T.continuous (continuous_of_realRegular I hα hf)).mpr hWIP,
+    hCoboundary, hPositive⟩
+
+/-- **Corollary B.** An exponentially mixing invariant probability absolutely continuous
+with respect to Riemannian volume is SRB. Its centred Hölder observables satisfy the CLT
+and the WIP, and some smooth centred observable has strictly positive variance. -/
+theorem Theorem_B {β : ℝ} (T : M ≃ₘ^1⟮I, I⟯ M) (hβ : 0 < β)
+    (hT : Pesin.IsContMDiffReal I I (1 + β) T)
+    (hInv : Pesin.IsContMDiffReal I I (1 + β) T.symm)
+    (μ : Measure M) [IsProbabilityMeasure μ] (hμ : MeasurePreserving T μ μ)
+    (hAC : μ ≪ Manifold.riemannianVolume I)
+    {α : ℝ} (hα : 0 < α) (hMix : ExponentiallyMixing I α T μ) :
+    Pesin.IsSRB I (min 1 β) T.toHomeomorph μ ∧
+    (∀ b ∈ Ioc (0 : ℝ) 1, ∀ f : M → ℝ, IsHolder b f → ∫ x, f x ∂μ = 0 →
+      SatisfiesCLT T μ f ∧ SatisfiesWIP T μ f) ∧
+    ∃ f₀ : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ f₀ ∧ ∫ x, f₀ x ∂μ = 0 ∧ 0 < greenKubo T μ f₀ := by
+  obtain ⟨C, hC⟩ := hMix
+  obtain ⟨hSRB, hObs, hPositive⟩ :=
+    Corollary_B_Riemannian_of_real_orders I T (lt_add_of_pos_right 1 hβ) hT hInv μ hμ hAC C hα hC
+  refine ⟨by simpa only [add_sub_cancel_left] using hSRB, ?_, hPositive⟩
+  intro b hb f hf hf₀
+  obtain ⟨hCLT, hWIP⟩ := hObs b hb f hf hf₀
+  exact ⟨hCLT, (wip_zeroStart_iff T μ f T.continuous (isHolder_continuous hb.1 hf)).mpr hWIP⟩
+
+/-- **Theorem C.** For an exponentially mixing invariant probability, the WIP is equivalent
+to asymptotic independence of the past and future paths. Either condition gives the CLT. -/
+theorem Theorem_C (T : M ≃ₘ^1⟮I, I⟯ M)
+    (μ : Measure M) [IsProbabilityMeasure μ] (hμ : MeasurePreserving T μ μ)
+    {α : ℝ} (hα : 0 < α) (hMix : ExponentiallyMixing I α T μ)
+    (f : M → ℝ) (hf : IsRealRegularObservable I α f) (hf₀ : ∫ x, f x ∂μ = 0) :
+    (AsymptoticallyIndependent I T μ f ↔ SatisfiesWIP T μ f) ∧
+    (AsymptoticallyIndependent I T μ f → SatisfiesCLT T μ f) := by
+  obtain ⟨C, hC⟩ := hMix
+  have hCont := continuous_of_realRegular I hα hf
+  let W := polygonalZeroStart T f
+  have hMetric := tendsto_dBLProdSumSeparate_iff
+    (fun m => μ.map (fun x => (W m ((T.symm : M → M)^[m] x), W m x)))
+    (fun m => (μ.map (W m)).prod (μ.map (W m)))
+  have hAI := hMetric.trans (asymptoticIndependence_zeroStart_iff T.toHomeomorph μ f hCont)
+  have hWIP := wip_zeroStart_iff T μ f T.continuous hCont
+  obtain ⟨hEquiv, hCLT⟩ := Theorem_C_Riemannian I T μ hμ C hα hC f hf hf₀
+  exact ⟨hAI.trans (hEquiv.trans hWIP.symm), fun h => hCLT (hAI.mp h)⟩
+
+end RenormalisationCLT

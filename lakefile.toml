@@ -1,0 +1,21 @@
+name = "RenormalisationCLT"
+version = "0.1.0"
+defaultTargets = ["RenormalisationCLT"]
+# The project uses Lean's legacy import visibility with Mathlib.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+# Keep the existing theorem signatures, including their section instances.
+weak.linter.unusedSectionVars = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "RenormalisationCLT"
+
+[[lean_lib]]
+name = "ErgodicTheory"
