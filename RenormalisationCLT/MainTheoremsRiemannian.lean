@@ -10,7 +10,7 @@ import RenormalisationCLT.Section2Interpolation
 
 The statement of the paper: `M` is a compact Riemannian manifold (Mathlib's `IsRiemannianManifold`:
 the distance is the Riemannian distance), `T` is a `C^{1+β}` diffeomorphism, `μ` is an SRB measure
-in the sense of Definition 1.1 (`Pesin.IsSRB`), and `(T, μ)` satisfies (EM) for `C^α`
+in the sense of Definition 1.2 (`Pesin.IsSRB`), and `(T, μ)` satisfies (EM) for `C^α`
 observables.  The abstract hypotheses `ManifoldModel` and `SRBMeasure` are discharged by
 `Manifold.riemannianManifoldModel` and by the bridge `Pesin.nonempty_srbMeasure` (Pesin theory and
 Maldonado's construction, Section 4).

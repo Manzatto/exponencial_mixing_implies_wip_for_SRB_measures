@@ -26,7 +26,7 @@ Main results:
 * `symm_iterate_leafParam` : the backward orbit of a leaf point, read in the charts;
 * `exists_backward_rate` : with tempered Lipschitz bounds on the charts (`ε < γ`), every leaf
   point approaches the base orbit backward exponentially (`range leafParam ⊆ W^u(x)`);
-* `dist_symm_iterate_leafParam_le` : the backward contraction (4.2) on the time-0 local disc.
+* `dist_symm_iterate_leafParam_le` : the backward contraction (31) on the time-0 local disc.
 -/
 
 noncomputable section

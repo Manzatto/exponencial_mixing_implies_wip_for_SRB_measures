@@ -13,7 +13,7 @@ Organisation of the proof.  Instead of the conditional measure `μ_G` of the pap
 sub-probability `∫_{G} μ_W dζ(W)`, see `Section5.core_independence`, which contains Steps 3–5 in
 an abstract form (a measure `μ` disintegrated over pieces by a Markov kernel).  The deletion of the
 first `b` increments of the future path (Step 2) is done with the polygonal path of a modified
-observable on the skew product `M × ℕ` (`Section5.futureCut`), so that the estimate (5) of
+observable on the skew product `M × ℕ` (`Section5.futureCut`), so that the estimate (6) of
 `dist_polygonal_le` applies directly.
 -/
 
@@ -410,7 +410,7 @@ lemma dist_past_le_of_close (S : Standing M) (m : ℕ) (y z : M) {A ρ : ℝ} (h
           (summable_geometric_of_lt_one hρ0 hρ1)
     _ = A * (1 - ρ)⁻¹ := by rw [tsum_geometric_of_lt_one hρ0 hρ1]
 
-/-- The backward contraction (4.2) on a piece through a point of `𝒫_τ` gives the hypothesis of
+/-- The backward contraction (31) on a piece through a point of `𝒫_τ` gives the hypothesis of
 `dist_past_le_of_close`. -/
 lemma dist_past_le_of_pesin (S : Standing M) (D : PesinData S.T S.μ) {τ : ℝ} (hτ : 0 < τ)
     {x₀ y z : M} (hx₀ : x₀ ∈ D.P τ) (hy : y ∈ D.Wu x₀ (D.ξ τ)) (hz : z ∈ D.Wu x₀ (D.ξ τ))

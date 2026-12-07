@@ -173,7 +173,7 @@ def greenKubo {M : Type*} [MeasurableSpace M] (T : M → M) (μ : Measure M) (u 
 /-! ## Standing hypotheses (Section 2.1) -/
 
 /-- The data `(T, μ)` of (H2)–(H3): a homeomorphism `T` of the compact metric space `M`,
-`L`-Lipschitz with `L ≥ 2` (equation (2.1)), preserving a Borel probability `μ` which satisfies
+`L`-Lipschitz with `L ≥ 2` (Section 2.1), preserving a Borel probability `μ` which satisfies
 (EM) with constants `0 < α ≤ 1`, `C₀` and `c > 0`. -/
 structure EMSystem (M : Type*) [MetricSpace M] [CompactSpace M] [MeasurableSpace M]
     [BorelSpace M] where
@@ -261,7 +261,7 @@ structure PesinData (T : M ≃ₜ M) (μ : Measure M) where
   C : ℝ → ℝ
   lam : ℝ
   lam_pos : 0 < lam
-  /-- (iii) the backward contraction (4.2). -/
+  /-- (iii) the backward contraction (31). -/
   backward : ∀ τ, 0 < τ → ∀ x ∈ P τ, ∀ y ∈ Wu x (ξ τ), ∀ i : ℕ,
     dist (T.symm^[i] x) (T.symm^[i] y) ≤ C τ * Real.exp (-lam * i / 2)
 
@@ -287,9 +287,9 @@ structure PiecesData (T : M ≃ₜ M) (μ : Measure M) (D : PesinData T μ)
   cond : @Kernel Ξ M mΞ _
   cond_isMarkov : @IsMarkovKernel Ξ M mΞ _ cond
   cond_piece : ∀ w, ∀ᵐ y ∂(cond w), y ∈ piece w
-  /-- (iii) the disintegration (4.4) -/
+  /-- (iii) the disintegration (33) -/
   disint : ∀ E, MeasurableSet E → μ (E ∩ K) = @lintegral Ξ mΞ ζ (fun w => cond w E)
-  /-- Proposition 5.8: the couplings in (34). -/
+  /-- Proposition 5.8: the couplings in (35). -/
   coupling : ∀ᵐ p ∂(@Measure.prod Ξ Ξ mΞ mΞ ζ ζ), ∃ Q : Measure (M × M),
     IsProbabilityMeasure Q ∧ Q.map Prod.fst = cond p.1 ∧ Q.map Prod.snd = cond p.2 ∧
     Q {z | ∀ i : ℕ, ⌊q * m⌋₊ ≤ i → i ≤ m →

@@ -198,7 +198,7 @@ theorem polygonal_one (n : ℕ) (x : M) :
     birkhoffSum_eq_sum]
 
 /-- The polygonal path of a bounded function differs from the polygonal path of another
-function on the same grid by at most the grid maximum (the argument of equation (5)). -/
+function on the same interpolation times by at most the maximum at those times (equation (6)). -/
 theorem dist_polygonal_le (n : ℕ) (x y : M) (v : M → ℝ) :
     dist (polygonal T u n x) (polygonal T v n y) ≤
       (Finset.range (n + 1)).sup' Finset.nonempty_range_add_one
@@ -224,7 +224,7 @@ theorem dist_polygonal_le (n : ℕ) (x y : M) (v : M → ℝ) :
   exact abs_sum_clamp_le (fun i => u (T^[i] x) - v (T^[i] y)) n (by positivity)
     (mul_le_of_le_one_right (Nat.cast_nonneg n) ht1)
 
-/-- Equation (5). -/
+/-- Equation (6). -/
 theorem polygonal_dist_eq_max (n : ℕ) (hn : 1 ≤ n) (x y : M) :
     dist (polygonal T u n x) (polygonal T u n y) =
       (Finset.range (n + 1)).sup' Finset.nonempty_range_add_one

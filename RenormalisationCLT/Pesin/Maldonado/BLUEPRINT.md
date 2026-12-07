@@ -5,8 +5,7 @@ Formal blueprint of the part of the proof that uses
 * Amadeus Maldonado, *Exponential mixing implies Bernoulli for SRB measures*, arXiv:2504.04044v2
   (the "source"; references below use the **LaTeX labels** of `EMBSRBv2.tex`, with the paper's
   numbering where the paper cites it), and
-* the paper `main_new.tex`, Section 5.2: Theorem 5.6 (= source Lemma 5.2), Proposition 5.7,
-  Proposition 5.8.
+* the paper `main_new.tex`, Section 5.2: Theorem 5.6 (= source Lemma 5.2), and Proposition 5.7.
 
 The build target is `RenormalisationCLT.Pesin.Maldonado.All`. The chart estimates,
 the SRB density formula, the good-box construction, the fake center-stable
@@ -37,9 +36,9 @@ leaf parametrizations and of the disks on the compact Pesin blocks.
 | `Lemma52IntrinsicWhole.lean` | Exact measurable fibers with Pesin anchors and intrinsic diameter bounds |
 | `Lemma52Subordinate.lean` | Intrinsic path connectedness and neighborhoods in the whole plaques |
 | `Lemma52AnyEpsilon.lean` | Maldonado’s qualitative estimate for every positive tolerance, with the exact intermediate time and whole subordinate plaques |
-| `Coupling.lean` | `exists_coupling_of_matched` (**proved**), the core of the proof of Proposition 5.8 |
+| `Coupling.lean` | `exists_coupling_of_matched` (**proved**), the core of the proof of Proposition 5.7 |
 | `Bridge.lean` | (e) Props. 4.7/4.8 (`piecesData_of_lemma52`), `exists_srbMeasure_of_pesinData`, `Pesin.exists_srbMeasure` |
-| `WholePiecesCouplings.lean` | Props. 5.7–5.8 for the same exact measurable partition, using its whole connected pieces |
+| `WholePiecesCouplings.lean` | Theorem 5.6 with exponential widths and Proposition 5.7 for every pair of plaque labels |
 | `Proofs/UnstableHolonomyGlobalPartition.lean` | Absolutely continuous conditionals on a subordinate unstable partition for an absolutely continuous ambient probability |
 
 ## Bridge to Theorem A
@@ -56,35 +55,24 @@ from `Proofs/UnstableHolonomyGoodBoxesExistence.lean` supply the local
 disintegrations, and `Proofs/UnstableHolonomyGlobalPartition.lean` glues
 them into one subordinate partition on a set of full measure.
 
-### Parameter choices in `exists_srbMeasure_of_pesinData` (proof of Proposition 5.7)
+### Parameters for Proposition 6.1
 
-The choices are those of the paper:
+The geometric bridge uses the effective partition at the same time `m` as the past
+and future paths. The matched sets are the preimages of the target cells under
+`T^[⌊εm⌋]`. The exponential construction takes `δ = ε^(100^100)`,
+`a = β₀/(2(4d+2))`, and `ξ_k = exp(-ak)`. The threshold for `ε` ensures
+`δ + 2√δ < a`. For each `ε`, the threshold for `m` ensures that the partition
+is available and that each piece lies in an intrinsic unstable ball of radius
+`(|Θ|+1)(|Λ|+1)ξ_{⌊εm⌋}`.
 
-* `β₀ = c`, the (EM) rate, which is also the Lipschitz rate by `emBound_one_of_emBound`;
-* `b = β₀/(4d+2)`;
-* `q₀ = min(1/2, δ₁, ε₁, b/3)`, where `δ₁` comes from (a13) and `ε₁` from (d2). With this,
-  `δ + 2√δ ≤ 3q < b`, using `√δ = q^N ≤ q` for `N = 100^{100}`;
-* `ε = q²`, `δ = ε^N`, `a = (δ + 2√δ + b)/2`, `ξ_k = e^{-ak}`;
-* `n = ⌊m/q⌋ ≥ m` and `n' = ⌊q²n⌋ ≤ ⌊qm⌋`;
-* `ω(q) = 3q²`, `c_q = δ`, `C_q = C_B`;
-* `r_{q,m} = (|Θ|+1)(|Λ|+1) ξ_{n'}`;
-* `m₀(q)` is chosen so that `n > n₀` and `(|Λ|+1)ξ_{n'} ≤ ρ₀`.
+### Coupling in Proposition 5.7
 
-The pieces lie in `G`, a measurable conull set on which `L x` is the unstable leaf. Then (U2) and
-(a13) give `piece ⊆ W^u_{r_{q,m}}(x)`, the intrinsic ball, for every `x` in the piece.
-
-### The coupling in Proposition 5.8
-
-The paper uses non-atomicity to cut subsets of mass exactly `μ(B_j)/(1+ε)`.
-`exists_coupling_of_matched` instead takes
-`Q = ∑_j a_j · μ_W[|A_j] ⊗ μ_{W'}[|A_j] + R⁻¹ · ρ ⊗ ρ'`, where:
-
-* `A_j = T^{-n'}B_j`;
-* `a_j = μ(B_j)/(1+ε)`;
-* `ρ, ρ'` are the remainders, each of mass `R = 1 - ∑ a_j`.
-
-The estimate is the same, `Q(bad) ≤ 1 - ∑ a_j ≤ 3ε/(1+ε) ≤ ω(q)`, and **no non-atomicity is
-needed**.
+Both the manuscript and `exists_coupling_of_matched` combine the products of
+the normalized conditional restrictions on matched sets with the normalized
+product of the two residual measures. The formal construction uses the
+stronger comparisons in `Lemma52Data`, which give failure probability at
+most `3ε`. The public statement `couple_effective_pieces_same_time` gives
+the manuscript's lower bound `1 - 224√ε` for the good event.
 
 ## Modelling conventions (read before proving)
 

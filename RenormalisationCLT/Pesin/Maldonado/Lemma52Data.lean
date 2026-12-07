@@ -57,7 +57,7 @@ structure Lemma52Data {T : M ≃ₜ M} {μ : Measure M} {lam δ : ℝ}
   /-- (B1), `μ_W(T^{-n'} B_j) ≤ (1+ε) μ(B_j)` -/
   equi_upper : ∀ w, ∀ j ∈ J' w,
     cond w ((⇑T)^[⌊ε * n⌋₊] ⁻¹' B j) ≤ ENNReal.ofReal (1 + ε) * μ (B j)
-  /-- sharp (B2), equation (31) of the paper -/
+  /-- sharp (B2), equation (32) of the paper -/
   sharp : ∀ j ∈ J, ∀ y ∈ B j, ∀ y' ∈ B j, ∀ k ≤ n,
     dist ((⇑T)^[k] y) ((⇑T)^[k] y') ≤ CB * Real.exp (-(δ * n))
 

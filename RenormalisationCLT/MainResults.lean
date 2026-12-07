@@ -116,4 +116,53 @@ theorem Theorem_C (T : M ≃ₘ^1⟮I, I⟯ M)
   obtain ⟨hEquiv, hCLT⟩ := Theorem_C_Riemannian I T μ hμ C hα hC f hf hf₀
   exact ⟨hAI.trans (hEquiv.trans hWIP.symm), fun h => hCLT (hAI.mp h)⟩
 
+private theorem norm_polygonal_eq_running_max {X : Type*} (T : X → X) (f : X → ℝ)
+    (n : ℕ) (hn : 1 ≤ n) (x : X) :
+    ‖polygonal T f n x‖ =
+      (Finset.range (n + 1)).sup' Finset.nonempty_range_add_one
+        (fun k => |birkhoffSum T f k x|) / Real.sqrt n := by
+  have hzero : polygonal T (fun _ => 0) n x = 0 := by
+    ext t
+    simp [polygonal_apply]
+  have hsum (k : ℕ) : birkhoffSum T (fun _ => (0 : ℝ)) k x = 0 := by
+    simp [birkhoffSum_eq_sum]
+  refine le_antisymm ?_ ?_
+  · simpa only [hzero, dist_zero_right, hsum, sub_zero] using
+      dist_polygonal_le T f n x x (fun _ => 0)
+  · have hsqrt : 0 < Real.sqrt n := Real.sqrt_pos.mpr (by exact_mod_cast hn)
+    rw [div_le_iff₀ hsqrt]
+    refine Finset.sup'_le _ _ fun k hk => ?_
+    have hkn : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+    have h := dist_ev_le (polygonal T f n x) (polygonal T (fun _ => 0) n x) ((k : ℝ) / n)
+    rw [polygonal_grid T f n k hkn x, polygonal_grid T (fun _ => 0) n k hkn x,
+      hsum, zero_div, Real.dist_eq, sub_zero, abs_div, abs_of_pos hsqrt,
+      div_le_iff₀ hsqrt, hzero, dist_zero_right] at h
+    exact h
+
+/-- The WIP implies convergence in law of the normalized running maximum to the
+uniform norm of the Brownian limit. -/
+theorem SatisfiesWIP.tendsto_law_running_max {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] {T : X → X} {μ : Measure X} [IsProbabilityMeasure μ]
+    {f : X → ℝ} (hWIP : SatisfiesWIP T μ f) (hT : Continuous T) (hf : Continuous f) :
+    ∃ P : ProbabilityMeasure ZeroStartPath,
+      IsBrownianLawZeroStart (Real.sqrt (greenKubo T μ f)) (P : Measure ZeroStartPath) ∧
+      Tendsto (fun n : ℕ => law μ (fun x =>
+        (Finset.range (n + 1)).sup' Finset.nonempty_range_add_one
+          (fun k => |birkhoffSum T f k x|) / Real.sqrt n))
+        atTop (𝓝 (P.map fun w : ZeroStartPath => ‖w.val‖)) := by
+  obtain ⟨P, hP, hConv⟩ := hWIP
+  let pathNorm : ZeroStartPath → ℝ := fun w => ‖w.val‖
+  have hNorm : Continuous pathNorm := continuous_norm.comp continuous_subtype_val
+  refine ⟨P, hP, (ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
+    _ _ hConv hNorm).congr' ?_⟩
+  filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
+  have hPoly : Continuous (polygonalZeroStart T f n) :=
+    (continuous_polygonal T f hT hf n).subtype_mk _
+  apply ProbabilityMeasure.toMeasure_injective
+  rw [ProbabilityMeasure.toMeasure_map, law_val, Measure.map_map hNorm.measurable hPoly.measurable,
+    law_val]
+  congr 1
+  funext x
+  exact norm_polygonal_eq_running_max T f n hn x
+
 end RenormalisationCLT

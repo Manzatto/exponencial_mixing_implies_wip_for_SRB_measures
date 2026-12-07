@@ -37,7 +37,7 @@ theorem fixed_isCompact_closure (S : Standing M) : IsCompact (closure (range S.P
   convert (Corollary_4_5 S).1 using 1
   ext ν; simp
 
-/-- The diagonal extraction (6.2): a subsequence along which all the laws `ℙ_{⌊n_l/2^r⌋}`
+/-- The diagonal extraction (21): a subsequence along which all the laws `ℙ_{⌊n_l/2^r⌋}`
 converge.  It is obtained at once from the compactness of a countable product of compact
 metrizable sets. -/
 theorem fixed_diagonal (S : Standing M) (n : ℕ → ℕ) :

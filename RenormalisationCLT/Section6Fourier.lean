@@ -3,7 +3,7 @@ import RenormalisationCLT.Cited
 /-!
 # Section 4.4: the renormalisation map and the Fourier-based metric
 
-Equation (27), the invariance of `𝓜_v` under `ℛ`, and Lemma 4.9.
+Equation (28), the invariance of `𝓜_v` under `ℛ`, and Lemma 4.9.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology Set
@@ -16,7 +16,7 @@ namespace RenormalisationCLT
 theorem fourier_measurable_renorm_fun :
     Measurable (fun p : ℝ × ℝ => (p.1 + p.2) / Real.sqrt 2) := by fun_prop
 
-/-- Equation (27). -/
+/-- Equation (28). -/
 theorem charFun_renorm (ν : Measure ℝ) [IsProbabilityMeasure ν] (s : ℝ) :
     charFun (renorm ν) s = charFun ν (s / Real.sqrt 2) ^ 2 := by
   have h : (fun p : ℝ × ℝ => (p.1 + p.2) / Real.sqrt 2) =

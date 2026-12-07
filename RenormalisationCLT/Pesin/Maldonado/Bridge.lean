@@ -2,18 +2,9 @@ import RenormalisationCLT.Pesin.Maldonado.Lemma52
 import RenormalisationCLT.Pesin.Maldonado.Coupling
 import RenormalisationCLT.Pesin.Unstable.PesinTheorem
 
-/-!
-# (e) Propositions 5.7 and 5.8 of the paper, and the bridge theorem
-
-The construction uses the geometric results of the preceding sections and `pesin_unstable`.
-
-* `piecesData_of_lemma52` — Proposition 5.7 (i)–(iii) and the proof of
-  Proposition 5.8 (the couplings, via `exists_coupling_of_matched`), for one `(q, m)`.
-* `Pesin.exists_srbMeasure` gives the abstract SRB input from the geometric data, with the
-  parameter choices of the proof of Proposition 5.7: `ε = q²`, `n = ⌊m/q⌋`, `n' = ⌊εn⌋`,
-  `ξ_k = e^{-ak}`, `ω(q) = 3q²`, `c_q = δ = ε^{100^{100}}`, `C_q = C_B`.
-
--/
+/-! The effective Maldonado partition supplies the geometric input for asymptotic
+independence. The SRB bridge uses the partition at time `m` and starts its coupling
+window at `⌊εm⌋`, as in Proposition 5.7 and Section 6 of the manuscript. -/
 
 open Set Filter Topology Manifold MeasureTheory ProbabilityTheory Bundle Metric
 open scoped ContDiff ENNReal
@@ -60,7 +51,7 @@ theorem measure_compl_le_of_lt {X : Type*} [MeasurableSpace X] {μ : Measure X}
   · calc (1 : ℝ≥0∞) ≤ ENNReal.ofReal (3 * ε) := ENNReal.one_le_ofReal.2 (by linarith)
       _ ≤ _ := le_self_add
 
-/-- The mass estimate in the proof of Proposition 5.8:
+/-- The mass estimate for the stronger conditional comparisons in the formalization:
 `1 - S/(1+ε) ≤ 3ε` when `S ≥ μ(X ∩ Y)` and `μ X, μ Y > 1 - ε`. -/
 theorem mass_bound {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 4) {x y s : ℝ≥0∞}
     (hx : ENNReal.ofReal (1 - ε) < x) (hy : ENNReal.ofReal (1 - ε) < y) (hs : x + y ≤ s + 1) :
@@ -84,25 +75,22 @@ theorem mass_bound {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 4) {x y s : �
   have h6 : 3 * ε / (1 + ε) ≤ 3 * ε := div_le_self (by linarith) (by linarith)
   linarith
 
-/-! ## Propositions 5.7 and 5.8 for one pair `(q, m)` -/
+/-! ## Matched couplings for one pair `(q, m)` -/
 
-/-- The matched couplings in Proposition 5.8 depend on the conditional
-masses and time bounds of the effective lemma. -/
-theorem conditional_couplings_of_lemma52 {M : Type u} [MetricSpace M] [MeasurableSpace M] [BorelSpace M]
+/-- Matched couplings for every pair of plaque indices and a prescribed time interval. -/
+theorem conditional_couplings_of_lemma52_pointwise {M : Type u} [MetricSpace M] [MeasurableSpace M] [BorelSpace M]
     {T : M ≃ₜ M} {μ : Measure M} [IsProbabilityMeasure μ] {lam δ : ℝ}
-    {du ds : ℕ} {C : LyapunovCharts T μ lam δ du ds} {τ Λ CB : ℝ} {ξ : ℕ → ℝ} {q : ℝ}
-    (hq : 0 < q) (hq1 : q ≤ 1 / 2) {m n : ℕ} (Dn : Lemma52Data C τ (q ^ 2) Λ CB ξ n)
-    (hδ : 0 ≤ δ) (hCB : 0 ≤ CB) (hmn : m ≤ n) (hn' : ⌊q ^ 2 * n⌋₊ ≤ ⌊q * m⌋₊) :
-    letI := Dn.mΞ
-    ∀ᵐ p ∂(Dn.ζ.prod Dn.ζ), ∃ Q : Measure (M × M),
-      IsProbabilityMeasure Q ∧ Q.map Prod.fst = Dn.cond p.1 ∧ Q.map Prod.snd = Dn.cond p.2 ∧
-      Q {z | ∀ i : ℕ, ⌊q * m⌋₊ ≤ i → i ≤ m →
-          dist (T^[i] z.1) (T^[i] z.2) ≤ CB * Real.exp (-δ * m)}ᶜ ≤ ENNReal.ofReal (3 * q ^ 2) := by
+    {du ds : ℕ} {C : LyapunovCharts T μ lam δ du ds} {τ Λ CB : ℝ} {ξ : ℕ → ℝ} {ε : ℝ}
+    (hε : 0 ≤ ε) (hε₁ : ε ≤ 1 / 4) {k₀ m n : ℕ} (Dn : Lemma52Data C τ ε Λ CB ξ n)
+    (hδ : 0 ≤ δ) (hCB : 0 ≤ CB) (hmn : m ≤ n) (hn' : ⌊ε * n⌋₊ ≤ k₀)
+    (w w' : Dn.Ξ) :
+    ∃ Q : Measure (M × M),
+      IsProbabilityMeasure Q ∧ Q.map Prod.fst = Dn.cond w ∧ Q.map Prod.snd = Dn.cond w' ∧
+      Q {z | ∀ i : ℕ, k₀ ≤ i → i ≤ m →
+          dist (T^[i] z.1) (T^[i] z.2) ≤ CB * Real.exp (-δ * m)}ᶜ ≤ ENNReal.ofReal (3 * ε) := by
     let _ := Dn.mΞ
     have := Dn.cond_isMarkov
-    refine Eventually.of_forall fun p => ?_
-    obtain ⟨w, w'⟩ := p
-    set n' := ⌊q ^ 2 * (n : ℝ)⌋₊ with hn'def
+    set n' := ⌊ε * (n : ℝ)⌋₊ with hn'def
     have hTm : Measurable (⇑T)^[n'] := (T.continuous.iterate n').measurable
     set A : ℕ → Set M := fun j => (⇑T)^[n'] ⁻¹' Dn.B j with hA
     set J := Dn.J' w ∩ Dn.J' w' with hJ
@@ -110,7 +98,7 @@ theorem conditional_couplings_of_lemma52 {M : Type u} [MetricSpace M] [Measurabl
     have hAm : ∀ j, MeasurableSet (A j) := fun j => hTm (Dn.measurableSet_B j)
     have hAd : (J : Set ℕ).PairwiseDisjoint A := fun j hj k hk hjk =>
       (Dn.B_disjoint (hJsub hj) (hJsub hk) hjk).preimage _
-    set a : ℕ → ℝ≥0∞ := fun j => μ (Dn.B j) / ENNReal.ofReal (1 + q ^ 2) with ha
+    set a : ℕ → ℝ≥0∞ := fun j => μ (Dn.B j) / ENNReal.ofReal (1 + ε) with ha
     have hle : ∀ v, ∀ j ∈ Dn.J' v, a j ≤ Dn.cond v (A j) := fun v j hj =>
       ENNReal.div_le_of_le_mul (by rw [mul_comm]; exact Dn.equi_lower v j hj)
     obtain ⟨Q, hQ, hfst, hsnd, hbad⟩ := exists_coupling_of_matched (Dn.cond w) (Dn.cond w') J A A
@@ -130,7 +118,7 @@ theorem conditional_couplings_of_lemma52 {M : Type u} [MetricSpace M] [Measurabl
       refine key.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hCB)
       have : (m : ℝ) ≤ n := by exact_mod_cast hmn
       nlinarith
-    · -- the mass of the complement is at most `3ε = ω(q)`
+    · -- the mass of the complement is at most `3ε`
       set X := ⋃ j ∈ Dn.J' w, Dn.B j
       set Y := ⋃ j ∈ Dn.J' w', Dn.B j
       have hYm : MeasurableSet Y := Finset.measurableSet_biUnion _ fun j _ => Dn.measurableSet_B j
@@ -145,23 +133,34 @@ theorem conditional_couplings_of_lemma52 {M : Type u} [MetricSpace M] [Measurabl
             hyj hyk
         subst hjk
         exact mem_biUnion (Finset.mem_inter.2 ⟨hj, hk⟩) hyj
-      have hsum : ∑ j ∈ J, a j = μ (⋃ j ∈ J, Dn.B j) / ENNReal.ofReal (1 + q ^ 2) := by
-        show ∑ j ∈ J, μ (Dn.B j) / ENNReal.ofReal (1 + q ^ 2) = _
+      have hsum : ∑ j ∈ J, a j = μ (⋃ j ∈ J, Dn.B j) / ENNReal.ofReal (1 + ε) := by
+        show ∑ j ∈ J, μ (Dn.B j) / ENNReal.ofReal (1 + ε) = _
         simp only [div_eq_mul_inv]
         rw [← Finset.sum_mul, measure_biUnion_finset
           (fun j hj k hk hjk => Dn.B_disjoint (hJsub hj) (hJsub hk) hjk)
           (fun j _ => Dn.measurableSet_B j)]
       rw [hsum]
-      refine mass_bound (sq_nonneg q) (by nlinarith) (Dn.cover w) (Dn.cover w') ?_
+      refine mass_bound hε hε₁ (Dn.cover w) (Dn.cover w') ?_
       calc μ X + μ Y = μ (X ∪ Y) + μ (X ∩ Y) := (measure_union_add_inter X hYm).symm
         _ ≤ 1 + μ (⋃ j ∈ J, Dn.B j) := add_le_add prob_le_one (measure_mono hXY)
         _ = _ := add_comm _ _
 
-/-- **Propositions 5.7 and 5.8 for one `(q, m)`**, from the data of the effective Lemma 5.2 at
-time `n ≥ m` with `ε = q²` and `n' = ⌊q² n⌋ ≤ ⌊q m⌋`, given that the pieces lie in the intrinsic
-balls `Wu x rr` (which `exists_srbMeasure'` derives from (U2) and
-`localUnstable_subset_leafBall`).  Proposition 5.7 (i)–(iii) are (U1) and the disintegration;
-the couplings are those of Proposition 5.8. -/
+/-- Almost-everywhere formulation of the matched couplings for a rescaled time window. -/
+theorem conditional_couplings_of_lemma52 {M : Type u} [MetricSpace M] [MeasurableSpace M] [BorelSpace M]
+    {T : M ≃ₜ M} {μ : Measure M} [IsProbabilityMeasure μ] {lam δ : ℝ}
+    {du ds : ℕ} {C : LyapunovCharts T μ lam δ du ds} {τ Λ CB : ℝ} {ξ : ℕ → ℝ} {q : ℝ}
+    (hq : 0 < q) (hq1 : q ≤ 1 / 2) {m n : ℕ} (Dn : Lemma52Data C τ (q ^ 2) Λ CB ξ n)
+    (hδ : 0 ≤ δ) (hCB : 0 ≤ CB) (hmn : m ≤ n) (hn' : ⌊q ^ 2 * n⌋₊ ≤ ⌊q * m⌋₊) :
+    letI := Dn.mΞ
+    ∀ᵐ p ∂(Dn.ζ.prod Dn.ζ), ∃ Q : Measure (M × M),
+      IsProbabilityMeasure Q ∧ Q.map Prod.fst = Dn.cond p.1 ∧ Q.map Prod.snd = Dn.cond p.2 ∧
+      Q {z | ∀ i : ℕ, ⌊q * m⌋₊ ≤ i → i ≤ m →
+          dist (T^[i] z.1) (T^[i] z.2) ≤ CB * Real.exp (-δ * m)}ᶜ ≤ ENNReal.ofReal (3 * q ^ 2) := by
+  let _ := Dn.mΞ
+  exact Eventually.of_forall fun (w, w') =>
+    conditional_couplings_of_lemma52_pointwise (sq_nonneg q) (by nlinarith) Dn hδ hCB hmn hn' w w'
+
+/-- Rescaled-time assembly of the SRB input when every piece lies in the corresponding intrinsic balls. -/
 def piecesData_of_lemma52 {M : Type u} [MetricSpace M] [MeasurableSpace M] [BorelSpace M]
     {T : M ≃ₜ M} {μ : Measure M} [IsProbabilityMeasure μ] (P : PesinData T μ) {lam δ : ℝ}
     {du ds : ℕ} {C : LyapunovCharts T μ lam δ du ds} {τ Λ CB : ℝ} {ξ : ℕ → ℝ} {q : ℝ}
@@ -184,6 +183,33 @@ def piecesData_of_lemma52 {M : Type u} [MetricSpace M] [MeasurableSpace M] [Bore
   disint := Dn.disint
   coupling := conditional_couplings_of_lemma52 hq hq1 Dn hδ hCB hmn hn'
 
+/-- The SRB input at the same time as the effective partition, with the stronger
+failure bound of the formal conditional mass estimates. -/
+def piecesData_at_effective_time {M : Type u} [MetricSpace M] [MeasurableSpace M] [BorelSpace M]
+    {T : M ≃ₜ M} {μ : Measure M} [IsProbabilityMeasure μ] (P : PesinData T μ) {lam δ : ℝ}
+    {du ds : ℕ} {C : LyapunovCharts T μ lam δ du ds} {τ Λ CB : ℝ} {ξ : ℕ → ℝ} {ε : ℝ}
+    (hε : 0 ≤ ε) (hε₁ : ε ≤ 1 / 4) {n : ℕ} (Dn : Lemma52Data C τ ε Λ CB ξ n)
+    (hδ : 0 ≤ δ) (hCB : 0 ≤ CB) (rr : ℝ)
+    (hsub : ∀ w, ∀ x ∈ Dn.piece w, Dn.piece w ⊆ P.Wu x rr) :
+    PiecesData T μ P (3 * ε) ε rr CB δ n where
+  Ξ := Dn.Ξ
+  mΞ := Dn.mΞ
+  K := Dn.K
+  K_meas := Dn.measurableSet_K
+  K_large := measure_compl_le_of_lt Dn.measurableSet_K hε Dn.measure_K
+  piece := Dn.piece
+  piece_disjoint := Dn.piece_disjoint
+  piece_sub := hsub
+  ζ := Dn.ζ
+  cond := Dn.cond
+  cond_isMarkov := Dn.cond_isMarkov
+  cond_piece := Dn.cond_piece
+  disint := Dn.disint
+  coupling := by
+    let _ := Dn.mΞ
+    exact Eventually.of_forall fun (w, w') =>
+      conditional_couplings_of_lemma52_pointwise hε hε₁ Dn hδ hCB le_rfl le_rfl w w'
+
 /-! ## The bridge -/
 
 variable
@@ -198,7 +224,7 @@ variable
 
 attribute [local irreducible] bigN deltaOf
 
-/-- **Propositions 5.7–5.8 and non-atomicity, for given Pesin data.**  If `L` is an a.e. family
+/-- **The SRB input and non-atomicity, for given Pesin data.**  If `L` is an a.e. family
 of unstable leaves and `D : PesinData` has `D.Wu x r = W^u_r(x)` (intrinsic balls of `L x`), then
 `D` extends to an `SRBMeasure` (this is the `hpieces` step of `Pesin.exists_srbMeasure`). -/
 theorem exists_srbMeasure_of_pesinData {β : ℝ} (T : C1PlusHolderDiffeo I M β) (μ : Measure M)
@@ -232,75 +258,61 @@ theorem exists_srbMeasure_of_pesinData {β : ℝ} (T : C1PlusHolderDiffeo I M β
   obtain ⟨ε₁, hε₁, h52⟩ := maldonado_lemma52_effective T μ hμ herg hSRB c C₁ hc hEM1 lam hlam
   set b : ℝ := c / (4 * Module.finrank ℝ E + 2) with hb
   have hbpos : 0 < b := div_pos hc (by positivity)
-  set q₀ : ℝ := min (1 / 2) (min δ₁ (min ε₁ (b / 3))) with hq₀
-  have hq₀pos : 0 < q₀ := lt_min (by norm_num) (lt_min hδ₁ (lt_min hε₁ (by positivity)))
-  have hq₀half : q₀ ≤ 1 / 2 := min_le_left _ _
-  -- the construction for one `q`
+  let q₀ := min (1 / 4 : ℝ) (min δ₁ (min ε₁ (min (b / 6) ((b / 6) ^ 2))))
+  have hbSix : 0 < b / 6 := by positivity
+  have hq₀pos : 0 < q₀ := lt_min (by norm_num)
+    (lt_min hδ₁ (lt_min hε₁ (lt_min hbSix (sq_pos_of_pos hbSix))))
+  have hq₀quarter : q₀ ≤ 1 / 4 := min_le_left _ _
   have perQ : ∀ q : ℝ, ∃ (r : ℕ → ℝ) (m₀ : ℕ) (Cq cq : ℝ), (∀ m, 0 < r m) ∧
       (0 < q → q < q₀ → Tendsto r atTop (𝓝 0) ∧ 0 < cq ∧
-        ∀ m, m₀ ≤ m → Nonempty (PiecesData T.toHomeomorph μ PD (3 * q ^ 2) q (r m) Cq cq m)) := by
+        ∀ m, m₀ ≤ m → Nonempty (PiecesData T.toHomeomorph μ PD (3 * q) q (r m) Cq cq m)) := by
     intro q
     by_cases hq : 0 < q ∧ q < q₀
     swap
     · exact ⟨fun _ => 1, 0, 0, 0, fun _ => one_pos, fun h1 h2 => absurd ⟨h1, h2⟩ hq⟩
     obtain ⟨hq0, hqq⟩ := hq
-    have hq1 : q < 1 / 2 := lt_of_lt_of_le hqq hq₀half
-    have hqδ : q < δ₁ := lt_of_lt_of_le hqq ((min_le_right _ _).trans (min_le_left _ _))
-    have hqε : q < ε₁ := lt_of_lt_of_le hqq
-      ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-    have hqb : q < b / 3 := lt_of_lt_of_le hqq
-      ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
-    -- `ε = q²`, `δ = ε^N`, `√δ = q^N`
-    set δ := deltaOf (q ^ 2) with hδ
-    have hN : bigN ≠ 0 := bigN_pos.ne'
-    have hqN0 : 0 ≤ q ^ bigN := pow_nonneg hq0.le _
-    have hqN : q ^ bigN ≤ q := pow_le_of_le_one hq0.le (by linarith) hN
-    have hqN1 : q ^ bigN ≤ 1 := pow_le_one₀ hq0.le (by linarith)
-    have hδeq : δ = (q ^ bigN) ^ 2 := by
-      rw [hδ, deltaOf, ← pow_mul, ← pow_mul, mul_comm]
-    have hsqrt : Real.sqrt δ = q ^ bigN := by rw [hδeq, Real.sqrt_sq hqN0]
-    have hδpos : 0 < δ := deltaOf_pos (sq_pos_of_pos hq0)
+    have hq1 : q ≤ 1 / 4 := hqq.le.trans hq₀quarter
+    have hqRest : q < min δ₁ (min ε₁ (min (b / 6) ((b / 6) ^ 2))) :=
+      hqq.trans_le (min_le_right _ _)
+    have hqδ := hqRest.trans_le (min_le_left _ _)
+    have hqε := (hqRest.trans_le (min_le_right _ _)).trans_le (min_le_left _ _)
+    have hqb := (hqRest.trans_le (min_le_right _ _)).trans_le (min_le_right _ _)
+    let δ := deltaOf q
+    have hδpos : 0 < δ := deltaOf_pos hq0
     have hδle : δ ≤ q := by
-      rw [hδeq]
-      exact (pow_le_of_le_one hqN0 hqN1 (by decide : (2 : ℕ) ≠ 0)).trans hqN
-    set s := δ + 2 * Real.sqrt δ with hs
-    have hsb : s < b := by rw [hs, hsqrt]; linarith
-    set a := (s + b) / 2 with ha
-    have hsa : s < a := by linarith
-    have hab : a < b := by linarith
-    have hapos : 0 < a := by
-      have : 0 ≤ s := by rw [hs, hsqrt]; positivity
+      change deltaOf q ≤ q
+      rw [deltaOf]
+      exact pow_le_of_le_one hq0.le (by linarith) bigN_pos.ne'
+    have hsqrt : Real.sqrt δ ≤ b / 6 := by
+      calc
+        _ ≤ Real.sqrt ((b / 6) ^ 2) := Real.sqrt_le_sqrt
+          (hδle.trans (hqb.le.trans (min_le_right _ _)))
+        _ = _ := Real.sqrt_sq (by positivity)
+    let a := b / 2
+    have hapos : 0 < a := by positivity
+    have hab : a < b := by dsimp [a]; linarith
+    have hsa : δ + 2 * Real.sqrt δ < a := by
+      have hδb := hδle.trans_lt (hqb.trans_le (min_le_left _ _))
+      dsimp [a]
       linarith
-    set ξ : ℕ → ℝ := fun k => Real.exp (-(a * k)) with hξ
+    let ξ (k : ℕ) := Real.exp (-(a * k))
     obtain ⟨du, ds, C, hAffine, _, τ, Λ, CB, hτ, hCB, n₀, hdata⟩ :=
-      h52 (q ^ 2) ⟨by positivity, by nlinarith⟩ ξ (fun k => Real.exp_pos _)
-        (smallO_exp hab) (smallO_exp hsa) G hGm hG0
-    obtain ⟨Θ, ρ₀, hρ₀, hball⟩ := hbr δ ⟨hδpos, lt_of_le_of_lt hδle hqδ⟩ du ds C hAffine τ hτ
-    -- the times `n = ⌊m/q⌋`, `n' = ⌊q² n⌋`
-    set nn : ℕ → ℕ := fun m => ⌊(m : ℝ) / q⌋₊ with hnn
-    set n' : ℕ → ℕ := fun m => ⌊q ^ 2 * (nn m : ℝ)⌋₊ with hn'
-    have hnn_t : Tendsto nn atTop atTop :=
-      tendsto_nat_floor_atTop.comp (tendsto_natCast_atTop_atTop.atTop_div_const hq0)
+      h52 q ⟨hq0, hqε⟩ ξ (fun _ => Real.exp_pos _) (smallO_exp hab) (smallO_exp hsa) G hGm hG0
+    obtain ⟨Θ, ρ₀, hρ₀, hball⟩ := hbr δ ⟨hδpos, hδle.trans_lt hqδ⟩ du ds C hAffine τ hτ
+    let n' (m : ℕ) := ⌊q * (m : ℝ)⌋₊
     have hn'_t : Tendsto n' atTop atTop :=
-      tendsto_nat_floor_atTop.comp
-        ((tendsto_natCast_atTop_atTop.comp hnn_t).const_mul_atTop (by positivity))
-    have hmn : ∀ m, m ≤ nn m := fun m => Nat.le_floor
-      (le_div_self (Nat.cast_nonneg _) hq0 (by linarith))
-    have hn'le : ∀ m, n' m ≤ ⌊q * m⌋₊ := fun m => Nat.floor_le_floor (by
-      calc q ^ 2 * (nn m : ℝ) ≤ q ^ 2 * ((m : ℝ) / q) :=
-            mul_le_mul_of_nonneg_left (Nat.floor_le (by positivity)) (by positivity)
-        _ = q * m := by field_simp)
+      tendsto_nat_floor_atTop.comp (tendsto_natCast_atTop_atTop.const_mul_atTop hq0)
     set ρ : ℕ → ℝ := fun m => (|Λ| + 1) * ξ (n' m) with hρ
     have hρ_t : Tendsto ρ atTop (𝓝 0) := by
       simpa using (tendsto_exp_neg_mul_nat hapos hn'_t).const_mul (|Λ| + 1)
     have hρpos : ∀ m, 0 < ρ m := fun m => by positivity
     obtain ⟨m₀, hm₀⟩ := eventually_atTop.1
-      ((hnn_t.eventually_gt_atTop n₀).and (hρ_t.eventually (Iic_mem_nhds hρ₀)))
+      ((eventually_gt_atTop n₀).and (hρ_t.eventually (Iic_mem_nhds hρ₀)))
     refine ⟨fun m => (|Θ| + 1) * ρ m, m₀, CB, δ, fun m => by positivity,
       fun _ _ => ⟨?_, hδpos, fun m hm => ?_⟩⟩
     · simpa using hρ_t.const_mul (|Θ| + 1)
-    · obtain ⟨Dn, hK⟩ := hdata (nn m) (hm₀ m hm).1
-      refine ⟨piecesData_of_lemma52 PD hq0 hq1.le Dn hδpos.le hCB (hmn m) (hn'le m) _ ?_⟩
+    · obtain ⟨Dn, hK⟩ := hdata m (hm₀ m hm).1
+      refine ⟨piecesData_at_effective_time PD hq0.le hq1 Dn hδpos.le hCB _ ?_⟩
       intro w x hx
       rw [hPD]
       have hsubρ : Dn.piece w ⊆ C.localUnstable (Dn.center w) (ρ m) :=
@@ -312,18 +324,18 @@ theorem exists_srbMeasure_of_pesinData {β : ℝ} (T : C1PlusHolderDiffeo I M β
       exact mul_le_mul_of_nonneg_right
         ((le_abs_self Θ).trans (le_add_of_nonneg_right zero_le_one)) (hρpos m).le
   choose r m₀ Cq cq hrpos hrest using perQ
-  have hω : Tendsto (fun q : ℝ => 3 * q ^ 2) (𝓝[>] 0) (𝓝 0) := by
-    have : Tendsto (fun q : ℝ => 3 * q ^ 2) (𝓝 0) (𝓝 (3 * 0 ^ 2)) :=
-      ((continuous_pow 2).const_mul 3).tendsto 0
+  have hω : Tendsto (fun q : ℝ => 3 * q) (𝓝[>] 0) (𝓝 0) := by
+    have : Tendsto (fun q : ℝ => 3 * q) (𝓝 0) (𝓝 (3 * 0)) :=
+      (continuous_id.const_mul (3 : ℝ)).tendsto 0
     simpa using this.mono_left nhdsWithin_le_nhds
   let S0 : SRBInput T.toHomeomorph μ :=
     { pesin := PD
       q₀ := q₀
       q₀_pos := hq₀pos
-      q₀_lt_one := lt_of_le_of_lt hq₀half (by norm_num)
-      «ω» := fun q => 3 * q ^ 2
+      q₀_lt_one := lt_of_le_of_lt hq₀quarter (by norm_num)
+      «ω» := fun q => 3 * q
       ω_pos := fun q hq _ => by positivity
-      ω_lt_one := fun q hq hq' => by nlinarith
+      ω_lt_one := fun q _ hq' => by linarith [hq'.trans_le hq₀quarter]
       ω_tendsto := hω
       r := r
       r_pos := hrpos
@@ -339,7 +351,7 @@ theorem exists_srbMeasure_of_pesinData {β : ℝ} (T : C1PlusHolderDiffeo I M β
     rfl⟩
 
 /-- An exponentially mixing Riemannian SRB measure supplies the Pesin data and matched
-couplings of Propositions 5.7 and 5.8, with the intrinsic balls of its unstable leaves. -/
+couplings of Proposition 5.7, with the intrinsic balls of its unstable leaves. -/
 theorem _root_.RenormalisationCLT.Pesin.exists_srbMeasure {β : ℝ} (T : C1PlusHolderDiffeo I M β) (μ : Measure M)
     [IsProbabilityMeasure μ] (hμ : MeasurePreserving T μ μ) (hSRB : IsSRB I β T.toHomeomorph μ)
     (α : ℝ) (hα : 0 < α) (hα1 : α ≤ 1) (hEM : ExpMixing α T μ) :

@@ -76,7 +76,7 @@ instances, not the norm of `E`. This was checked: `‖v‖ = ‖(v : E)‖` is n
   * (iii) (4.2) holds with `e^{-lam i/2}`.
 
   Ergodicity is assumed: in the paper μ is mixing, and λ needs constant exponents.
-* **Definitions 1.1 and 5.5**:
+* **Definitions 1.2 and 5.5**:
   * `MeasurablePartition M` is a countable generating family of measurable sets, with
     `atom x = {y | same membership pattern}`. These are exactly Rokhlin's measurable partitions
     (mod 0). A partition of a full-measure set reduces to this by adding the complement as one atom.

@@ -36,6 +36,7 @@ open RenormalisationCLT
 #print axioms Theorem_A
 #print axioms Theorem_B
 #print axioms Theorem_C
+#print axioms SatisfiesWIP.tendsto_law_running_max
 #print axioms ErgodicTheory.tendsto_birkhoffAverage_ae_integral
 #print axioms Billingsley_Theorem_3_4
 #print axioms Billingsley_Theorem_3_5
@@ -149,6 +150,9 @@ open RenormalisationCLT
 #print axioms Pesin.Maldonado.IsGoodBoxFamily.isPathConnected_preimage_plaque
 #print axioms Pesin.Maldonado.conditional_couplings_of_lemma52
 #print axioms Pesin.Maldonado.exists_connected_pieces_and_couplings
+#print axioms Pesin.Maldonado.maldonado_effective_exponential_pieces
+#print axioms Pesin.Maldonado.couple_effective_pieces_same_time
+#print axioms Pesin.Maldonado.piecesData_at_effective_time
 #print axioms Pesin.Maldonado.exists_fakeCSFoliation
 #print axioms Pesin.Maldonado.maldonado_lemma51
 #print axioms Pesin.Maldonado.SRBDensityAux.exists_backwardLogJac_holder_on_pesinSets

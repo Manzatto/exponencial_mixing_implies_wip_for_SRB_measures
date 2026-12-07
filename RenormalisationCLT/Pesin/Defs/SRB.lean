@@ -5,7 +5,7 @@ import RenormalisationCLT.Pesin.Oseledets.Spectrum
 import Mathlib.Probability.Kernel.Disintegration.Integral
 
 /-!
-# Measurable partitions, conditional measures and SRB measures (Definitions 1.1 and 5.5)
+# Measurable partitions, conditional measures and SRB measures (Definitions 1.2 and 5.5)
 
 * `MeasurablePartition M` : a measurable partition in the sense of Rokhlin, presented by a
   countable family of measurable sets `gen n` generating it: the element (atom) containing `x` is
@@ -25,7 +25,7 @@ import Mathlib.Probability.Kernel.Disintegration.Integral
   `L x` parametrises `W^u(x)`, `atom x ⊆ W^u(x)`, and `atom x` contains an intrinsic neighbourhood
   of `x` in `W^u(x)`.
 
-* `IsSRB I T μ` : Definition 1.1, in the "for some subordinate partition" form: `μ` has a
+* `IsSRB I T μ` : Definition 1.2, in the "for some subordinate partition" form: `μ` has a
   positive exponent, and for some family of unstable leaves and some subordinate partition,
   `μ_{W(x)} ≪ m^u_x` for μ-a.e. `x`.  (By Ledrappier–Young this does not depend on the
   partition; that fact is not used.)
@@ -139,7 +139,7 @@ def IsSubordinate {β : ℝ} (T : M ≃ₜ M) (μ : Measure M) (L : M → Immers
 
 variable [BorelSpace M] [CompactSpace M] [ConnectedSpace M]
 
-/-- **Definition 1.1** (SRB measure), "for some subordinate partition" form: `μ` has a positive
+/-- **Definition 1.2** (SRB measure), "for some subordinate partition" form: `μ` has a positive
 Lyapunov exponent, and for some family `L` of unstable leaves and some measurable partition `P`
 subordinate to the unstable manifolds, the conditional measures satisfy `μ_{W(x)} ≪ m^u_x` for
 μ-a.e. `x`.  The Hölder exponent `β` of the leaves is that of `T`. -/
