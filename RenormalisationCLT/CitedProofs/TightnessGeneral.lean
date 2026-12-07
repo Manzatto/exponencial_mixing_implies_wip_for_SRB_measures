@@ -131,10 +131,10 @@ private theorem tight_of_linear_increment_bound (P : ℕ → Measure PathSpace) 
   rw [← ENNReal.ofReal_add (by positivity) (by positivity), add_halves]
   exact hδε.le
 
-/-- **Theorem 6.4** of the manuscript. It is stated for the path laws and
+/-- **Theorem 4.4** of the manuscript. It is stated for the path laws and
 allows tight initial values, any `κ ≥ 0`, and any continuous nondecreasing
 clock in the increment bound. -/
-theorem Theorem_6_4 (P : ℕ → Measure PathSpace) (F : I → ℝ) (hF : Continuous F)
+theorem Theorem_4_4 (P : ℕ → Measure PathSpace) (F : I → ℝ) (hF : Continuous F)
     (hFmono : Monotone F) {κ θ : ℝ} (hκ : 0 ≤ κ) (hθ : 1 < θ)
     (hInit : IsTightMeasureSet (range fun n => (P n).map (fun w => w 0)))
     (hInc : ∀ n, ∀ s t : I, ∀ ε > (0 : ℝ),

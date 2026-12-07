@@ -15,7 +15,7 @@ noncomputable def backwardLogDistanceRate (T : M ≃ₜ M) (x y : M) (n : ℕ) :
   let d := dist (T.symm^[n] x) (T.symm^[n] y)
   if d = 0 then ⊥ else ((Real.log d / n : ℝ) : EReal)
 
-/-- Definition 4.3 in its logarithmic form. -/
+/-- Definition 5.3 in its logarithmic form. -/
 theorem mem_globalUnstable_iff_limsup_logDistance (T : M ≃ₜ M) (x y : M) :
     y ∈ globalUnstable T x ↔ limsup (backwardLogDistanceRate T x y) atTop < (0 : EReal) := by
   constructor

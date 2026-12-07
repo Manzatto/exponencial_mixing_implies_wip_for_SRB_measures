@@ -18,7 +18,7 @@ import RenormalisationCLT.Pesin.Maldonado.Bridge
 import RenormalisationCLT.Pesin.Maldonado.WholePiecesCouplings
 
 /-!
-# Maldonado's construction (Section 4.2 of the paper): formal blueprint
+# Maldonado's construction (Section 5.2 of the paper): formal blueprint
 
 See `BLUEPRINT.md` in this directory.
 -/

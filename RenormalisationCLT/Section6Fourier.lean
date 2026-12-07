@@ -1,9 +1,9 @@
 import RenormalisationCLT.Cited
 
 /-!
-# Section 6.4: the renormalisation map and the Fourier-based metric
+# Section 4.4: the renormalisation map and the Fourier-based metric
 
-Equation (6.4), the invariance of `𝓜_v` under `ℛ`, and Lemma 6.7.
+Equation (27), the invariance of `𝓜_v` under `ℛ`, and Lemma 4.9.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology Set
@@ -16,8 +16,8 @@ namespace RenormalisationCLT
 theorem fourier_measurable_renorm_fun :
     Measurable (fun p : ℝ × ℝ => (p.1 + p.2) / Real.sqrt 2) := by fun_prop
 
-/-- Equation (6.4). -/
-theorem eq_6_4 (ν : Measure ℝ) [IsProbabilityMeasure ν] (s : ℝ) :
+/-- Equation (27). -/
+theorem charFun_renorm (ν : Measure ℝ) [IsProbabilityMeasure ν] (s : ℝ) :
     charFun (renorm ν) s = charFun ν (s / Real.sqrt 2) ^ 2 := by
   have h : (fun p : ℝ × ℝ => (p.1 + p.2) / Real.sqrt 2) =
       (fun x : ℝ => (Real.sqrt 2)⁻¹ * x) ∘ (fun p : ℝ × ℝ => p.1 + p.2) := by
@@ -184,9 +184,9 @@ theorem fourier_norm_cexp_mul_I_taylor_two_le (y : ℝ) :
     rw [this, Complex.norm_conj]
     exact h
 
-/-! ### Lemma 6.7 -/
+/-! ### Lemma 4.9 -/
 
-/-- The pointwise bound behind Lemma 6.7 (a). -/
+/-- The pointwise bound behind Lemma 4.9 (a). -/
 theorem fourier_norm_charFun_sub_le {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν' : ν' ∈ Mset v)
     (s : ℝ) :
     ‖charFun ν s - charFun ν' s‖ ≤
@@ -240,8 +240,8 @@ theorem fourier_norm_charFun_sub_le {v : ℝ} {ν ν' : Measure ℝ} (hν : ν �
   rw [this, mul_add]
   exact (norm_sub_le _ _).trans (add_le_add a2 b2)
 
-/-- **Lemma 6.7 (a)**, including the finiteness of the supremum defining `d₃`. -/
-theorem Lemma_6_7_a {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν' : ν' ∈ Mset v) :
+/-- **Lemma 4.9 (a)**, including the finiteness of the supremum defining `d₃`. -/
+theorem Lemma_4_9_a {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν' : ν' ∈ Mset v) :
     BddAbove (range fun s : {s : ℝ // s ≠ 0} =>
       ‖charFun ν s - charFun ν' s‖ / |(s : ℝ)| ^ 3) ∧
     d3 ν ν' ≤ ((∫ x, |x| ^ 3 ∂ν) + ∫ x, |x| ^ 3 ∂ν') / 6 := by
@@ -267,10 +267,10 @@ theorem fourier_norm_charFun_sub_le_d3 {v : ℝ} {ν ν' : Measure ℝ} (hν : �
   · have hpos : 0 < |s| ^ 3 := pow_pos (abs_pos.mpr hs) 3
     rw [← div_le_iff₀ hpos]
     exact le_ciSup (f := fun s : {s : ℝ // s ≠ 0} =>
-      ‖charFun ν s - charFun ν' s‖ / |(s : ℝ)| ^ 3) (Lemma_6_7_a hν hν').1 ⟨s, hs⟩
+      ‖charFun ν s - charFun ν' s‖ / |(s : ℝ)| ^ 3) (Lemma_4_9_a hν hν').1 ⟨s, hs⟩
 
-/-- **Lemma 6.7 (b)**. -/
-theorem Lemma_6_7_b {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν' : ν' ∈ Mset v) :
+/-- **Lemma 4.9 (b)**. -/
+theorem Lemma_4_9_b {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν' : ν' ∈ Mset v) :
     d3 (renorm ν) (renorm ν') ≤ d3 ν ν' / Real.sqrt 2 := by
   have := hν.1; have := hν'.1
   have : Nonempty {s : ℝ // s ≠ 0} := ⟨⟨1, one_ne_zero⟩⟩
@@ -278,7 +278,7 @@ theorem Lemma_6_7_b {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν'
   have hs : 0 < |(s : ℝ)| ^ 3 := pow_pos (abs_pos.mpr s.2) 3
   have h2 : 0 < Real.sqrt 2 := by positivity
   have hs2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  rw [div_le_iff₀ hs, eq_6_4, eq_6_4]
+  rw [div_le_iff₀ hs, charFun_renorm, charFun_renorm]
   set a := charFun ν ((s : ℝ) / Real.sqrt 2)
   set b := charFun ν' ((s : ℝ) / Real.sqrt 2)
   have ha : ‖a‖ ≤ 1 := norm_charFun_le_one _
@@ -296,8 +296,8 @@ theorem Lemma_6_7_b {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν'
         field_simp
         rw [hs2]
 
-/-- **Lemma 6.7 (c)**. -/
-theorem Lemma_6_7_c {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν' : ν' ∈ Mset v)
+/-- **Lemma 4.9 (c)**. -/
+theorem Lemma_4_9_c {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν' : ν' ∈ Mset v)
     (h : d3 ν ν' = 0) : ν = ν' := by
   have := hν.1; have := hν'.1
   refine Measure.ext_of_charFun (funext fun s => ?_)
@@ -305,8 +305,8 @@ theorem Lemma_6_7_c {v : ℝ} {ν ν' : Measure ℝ} (hν : ν ∈ Mset v) (hν'
   rw [h, zero_mul] at this
   exact sub_eq_zero.mp (norm_le_zero_iff.mp this)
 
-/-- **Lemma 6.7 (d)**. -/
-theorem Lemma_6_7_d {v : ℝ} (hv : 0 ≤ v) :
+/-- **Lemma 4.9 (d)**. -/
+theorem Lemma_4_9_d {v : ℝ} (hv : 0 ≤ v) :
     (gaussianReal 0 v.toNNReal : Measure ℝ) ∈ Mset v ∧
     renorm (gaussianReal 0 v.toNNReal) = gaussianReal 0 v.toNNReal := by
   refine ⟨⟨inferInstance, ?_, ?_, ?_⟩, ?_⟩
@@ -319,7 +319,7 @@ theorem Lemma_6_7_d {v : ℝ} (hv : 0 ≤ v) :
     simpa [integral_id_gaussianReal, Real.coe_toNNReal _ hv] using hvar
   · have := isProbabilityMeasure_renorm (gaussianReal 0 v.toNNReal)
     refine Measure.ext_of_charFun (funext fun s => ?_)
-    rw [eq_6_4, charFun_gaussianReal, charFun_gaussianReal, ← Complex.exp_nat_mul]
+    rw [charFun_renorm, charFun_gaussianReal, charFun_gaussianReal, ← Complex.exp_nat_mul]
     congr 1
     have hs2 : (Real.sqrt 2 : ℂ) ^ 2 = 2 := by
       rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; simp

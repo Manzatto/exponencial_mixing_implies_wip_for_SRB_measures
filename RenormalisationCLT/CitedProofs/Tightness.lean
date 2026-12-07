@@ -320,7 +320,7 @@ theorem prob_compl_le (P : Measure PathSpace) (C : ℝ) (h0 : ∀ᵐ w ∂P, w 0
 
 /-- Billingsley, *Convergence of Probability Measures* (1968), Theorem 12.3, in the special case
 `κ = 4`, `θ = 2`, `F(t) = C t`, `X_n(0) = 0`. -/
-theorem Theorem_6_4_special (P : ℕ → Measure PathSpace) [∀ n, IsProbabilityMeasure (P n)] (C : ℝ)
+theorem Theorem_4_4_special (P : ℕ → Measure PathSpace) [∀ n, IsProbabilityMeasure (P n)] (C : ℝ)
     (h0 : ∀ n, ∀ᵐ w ∂(P n), w 0 = 0)
     (hinc : ∀ n, ∀ t₁ t₂ : I, ∀ t : ℝ, 0 < t →
       P n {w | t ≤ |w t₂ - w t₁|} ≤

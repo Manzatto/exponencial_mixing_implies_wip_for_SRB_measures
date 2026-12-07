@@ -38,6 +38,6 @@ theorem positive_exponent_and_variance_of_expMixing_ac (T : M ≃ₘ^1⟮I, I⟯
   refine ⟨hasPositiveExponent_of_expMixing Mdl T μ hinv hatoms hα hα1 hEM, ?_⟩
   obtain ⟨C₀, c, hc, hmix⟩ := hEM
   obtain ⟨L, hL⟩ := Manifold.exists_lipschitzWith_of_contMDiff (I := I) (J := I) T T.contMDiff
-  exact Proposition_7_3 (mkEMSystem T.toHomeomorph L hL μ hinv α C₀ c hα hα1 hc hmix) Mdl hatoms
+  exact Proposition_7_4 (mkEMSystem T.toHomeomorph L hL μ hinv α C₀ c hα hα1 hc hmix) Mdl hatoms
 
 end RenormalisationCLT

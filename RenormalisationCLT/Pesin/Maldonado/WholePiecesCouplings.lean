@@ -1,7 +1,7 @@
 import RenormalisationCLT.Pesin.Maldonado.Bridge
 import RenormalisationCLT.Pesin.Maldonado.Lemma52Subordinate
 
-/-! Propositions 4.7 and 4.8 on the same partition into whole plaques. -/
+/-! Propositions 5.7 and 5.8 on the same partition into whole plaques. -/
 
 open Bundle Filter Manifold MeasureTheory Metric ProbabilityTheory Set
 open scoped ContDiff ENNReal Topology
@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 attribute [local irreducible] bigN deltaOf
 
 set_option maxHeartbeats 650000 in
-/-- **Propositions 4.7 and 4.8.** For each small `q`, the same measurable
+/-- **Propositions 5.7 and 5.8.** For each small `q`, the same measurable
 partition into whole connected plaques has vanishing intrinsic diameter,
 carriers of mass at least `1 - 3q²`, and the exponential matched couplings.
 Every plaque has a point at which its containing global leaf is parametrized. -/

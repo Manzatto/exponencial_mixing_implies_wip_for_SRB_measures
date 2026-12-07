@@ -3,7 +3,7 @@ import RenormalisationCLT.Section2EM
 /-!
 # Section 7: small balls and nondegenerate observables
 
-Lemma 7.1, Lemma 7.2 and Proposition 7.3.  Here `μ` is any invariant probability without atoms
+Lemma 7.2, Lemma 7.3 and Proposition 7.4.  Here `μ` is any invariant probability without atoms
 satisfying (EM); the SRB property is not used.
 -/
 
@@ -18,7 +18,7 @@ namespace RenormalisationCLT
 
 variable {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
 
-/-! ### Bump functions (Lemma 7.1) -/
+/-! ### Bump functions (Lemma 7.2) -/
 
 /-- A function with values in `[0,1]` which is `2/ρ`-Lipschitz has `‖φ‖_{C^α} ≤ 3/ρ` for
 `0 < ρ ≤ 1`. -/
@@ -42,7 +42,7 @@ theorem holderNormLE_of_lip_unit {α ρ : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) 
         _ ≤ 2 / ρ * 1 := by linarith
         _ ≤ 2 / ρ * dist x y ^ α := by gcongr
 
-/-- The bump functions of Lemma 7.1, with continuity recorded. -/
+/-- The bump functions of Lemma 7.2, with continuity recorded. -/
 theorem exists_bump (Mdl : ManifoldModel M) {α : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (z : M) {ρ : ℝ}
     (hρ : 0 < ρ) (hρM : ρ ≤ Mdl.ρM) :
     ∃ φ ∈ Mdl.Smooth, (∀ y, 0 ≤ φ y ∧ φ y ≤ 1) ∧ (∀ y ∈ Metric.ball z ρ, φ y = 1) ∧
@@ -119,7 +119,7 @@ theorem dist_iterate_le (E : EMSystem M) (n : ℕ) (x y : M) :
       _ ≤ E.L * (E.L ^ n * dist x y) := by gcongr
       _ = E.L ^ n * E.L * dist x y := by ring
 
-/-- Step 1 of Lemma 7.2: `m(ρ L^{-n}) ≤ m(2ρ)² + 9 C₀ ρ^{-2} e^{-cn}`. -/
+/-- Step 1 of Lemma 7.3: `m(ρ L^{-n}) ≤ m(2ρ)² + 9 C₀ ρ^{-2} e^{-cn}`. -/
 theorem ballsquare (E : EMSystem M) (Mdl : ManifoldModel M) {ρ : ℝ} (hρ : 0 < ρ)
     (hρM : ρ ≤ Mdl.ρM) {n : ℕ} (hn : 1 ≤ n) :
     smallBallSup E.μ (ρ * (E.L ^ n)⁻¹) ≤
@@ -168,7 +168,7 @@ theorem ballsquare (E : EMSystem M) (Mdl : ManifoldModel M) {ρ : ℝ} (hρ : 0 
   have := (abs_le.1 hem).2
   linarith
 
-/-- Step 2 of Lemma 7.2: `m(r) → 0`, in a uniform form. -/
+/-- Step 2 of Lemma 7.3: `m(r) → 0`, in a uniform form. -/
 theorem exists_uniform_small_ball (μ : Measure M) [IsFiniteMeasure μ] (hatoms : ∀ x, μ {x} = 0)
     {ε : ℝ≥0∞} (hε : 0 < ε) : ∃ δ > 0, ∀ z, μ (Metric.ball z δ) < ε := by
   have h1 : ∀ z, ∃ r > 0, μ (Metric.ball z r) < ε := by
@@ -203,17 +203,17 @@ theorem exists_uniform_small_ball (μ : Measure M) [IsFiniteMeasure μ] (hatoms 
   obtain ⟨w, hw⟩ := hcov z (Set.mem_univ _)
   exact (measure_mono hw).trans_lt (hμ w)
 
-/-- **Lemma 7.1**. -/
-theorem Lemma_7_1 (Mdl : ManifoldModel M) {α : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (z : M) (ρ : ℝ)
+/-- **Lemma 7.2**. -/
+theorem Lemma_7_2 (Mdl : ManifoldModel M) {α : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (z : M) (ρ : ℝ)
     (hρ : 0 < ρ) (hρM : ρ ≤ Mdl.ρM) :
     ∃ φ ∈ Mdl.Smooth, (∀ y, 0 ≤ φ y ∧ φ y ≤ 1) ∧ (∀ y ∈ Metric.ball z ρ, φ y = 1) ∧
       (∀ y ∉ Metric.ball z (2 * ρ), φ y = 0) ∧ HolderNormLE α φ (3 / ρ) := by
   obtain ⟨φ, hS, h01, h1, h0, -, hH⟩ := exists_bump Mdl hα hα1 z hρ hρM
   exact ⟨φ, hS, h01, h1, h0, hH⟩
 
-/-! ### Step 3 of Lemma 7.2: the iteration -/
+/-! ### Step 3 of Lemma 7.3: the iteration -/
 
-/-- The scales `ℓ_k` (playing the role of `log(1/ρ_k)`) of Step 3 of Lemma 7.2. -/
+/-- The scales `ℓ_k` (playing the role of `log(1/ρ_k)`) of Step 3 of Lemma 7.3. -/
 def ellSeq (ℓ₀ B c lL : ℝ) : ℕ → ℝ
   | 0 => ℓ₀
   | k + 1 => ellSeq ℓ₀ B c lL k +
@@ -280,7 +280,7 @@ theorem ellSeq_le {ℓ₀ B c lL : ℝ} (hℓ₀ : 1 ≤ ℓ₀) (hB : 0 ≤ B) 
       _ ≤ (1 + a) * (A * (2 + a) ^ k) + A * (2 + a) ^ k := by linarith
       _ = A * (2 + a) ^ (k + 1) := by rw [pow_succ]; ring
 
-/-- Step 1 of Lemma 7.2 in logarithmic scale. -/
+/-- Step 1 of Lemma 7.3 in logarithmic scale. -/
 theorem ballsquare_log (E : EMSystem M) (Mdl : ManifoldModel M) {ℓ : ℝ}
     (hℓ : Real.exp (-ℓ) ≤ Mdl.ρM) {n : ℕ} (hn : 1 ≤ n) :
     smallBallSup E.μ (Real.exp (-(ℓ + n * Real.log E.L + 1))) ≤
@@ -317,8 +317,8 @@ theorem ballsquare_log (E : EMSystem M) (Mdl : ManifoldModel M) {ℓ : ℝ}
     _ = smallBallSup E.μ (Real.exp (-ℓ)) ^ 2 + 4 * (9 * |E.C₀|) * Real.exp (2 * ℓ - E.c * n) := by
       rw [mul_assoc (9 * |E.C₀|), hexp]; ring
 
-/-- **Lemma 7.2**, with `m(r) = sup_z μ(B(z, r))`. -/
-theorem Lemma_7_2 (E : EMSystem M) (Mdl : ManifoldModel M) (hatoms : ∀ x, E.μ {x} = 0) :
+/-- **Lemma 7.3**, with `m(r) = sup_z μ(B(z, r))`. -/
+theorem Lemma_7_3 (E : EMSystem M) (Mdl : ManifoldModel M) (hatoms : ∀ x, E.μ {x} = 0) :
     ∃ C₂ c₂ κ : ℝ, 0 < c₂ ∧ 0 < κ ∧ κ ≤ 1 ∧ ∀ r : ℝ, 0 < r → r < 1 →
       ⨆ z : M, (E.μ (Metric.ball z r)).toReal ≤
         C₂ * Real.exp (-c₂ * Real.log (1 / r) ^ κ) := by
@@ -466,7 +466,7 @@ theorem Lemma_7_2 (E : EMSystem M) (Mdl : ManifoldModel M) (hatoms : ∀ x, E.μ
       _ ≤ Real.exp (c₂ * ℓ₀ ^ κ) * Real.exp (-c₂ * ℓr ^ κ) :=
           le_mul_of_one_le_left (Real.exp_pos _).le hC
 
-/-! ### Proposition 7.3 -/
+/-! ### Proposition 7.4 -/
 
 /-- A finite cover by balls of radius `r/2` with at most `C_M r^{-d_M}` centres (the centres of a
 maximal `r/2`-separated set). -/
@@ -495,7 +495,7 @@ theorem exists_cover_finset (Mdl : ManifoldModel M) {r : ℝ} (hr : 0 < r) (hr1 
   have := Nat.le_findGreatest (hbound _ hP) hP
   omega
 
-/-- Step 1 of Proposition 7.3 (Borel–Cantelli): there is a point `x` with
+/-- Borel–Cantelli argument for Proposition 7.4: there is a point `x` with
 `μ(B(x, r_j)) ≥ r_j^{d_M+1}` for all large `j`, where `r_j = 2^{-j}`. -/
 theorem exists_point_ball_lower (μ : Measure M) [IsProbabilityMeasure μ] (Mdl : ManifoldModel M) :
     ∃ x : M, ∀ᶠ j : ℕ in atTop,
@@ -549,7 +549,7 @@ theorem exists_point_ball_lower (μ : Measure M) [IsProbabilityMeasure μ] (Mdl 
   obtain ⟨x, hx⟩ := (ae_eventually_notMem hsum).exists
   exact ⟨x, hx.mono fun j hj => not_lt.1 hj⟩
 
-/-- Step 2 of Proposition 7.3. -/
+/-- Ratio estimate used in the proof of Proposition 7.4. -/
 theorem frequently_ratio {p : ℕ → ℝ} (d : ℕ) (hp1 : ∀ j, p j ≤ 1) {j₀ : ℕ}
     (hp : ∀ j ≥ j₀, ((1 / 2 : ℝ) ^ j) ^ (d + 1) ≤ p j) :
     ∃ᶠ j in atTop, (1 / 2 : ℝ) ^ (d + 2) * p j ≤ p (j + 1) := by
@@ -619,7 +619,7 @@ theorem integral_centred_mul (E : EMSystem M) {φ : M → ℝ} (hφ : Continuous
   simp only [probReal_univ, smul_eq_mul, one_mul]
   ring
 
-/-- The lower bound for the Green–Kubo variance used in Step 3 of Proposition 7.3. -/
+/-- The lower bound for the Green–Kubo variance of Step 2 of Proposition 7.4. -/
 theorem greenKubo_lower (E : EMSystem M) {φ : M → ℝ} (hφ : Continuous φ)
     (h01 : ∀ y, 0 ≤ φ y ∧ φ y ≤ 1) {A : ℝ} (hH : HolderNormLE E.α φ A) (N : ℕ) :
     ∫ x, φ x * φ x ∂E.μ - (∫ x, φ x ∂E.μ) ^ 2 - 2 * N * (∫ x, φ x ∂E.μ) ^ 2 -
@@ -692,14 +692,14 @@ theorem greenKubo_lower (E : EMSystem M) {φ : M → ℝ} (hφ : Continuous φ)
   rw [hgk, ← hsplit]
   nlinarith
 
-/-- **Proposition 7.3**. -/
-theorem Proposition_7_3 (E : EMSystem M) (Mdl : ManifoldModel M) (hatoms : ∀ x, E.μ {x} = 0) :
+/-- **Proposition 7.4**. -/
+theorem Proposition_7_4 (E : EMSystem M) (Mdl : ManifoldModel M) (hatoms : ∀ x, E.μ {x} = 0) :
     ∃ f₀ ∈ Mdl.Smooth, ∫ x, f₀ x ∂E.μ = 0 ∧ 0 < greenKubo E.T E.μ f₀ := by
   classical
   set d := Mdl.dim with hd
   have hc := E.c_pos
   have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
-  obtain ⟨C₂, c₂, κ, hc₂, hκ, -, hm⟩ := Lemma_7_2 E Mdl hatoms
+  obtain ⟨C₂, c₂, κ, hc₂, hκ, -, hm⟩ := Lemma_7_3 E Mdl hatoms
   -- Step 1
   obtain ⟨x, hx⟩ := exists_point_ball_lower E.μ Mdl
   obtain ⟨j₀, hj₀⟩ := eventually_atTop.1 hx
@@ -771,7 +771,7 @@ theorem Proposition_7_3 (E : EMSystem M) (Mdl : ManifoldModel M) (hatoms : ∀ x
     rw [hpj]
     exact integral_le_measureReal_of_eq_zero E.μ measurableSet_ball (fun y => (h01 y).1)
       (fun y => (h01 y).2) h0
-  -- lower bound `p_j ≥ r^{d+1}` and upper bound from Lemma 7.2
+  -- lower bound `p_j ≥ r^{d+1}` and upper bound from Lemma 7.3
   have hplo : r ^ (d + 1) ≤ p j := hplow j hj₀'
   have hppos : 0 < p j := lt_of_lt_of_le (by positivity) hplo
   have hlogr : Real.log (1 / r) = j * Real.log 2 := by

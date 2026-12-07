@@ -4,7 +4,7 @@ import ErgodicTheory.MultiplicativeErgodic
 /-!
 # Oseledets theorem for the derivative cocycle of a `C¹` diffeomorphism
 
-We derive the manifold forms of Theorem 4.1 from the vendored matrix-cocycle theorems
+We derive the manifold forms of Theorem 5.1 from the vendored matrix-cocycle theorems
 `ErgodicTheory.oseledets_splitting` and `ErgodicTheory.oseledets_filtration`.
 
 * `Cover`: a measurable trivialisation of `TM` coming from a finite cover of the compact manifold
@@ -16,7 +16,7 @@ We derive the manifold forms of Theorem 4.1 from the vendored matrix-cocycle the
   (`Cover.toCLM_cocycle`).
 * `splitting`: the ergodic Oseledets splitting of `TM` (unfolded statement of
   `RenormalisationCLT.Pesin.oseledets_splitting_manifold`).
-* `lyapunov_ergodic`: Theorem 4.1 in the paper's form, for an *ergodic* invariant probability.
+* `lyapunov_ergodic`: Theorem 5.1 in the paper's form, for an *ergodic* invariant probability.
 -/
 
 open Set Filter Topology Manifold MeasureTheory Bundle Metric

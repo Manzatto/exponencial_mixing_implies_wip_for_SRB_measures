@@ -12,7 +12,7 @@ Statements that need the manifold structure of `M` (the setting of `Pesin/Defs`)
   Lemma `changecoordinates`;
 * `localUnstable_subset_leafBall` — local unstable manifolds of Lyapunov charts are intrinsic
   balls of the unstable leaves of `Pesin/Defs` (the link between the two descriptions, used in
-  the proof of Proposition 4.7 of the paper: "intrinsic diameter `≤ Θ_q ξ_{n'}`");
+  the proof of Proposition 5.7 of the paper: "intrinsic diameter `≤ Θ_q ξ_{n'}`");
 * `ae_dim_pos_of_unstableLeaf` — unstable leaves have positive dimension (for non-atomicity);
 * `emBound_one_of_emBound` — (EM) for `C^α` gives (EM) for Lipschitz observables (rate
   unchanged), **proved**.

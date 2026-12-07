@@ -9,8 +9,8 @@ import RenormalisationCLT.Pesin.Maldonado.Lemma52Connected
 `UnstablePieces` is a measurable partition of a set `𝒦` into pieces of local unstable manifolds
 with a Rokhlin disintegration `(ζ, μ_W)`.
 
-`maldonado_lemma52_effective` is Theorem 4.6 of the paper (= Lemma 5.2 of the source) **plus**
-Step 1 of the proof of Proposition 4.8: the sets `B_j` can be chosen with (B1) and the sharp
+`maldonado_lemma52_effective` is the effective construction used in Theorem 5.6 of the paper, based on
+Maldonado's Lemma 5.2. The sets `B_j` can be chosen with (B1) and the sharp
 form of (B2), `d(T^k y, T^k y') ≤ C_B e^{-δ n}` (`C_B = 2τ⁻² + 1`).  Also: the pieces lie in a
 prescribed conull measurable set `G`, and each piece is contained in a local unstable manifold
 `W^u_{Λ ξ_{n'}}(z)` of a point of `𝒫_τ` ((U2), upper half, in chart form).
@@ -41,7 +41,7 @@ transitions, and the inverse scale comparison. The result includes the
 measurable plaque labels, the exceptional-set bound, and (E1). -/
 alias maldonado_lemma51 := exists_lemma51_for_goodBoxDisintegrations
 
-/-- **Theorem 4.6 of the paper = Lemma 5.2 (`MainLemma2`) of the source, effective form.**
+/-- **Theorem 5.6 of the paper = Lemma 5.2 (`MainLemma2`) of the source, effective form.**
 `μ` ergodic SRB, exponentially mixing for Lipschitz observables with rate `β₀`.  For `ε` small,
 `δ = ε^{100^{100}}`, every sequence `ξ` with
 `e^{-β₀ k/(4d+2)} ≪ ξ_k ≪ e^{-(δ+2√δ)k}` (`scales52`) and every conull measurable `G`, there are

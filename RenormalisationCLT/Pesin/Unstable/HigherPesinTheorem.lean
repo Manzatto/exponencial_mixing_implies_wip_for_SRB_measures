@@ -147,7 +147,7 @@ theorem pesin_unstable_with_higher_chart_assembly (k : ℕ)
   exact ⟨τ₀, hτ₀, P, ξ, K, hComp, hMono, hLim,
     fun τ hτ x hx => ⟨(hDisc τ hτ x hx).1, hGlobal x, (hDisc τ hτ x hx).2⟩, hDecay⟩
 
-/-- **Theorem 4.4 at integer regularity `k ≥ 2`.** The global unstable
+/-- **Theorem 5.4 at integer regularity `k ≥ 2`.** The global unstable
 parametrizations and the intrinsic disks on the compact blocks have class `C^k`. -/
 theorem pesin_unstable_of_contMDiffNat {k : ℕ} (hk : 2 ≤ k) (F : M ≃ₘ^k⟮I, I⟯ M)
     (μ : Measure M) [IsProbabilityMeasure μ] (hμ : MeasurePreserving F μ μ)

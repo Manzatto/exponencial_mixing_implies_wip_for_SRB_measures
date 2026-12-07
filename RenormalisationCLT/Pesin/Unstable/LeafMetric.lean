@@ -474,7 +474,7 @@ theorem isCompact_closedBallParam (hk : 0 < k) {K : ℝ}
   exact (hlip.continuousOn.mono hsub).preimage_isClosed_of_isClosed Metric.isClosed_closedBall
     isClosed_Iic
 
-/-- **`W^u_r(x)` is an embedded disc** (`IsEmbeddedDisc`, Theorem 4.4 (ii)) as soon as on some
+/-- **`W^u_r(x)` is an embedded disc** (`IsEmbeddedDisc`, Theorem 5.4 (ii)) as soon as on some
 parameter ball `B(0, R)` the induced metric is comparable to the Euclidean one,
 `k ‖w‖ ≤ ‖D param w‖ ≤ K ‖w‖`, and `0 ≤ r < k R`. -/
 theorem isEmbeddedDisc_of_bounds (hk : 0 < k) {K : ℝ}

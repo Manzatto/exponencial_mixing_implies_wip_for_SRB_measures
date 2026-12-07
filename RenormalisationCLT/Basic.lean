@@ -12,7 +12,7 @@ Definitions shared by the whole formalisation of
 The names follow the paper.  The compact Riemannian manifold `M` of (H1) is modelled by a compact
 metric space (its Riemannian distance); the facts about Riemannian manifolds that the paper uses
 are collected in `ManifoldModel`.  The SRB property enters only through `SRBInput`, which records
-Theorem 4.4 (iii) and Propositions 4.7–4.8 (see Remark 5.2 of the paper).
+Theorem 5.4 (iii) and Propositions 5.7–5.8.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology Set
@@ -123,7 +123,7 @@ def polygonal {M : Type*} (T : M → M) (u : M → ℝ) (n : ℕ) (x : M) : Path
     have := continuous_clamp01
     fun_prop⟩
 
-/-- The concatenation map `Γ : 𝒞₀ × 𝒞₀ → 𝒞₀` of Section 6.1, extended to `𝒞⁰ × 𝒞⁰` by
+/-- The concatenation map `Γ : 𝒞₀ × 𝒞₀ → 𝒞₀` of Section 4.1, extended to `𝒞⁰ × 𝒞⁰` by
 `Γ(u,v)(t) = 2^{-1/2} (u(min(2t,1)) + v(max(2t-1,0)) - v(0))`, which agrees with the paper's
 formula when `v 0 = 0`. -/
 def concat (p : PathSpace × PathSpace) : PathSpace :=
@@ -150,7 +150,7 @@ def IsBrownianLaw (s : ℝ) (P : Measure PathSpace) : Prop :=
   ∀ J : Finset ℝ≥0, (∀ t ∈ J, t ≤ 1) →
     P.map (evalFinset J) = (BrownianReal.projectiveFamily J).map (fun x => s • x)
 
-/-! ## The renormalisation map on laws and the Fourier-based metric (Section 6.4) -/
+/-! ## The renormalisation map on laws and the Fourier-based metric (Section 4.4) -/
 
 /-- `ℛ ν = Law((X + X')/√2)` with `X, X'` independent of law `ν`. -/
 def renorm (ν : Measure ℝ) : Measure ℝ := (ν.prod ν).map (fun p => (p.1 + p.2) / Real.sqrt 2)
@@ -236,7 +236,7 @@ theorem sigmaSq_eq : S.sigmaSq = S.corr 0 + 2 * ∑' i : ℕ, S.corr (i + 1) := 
 
 end Standing
 
-/-! ## The SRB input (Section 4) -/
+/-! ## The SRB input (Section 5) -/
 
 section SRB
 
@@ -244,7 +244,7 @@ universe u
 
 variable {M : Type u} [MetricSpace M] [MeasurableSpace M]
 
-/-- The conclusions of Pesin's Theorem 4.4 used in the paper.  `Wu x r` stands for the intrinsic
+/-- The conclusions of Pesin's Theorem 5.4 used in the paper.  `Wu x r` stands for the intrinsic
 ball `W^u_r(x)` of the global unstable manifold, `P τ` for the Pesin sets `𝒫_τ`, and `lam` for the
 smallest positive Lyapunov exponent `λ`. -/
 structure PesinData (T : M ≃ₜ M) (μ : Measure M) where
@@ -265,8 +265,8 @@ structure PesinData (T : M ≃ₜ M) (μ : Measure M) where
   backward : ∀ τ, 0 < τ → ∀ x ∈ P τ, ∀ y ∈ Wu x (ξ τ), ∀ i : ℕ,
     dist (T.symm^[i] x) (T.symm^[i] y) ≤ C τ * Real.exp (-lam * i / 2)
 
-/-- The pieces of Proposition 4.7 for given `q` and `m`, together with the couplings of
-Proposition 4.8.  `Ξ` is the set of pieces, `piece w ⊂ M` the piece itself, `ζ` the quotient
+/-- The pieces of Proposition 5.7 for given `q` and `m`, together with the couplings of
+Proposition 5.8.  `Ξ` is the set of pieces, `piece w ⊂ M` the piece itself, `ζ` the quotient
 measure and `cond w = μ_W` the conditional measures. -/
 structure PiecesData (T : M ≃ₜ M) (μ : Measure M) (D : PesinData T μ)
     (ω q r Cq cq : ℝ) (m : ℕ) where
@@ -289,14 +289,14 @@ structure PiecesData (T : M ≃ₜ M) (μ : Measure M) (D : PesinData T μ)
   cond_piece : ∀ w, ∀ᵐ y ∂(cond w), y ∈ piece w
   /-- (iii) the disintegration (4.4) -/
   disint : ∀ E, MeasurableSet E → μ (E ∩ K) = @lintegral Ξ mΞ ζ (fun w => cond w E)
-  /-- Proposition 4.8: the couplings (4.5). -/
+  /-- Proposition 5.8: the couplings in (34). -/
   coupling : ∀ᵐ p ∂(@Measure.prod Ξ Ξ mΞ mΞ ζ ζ), ∃ Q : Measure (M × M),
     IsProbabilityMeasure Q ∧ Q.map Prod.fst = cond p.1 ∧ Q.map Prod.snd = cond p.2 ∧
     Q {z | ∀ i : ℕ, ⌊q * m⌋₊ ≤ i → i ≤ m →
         dist (T^[i] z.1) (T^[i] z.2) ≤ Cq * Real.exp (-cq * m)}ᶜ ≤ ENNReal.ofReal ω
 
-/-- Everything the paper uses of the SRB property (Remark 5.2): Theorem 4.4 and
-Propositions 4.7 and 4.8. -/
+/-- Everything the paper uses of the SRB property: Theorem 5.4 and
+Propositions 5.7 and 5.8. -/
 structure SRBInput (T : M ≃ₜ M) (μ : Measure M) where
   pesin : PesinData T μ
   q₀ : ℝ
@@ -316,8 +316,8 @@ structure SRBInput (T : M ≃ₜ M) (μ : Measure M) where
   pieces : ∀ q, 0 < q → q < q₀ → ∀ m, m₀ q ≤ m →
     PiecesData T μ pesin (ω q) q (r q m) (Cq q) (cq q) m
 
-/-- An SRB measure, as used in the paper: the SRB input of Section 4 together with the absence
-of atoms, which follows from the absolute continuity of the conditional measures (Section 4.1). -/
+/-- An SRB measure, as used in the paper: the SRB input of Section 5 together with the absence
+of atoms, which follows from the absolute continuity of the conditional measures (Section 5.1). -/
 structure SRBMeasure (T : M ≃ₜ M) (μ : Measure M) extends SRBInput T μ where
   noAtoms : ∀ x, μ {x} = 0
 
@@ -328,8 +328,8 @@ end SRB
 /-- The properties of a compact Riemannian manifold `M` of dimension `d_M ≥ 1` used in the paper,
 beyond its Riemannian distance:
 * `Smooth` is the class `C^∞(M)`; it contains the constants and is closed under subtraction;
-* `bump` is Lemma 7.1 (the bound `‖φ‖_{C^α} ≤ 3/ρ` follows from the Lipschitz bound `2/ρ`);
-* `packing` is the volume argument in Step 1 of the proof of Proposition 7.3. -/
+* `bump` is Lemma 7.2 (the bound `‖φ‖_{C^α} ≤ 3/ρ` follows from the Lipschitz bound `2/ρ`);
+* `packing` is the volume argument in Step 1 of the proof of Proposition 7.4. -/
 structure ManifoldModel (M : Type*) [MetricSpace M] where
   dim : ℕ
   one_le_dim : 1 ≤ dim

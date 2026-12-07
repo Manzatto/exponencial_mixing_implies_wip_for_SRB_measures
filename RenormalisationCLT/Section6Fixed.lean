@@ -2,14 +2,14 @@ import RenormalisationCLT.Section5
 import RenormalisationCLT.Section6Tight
 
 /-!
-# Section 6.3: the fixed point equation
+# Section 4.3: the fixed point equation
 
-Proposition 6.6.  The limits are also shown to be concentrated on `𝒞₀ = {w ; w 0 = 0}`, which
+Proposition 4.6.  The limits are also shown to be concentrated on `𝒞₀ = {w ; w 0 = 0}`, which
 the paper builds into the choice of the path space.
 
 The diagonal extraction of the paper is replaced by the equivalent argument: the sequence
 `l ↦ (ℙ_{⌊n_l/2^r⌋})_{r ≥ 0}` lies in a countable product of copies of the compact metrizable set
-`closure {ℙ_n}` (Corollary 6.5 and Prokhorov's theorem), which is sequentially compact.
+`closure {ℙ_n}` (Corollary 4.5 and Prokhorov's theorem), which is sequentially compact.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology Set
@@ -31,10 +31,10 @@ theorem fixed_tendsto_div_const {u : ℕ → ℕ} (hu : Tendsto u atTop atTop) (
   tendsto_atTop.2 fun b => (tendsto_atTop.1 hu (b * c)).mono fun _ hl =>
     (Nat.le_div_iff_mul_le hc).2 hl
 
-/-- Prokhorov's theorem applied to the tight family of Corollary 6.5. -/
+/-- Prokhorov's theorem applied to the tight family of Corollary 4.5. -/
 theorem fixed_isCompact_closure (S : Standing M) : IsCompact (closure (range S.P)) := by
   apply isCompact_closure_of_isTightMeasureSet
-  convert (Corollary_6_5 S).1 using 1
+  convert (Corollary_4_5 S).1 using 1
   ext ν; simp
 
 /-- The diagonal extraction (6.2): a subsequence along which all the laws `ℙ_{⌊n_l/2^r⌋}`
@@ -51,7 +51,7 @@ theorem fixed_diagonal (S : Standing M) (n : ℕ → ℕ) :
   exact ⟨φ, hφ, Pr, fun r => (tendsto_pi_nhds.1 hlim) r⟩
 
 /-- The dyadic recurrence under (AI). -/
-theorem Proposition_6_6_of_asymptoticIndependence
+theorem Proposition_4_6
     (S : Standing M) (hAI : S.AsymptoticallyIndependent) (n : ℕ → ℕ)
     (hn : Tendsto n atTop atTop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ Pr : ℕ → ProbabilityMeasure PathSpace,
@@ -94,9 +94,9 @@ theorem Proposition_6_6_of_asymptoticIndependence
       apply Subtype.ext
       simp only [Function.comp_apply]
       show _ = ((S.P (2 * m l) : Measure PathSpace))
-      rw [Lemma_6_1_law S (m l) hl]
+      rw [Lemma_4_1_law S (m l) hl]
       rfl
-    -- Lemma 6.2 and Lemma 2.2 (b) for the odd case
+    -- Lemma 4.2 and Lemma 2.2 (b) for the odd case
     have h7 : Tendsto (fun l => dBL (S.P (2 * m l) : Measure PathSpace)
         (S.P (N l) : Measure PathSpace)) atTop (𝓝 0) := by
       have hlim : Tendsto (fun l => 2 * a / Real.sqrt (N l)) atTop (𝓝 0) :=
@@ -105,7 +105,7 @@ theorem Proposition_6_6_of_asymptoticIndependence
       refine squeeze_zero' (Eventually.of_forall fun l => dBL_nonneg _ _) ?_ hlim
       filter_upwards [hN.eventually_ge_atTop 2] with l hl
       rw [dBL_comm, ← hNm l]
-      exact (Lemma_6_2 S (N l) hl a ha).2
+      exact (Lemma_4_2 S (N l) hl a ha).2
     have h8 := Lemma_2_2_b _ _ _ h6 h7
     have h9 := tendsto_nhds_unique (hPr r) h8
     rw [h9]
@@ -128,13 +128,13 @@ theorem Proposition_6_6_of_asymptoticIndependence
   have := (prob_compl_eq_zero_iff hF.measurableSet).2 h1
   simpa [Set.compl_def] using this
 
-/-- **Proposition 6.6** for SRB measures, by Proposition 5.1. -/
-theorem Proposition_6_6 (S : Standing M) (hSRB : SRBInput S.T S.μ) (n : ℕ → ℕ)
+/-- **Proposition 4.6** for SRB measures, by Proposition 6.1. -/
+theorem Proposition_4_6_of_srbInput (S : Standing M) (hSRB : SRBInput S.T S.μ) (n : ℕ → ℕ)
     (hn : Tendsto n atTop atTop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ Pr : ℕ → ProbabilityMeasure PathSpace,
       (∀ r : ℕ, Tendsto (fun l => S.P (n (φ l) / 2 ^ r)) atTop (𝓝 (Pr r))) ∧
       (∀ r : ℕ, (Pr r : Measure PathSpace) = renormPath (Pr (r + 1) : Measure PathSpace)) ∧
       (∀ r : ℕ, ∀ᵐ w ∂(Pr r : Measure PathSpace), w 0 = 0) :=
-  Proposition_6_6_of_asymptoticIndependence S (Proposition_5_1 S hSRB) n hn
+  Proposition_4_6 S (Proposition_6_1 S hSRB) n hn
 
 end RenormalisationCLT

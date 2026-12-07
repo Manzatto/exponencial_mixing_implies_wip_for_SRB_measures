@@ -2,7 +2,7 @@ import RenormalisationCLT.Pesin.Oseledets.Spectrum
 import RenormalisationCLT.Pesin.Oseledets.FiniteMeasurableOrder
 import RenormalisationCLT.Pesin.Oseledets.NonergodicVectors
 
-/-! Theorem 4.1 for the derivative cocycle of any invariant probability. -/
+/-! Theorem 5.1 for the derivative cocycle of any invariant probability. -/
 
 open Bundle Filter MeasureTheory Set
 open scoped Bundle ContDiff Manifold Matrix.Norms.L2Operator Topology
@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M]
 
-/-- **Theorem 4.1 (Oseledets).** For an invariant probability of a (C^1)
+/-- **Theorem 5.1 (Oseledets).** For an invariant probability of a (C^1)
 diffeomorphism, the finite ordered Lyapunov spectrum is measurable and
 invariant almost everywhere. On one set of full measure, every nonzero
 tangent vector has an exponent and each listed exponent is attained. -/

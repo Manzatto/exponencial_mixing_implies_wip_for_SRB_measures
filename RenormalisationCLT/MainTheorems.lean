@@ -9,8 +9,8 @@ import RenormalisationCLT.Section7
   in Section 7 (smooth bump functions and the volume of balls).
 * `T : M ≃ₜ M` is Lipschitz (a `C¹` diffeomorphism of a compact connected manifold is Lipschitz,
   Section 2.1); the `C^{1+β}` regularity is only used through Pesin theory, i.e. through `SRBMeasure`.
-* `SRBMeasure T μ` records what the paper uses of the SRB property: Theorem 4.4 (iii),
-  Propositions 4.7–4.8 and the absence of atoms.
+* `SRBMeasure T μ` records what the paper uses of the SRB property: Theorem 5.4 (iii),
+  Propositions 5.7–5.8 and the absence of atoms.
 * The exponent satisfies `0 < α ≤ 1`.  (For `α > 1` the paper reduces to `α = 1/2` by
   Lemma 2.5.)
 -/
@@ -69,13 +69,13 @@ theorem limitLaws_and_variance_of_srbMeasure (Mdl : ManifoldModel M) (T : M ≃�
   let S : Standing M := { E with f := f, f_holder := hf, f_centred := hf0 }
   obtain ⟨h1, h2, h3, P, hP, h4⟩ := Theorem_A_i_ii S hSRB.toSRBInput
   refine ⟨⟨h1, h2, h3⟩, ⟨P, hP, h4⟩, Proposition_2_8 S, ?_⟩
-  exact Proposition_7_3 E Mdl hSRB.noAtoms
+  exact Proposition_7_4 E Mdl hSRB.noAtoms
 
 /-- The limit laws in the abstract setting with an absolutely continuous invariant probability.
 Here `vol` is the Riemannian volume (which has no atoms since `d_M ≥ 1`) and
 `μ ≪ vol`.  The hypothesis `hinput` is the conclusion of Theorem 7.5 (Dolgopyat–Kanigowski–
 Rodriguez Hertz: `μ` has a positive exponent), of the absolute continuity of the unstable
-lamination (`μ` is then an SRB measure) and of Propositions 4.7–4.8. -/
+lamination (`μ` is then an SRB measure) and of Propositions 5.7–5.8. -/
 theorem srbMeasure_and_limitLaws_of_absolutelyContinuous (Mdl : ManifoldModel M)
     (T : M ≃ₜ M) (hT : ∃ K : ℝ≥0, LipschitzWith K T)
     (vol : Measure M) (hvol : ∀ x, vol {x} = 0) (μ : Measure M) [IsProbabilityMeasure μ]
@@ -95,7 +95,7 @@ theorem srbMeasure_and_limitLaws_of_absolutelyContinuous (Mdl : ManifoldModel M)
       limitLaws_and_variance_of_srbMeasure Mdl T hT μ hinv hSRB α C₀ c hα hα1 hc hEM f hf hf0
     exact ⟨h, hW⟩
   · obtain ⟨K, hK⟩ := hT
-    exact Proposition_7_3 (mkEMSystem T K hK μ hinv α C₀ c hα hα1 hc hEM) Mdl
+    exact Proposition_7_4 (mkEMSystem T K hK μ hinv α C₀ c hα hα1 hc hEM) Mdl
       (fun x => hac (hvol x))
 
 end RenormalisationCLT

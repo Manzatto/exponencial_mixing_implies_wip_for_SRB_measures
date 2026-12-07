@@ -1,9 +1,9 @@
 import RenormalisationCLT.Pesin.Defs.Lyapunov
 
 /-!
-# Unstable manifolds (Definition 4.3) and Pesin's theorem (Theorem 4.4)
+# Unstable manifolds (Definition 5.3) and Pesin's theorem (Theorem 5.4)
 
-* `globalUnstable T x` : the global unstable set `W^u(x)` of Definition 4.3,
+* `globalUnstable T x` : the global unstable set `W^u(x)` of Definition 5.3,
   `{y ; limsup (1/n) log d(T^{-n}x, T^{-n}y) < 0}`, written without logarithms as
   "`d(T^{-n}x, T^{-n}y) ≤ e^{-c n}` eventually, for some `c > 0`" (equivalent, with the convention
   `log 0 = -∞`; it also gives `x ∈ W^u(x)`).
@@ -13,7 +13,7 @@ import RenormalisationCLT.Pesin.Defs.Lyapunov
   injective, and has injective derivative everywhere.  Pesin's theorem asserts that a.e. global
   unstable manifold is such a leaf with `u = dim E^u(x)` (it is the increasing union
   `⋃ₙ Tⁿ W^u_loc(T^{-n} x)` of embedded discs, which is diffeomorphic to `ℝ^u`).
-  The intrinsic objects of Definition 4.3 are defined *for the leaf*, i.e. for the immersed
+  The intrinsic objects of Definition 5.3 are defined *for the leaf*, i.e. for the immersed
   structure, which is what "intrinsic" means in the paper:
   - `ImmersedLeaf.edist` : the intrinsic (Riemannian) distance: the infimum of the Riemannian
     lengths in `M` of the curves `param ∘ γ`, `γ` a `C¹` path in the parameter space.  This is the
@@ -28,12 +28,12 @@ import RenormalisationCLT.Pesin.Defs.Lyapunov
 
 * `IsUnstableLeaf T x L` : `L` parametrises `W^u(x)` with `x = L.param 0`.
 
-* Theorem 4.4 is proved as `pesin_unstable` in `Pesin.Unstable.PesinTheorem`.
+* Theorem 5.4 is proved as `pesin_unstable` in `Pesin.Unstable.PesinTheorem`.
 
 Why a parametrisation rather than a bare subset: the paper's `W^u_r(x)` and "neighbourhood in the
 intrinsic topology" refer to the immersed-submanifold structure, which in pathological cases is
 not determined by the subset `W^u(x) ⊆ M` alone.  Carrying the parametrisation makes these notions
-exact; Theorem 4.4 then provides the (dynamically canonical) parametrisation.
+exact; Theorem 5.4 then provides the (dynamically canonical) parametrisation.
 -/
 
 open Set Filter Topology Manifold MeasureTheory Bundle
@@ -49,7 +49,7 @@ section Global
 
 variable {M : Type*} [MetricSpace M]
 
-/-- **Definition 4.3.**  The global unstable manifold
+/-- **Definition 5.3.**  The global unstable manifold
 `W^u(x) = {y ; limsup_{n→∞} (1/n) log d(T^{-n}x, T^{-n}y) < 0}`. -/
 def globalUnstable (T : M ≃ₜ M) (x : M) : Set M :=
   {y | ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,

@@ -13,7 +13,7 @@ language, with the numbering of the paper.  In Phase 1 of the formalisation they
 they are now all proved (in `RenormalisationCLT/CitedProofs/`), in some cases in the special case
 used in the paper, as recorded in the docstrings.
 
-Pesin theory, SRB measures and Maldonado's construction (Theorems 4.1–4.6, Propositions 4.7–4.8)
+Pesin theory, SRB measures and Maldonado's construction (Theorems 5.1, 5.4 and 5.6, Propositions 5.7 and 5.8)
 and the result of Dolgopyat–Kanigowski–Rodriguez Hertz (Theorem 7.5) involve objects which do not
 exist in Mathlib (Lyapunov exponents, unstable manifolds, conditional measures on them).  They
 cannot be stated as axioms without first defining these objects, and an axiom about undefined
@@ -69,19 +69,19 @@ theorem Theorem_3_1.{u} : ∃ K₀ : ℝ, 0 ≤ K₀ ∧
     intro Ω _ P _ n ξ v _ hv
     exact hWeighted P n ξ (fun _ => v) (fun _ => hv)
 
-/-- **Theorem 6.4** (Billingsley, *Convergence of Probability Measures* (1968), Theorem 12.3),
+/-- **Theorem 4.4** (Billingsley, *Convergence of Probability Measures* (1968), Theorem 12.3),
 stated for the laws `P n` of the random elements `X_n` of `𝒞⁰([0,1], ℝ)`, in the special case used
-in Corollary 6.5: `X_n(0) = 0`, `κ = 4`, `θ = 2` and `F(t) = C t`. -/
-theorem Theorem_6_4 (P : ℕ → Measure PathSpace) [∀ n, IsProbabilityMeasure (P n)] (C : ℝ)
+in Corollary 4.5: `X_n(0) = 0`, `κ = 4`, `θ = 2` and `F(t) = C t`. -/
+theorem Theorem_4_4 (P : ℕ → Measure PathSpace) [∀ n, IsProbabilityMeasure (P n)] (C : ℝ)
     (h0 : ∀ n, ∀ᵐ w ∂(P n), w 0 = 0)
     (hinc : ∀ n, ∀ t₁ t₂ : I, ∀ t : ℝ, 0 < t →
       P n {w | t ≤ |w t₂ - w t₁|} ≤
         ENNReal.ofReal (t ^ (-(4 : ℝ)) * |C * (t₂ : ℝ) - C * (t₁ : ℝ)| ^ (2 : ℝ))) :
     IsTightMeasureSet (range P) :=
-  CitedProofs.Theorem_6_4_special P C h0 hinc
+  CitedProofs.Theorem_4_4_special P C h0 hinc
 
 /-- (Billingsley, *Convergence of Probability Measures* (1999), Theorem 3.4), used in the proof
-of Lemma 6.8: moments are lower semicontinuous under weak convergence. -/
+of Lemma 4.11: moments are lower semicontinuous under weak convergence. -/
 theorem Billingsley_Theorem_3_4 {ν : ℕ → ProbabilityMeasure ℝ} {ν' : ProbabilityMeasure ℝ}
     (h : Tendsto ν atTop (𝓝 ν')) (p : ℝ) (hp : 0 < p) :
     ∫⁻ x, ENNReal.ofReal (|x| ^ p) ∂(ν' : Measure ℝ) ≤
@@ -89,7 +89,7 @@ theorem Billingsley_Theorem_3_4 {ν : ℕ → ProbabilityMeasure ℝ} {ν' : Pro
   CitedProofs.Billingsley_Theorem_3_4_proof h p hp
 
 /-- (Billingsley, *Convergence of Probability Measures* (1999), Theorem 3.5), used in the proof
-of Lemma 6.8, in the special case of uniformly bounded fourth moments, which gives the uniform
+of Lemma 4.11, in the special case of uniformly bounded fourth moments, which gives the uniform
 integrability of `x` and `x²`. -/
 theorem Billingsley_Theorem_3_5 {ν : ℕ → ProbabilityMeasure ℝ} {ν' : ProbabilityMeasure ℝ}
     (h : Tendsto ν atTop (𝓝 ν')) (C : ℝ)

@@ -4,7 +4,7 @@ import RenormalisationCLT.Pesin.Unstable.LeafPathLift
 import RenormalisationCLT.Pesin.Unstable.LeafMetric
 import RenormalisationCLT.Manifold.MetricDerivative
 
-/-! Intrinsic length of a local unstable plaque, as used in Proposition 4.7. -/
+/-! Intrinsic length of a local unstable plaque, as used in Proposition 5.7. -/
 
 open Set Filter Topology Metric Manifold MeasureTheory Bundle
 open scoped ContDiff ENNReal Manifold

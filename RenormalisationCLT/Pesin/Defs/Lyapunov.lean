@@ -4,7 +4,7 @@ import ErgodicTheory.TwoSided.Splitting
 import RenormalisationCLT.Pesin.Oseledets.Splitting
 
 /-!
-# Lyapunov exponents of the derivative cocycle (Theorem 4.1, Definition 4.2)
+# Lyapunov exponents of the derivative cocycle (Theorem 5.1, Definition 5.2)
 
 The derivative cocycle of `T` is `n ↦ D_x T^n = mfderiv I I T^[n] x`, a continuous linear map
 `T_xM → T_{T^n x}M`; tangent spaces carry the norms of the Riemannian metric
@@ -14,11 +14,11 @@ The derivative cocycle of `T` is `n ↦ D_x T^n = mfderiv I I T^[n] x`, a contin
 * `HasLyapunovExp I T x v χ` : the limit (4.1) `lim (1/n) log ‖D_x T^n v‖` exists and equals `χ`.
 * `lyapunovExponent I T x v` : that limit (as `limUnder`; junk if it does not exist).
 * `exponentsAt I T x` : the set `{χ(x,v) ; v ∈ T_xM ∖ {0}, the limit exists}`.
-* `oseledets_lyapunov` : Theorem 4.1 as stated in the paper (any invariant probability).
+* `oseledets_lyapunov` : Theorem 5.1 as stated in the paper (any invariant probability).
 * `oseledets_splitting_manifold` : the ergodic Oseledets splitting of `T_xM`, the form in which the
   theorem is proved from `ErgodicTheory.oseledets_splitting` (via a measurable trivialisation of
   the tangent bundle) and the form needed for unstable subspaces.
-* `HasPositiveExponent`, `IsSmallestPositiveExponent` : Definition 4.2 and the `λ` of Theorem 4.4.
+* `HasPositiveExponent`, `IsSmallestPositiveExponent` : Definition 5.2 and the `λ` of Theorem 5.4.
 
 Note `Real.log 0 = 0`, so `v = 0` has exponent `0`; the definitions below never rely on `v = 0`
 being excluded except where the paper excludes it.
@@ -54,14 +54,14 @@ theorem HasLyapunovExp.lyapunovExponent_eq {T : M → M} {x : M} {v : TangentSpa
   h.limUnder_eq
 
 /-- The set of Lyapunov exponents of `T` at `x`: the values of `χ(x,v)`, `v ≠ 0`, for which the
-limit (4.1) exists.  By Theorem 4.1 it is, for a.e. `x`, the finite set
+limit (4.1) exists.  By Theorem 5.1 it is, for a.e. `x`, the finite set
 `{χ₁(x) < ⋯ < χ_{k(x)}(x)}` (and the limit exists for every `v ≠ 0`). -/
 def exponentsAt (T : M → M) (x : M) : Set ℝ :=
   {χ | ∃ v : TangentSpace I x, v ≠ 0 ∧ HasLyapunovExp I T x v χ}
 
 variable [MeasurableSpace M]
 
-/-- **Definition 4.2** (positive exponent).  `ν` has a positive Lyapunov exponent if, for
+/-- **Definition 5.2** (positive exponent).  `ν` has a positive Lyapunov exponent if, for
 `ν`-a.e. `x`, the top exponent `χ_{k(x)}(x)` is positive, i.e. some tangent vector has a
 positive exponent (a vector with positive exponent is automatically nonzero). -/
 def HasPositiveExponent (T : M → M) (ν : Measure M) : Prop :=
@@ -69,7 +69,7 @@ def HasPositiveExponent (T : M → M) (ν : Measure M) : Prop :=
 
 /-- `lam` is the smallest positive Lyapunov exponent of the (ergodic) measure `ν`: it is
 positive, it is an exponent at a.e. point, and it is `≤` every positive exponent at a.e. point.
-(For ergodic `ν` the exponents are a.e. constant, Definition 4.2.) -/
+(For ergodic `ν` the exponents are a.e. constant, Definition 5.2.) -/
 def IsSmallestPositiveExponent (T : M → M) (ν : Measure M) (lam : ℝ) : Prop :=
   0 < lam ∧ ∀ᵐ x ∂ν, lam ∈ exponentsAt I T x ∧ ∀ χ ∈ exponentsAt I T x, 0 < χ → lam ≤ χ
 
@@ -82,7 +82,7 @@ variable [FiniteDimensional ℝ E] [BorelSpace M]
   [IsContMDiffRiemannianBundle I ∞ E (fun (x : M) ↦ TangentSpace I x)]
   [IsRiemannianManifold I M]
 
-/-- **Theorem 4.1** (Oseledets), in the form stated in the paper, for the derivative cocycle of a
+/-- **Theorem 5.1** (Oseledets), in the form stated in the paper, for the derivative cocycle of a
 `C¹` diffeomorphism `T` of the compact Riemannian manifold `M` and any `T`-invariant probability
 `ν`.  There are measurable, (a.e.) `T`-invariant functions `k : M → ℕ` and
 `χ : M → ℕ → ℝ` (the paper's `χ_{i+1}`) such that for `ν`-a.e. `x`:
@@ -107,7 +107,7 @@ is equivalent to Effros measurability, i.e. to measurability in a measurable tri
 def MeasurableSubspaceField (V : (x : M) → Submodule ℝ (TangentSpace I x)) : Prop :=
   @MeasurableSet (TangentBundle I M) (borel _) {p | p.2 ∈ V p.1}
 
-/-- **Theorem 4.1, ergodic splitting form.**  For an ergodic invariant probability `μ` of the
+/-- **Theorem 5.1, ergodic splitting form.**  For an ergodic invariant probability `μ` of the
 `C¹` diffeomorphism `T` there are exponents `lam 0 > lam 1 > ⋯ > lam (k-1)` and a measurable
 field of subspaces `x ↦ Esp i x ⊆ T_xM` such that for `μ`-a.e. `x`:
 `T_xM = ⨁ᵢ Esp i x`, each `Esp i x ≠ 0`, `D_xT (Esp i x) = Esp i (T x)`, and every nonzero

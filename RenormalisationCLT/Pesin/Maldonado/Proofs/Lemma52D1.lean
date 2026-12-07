@@ -53,7 +53,7 @@ end Empty
 
 /-! ## Explicit exponential scales -/
 
-theorem tendsto_exp_neg_mul_nat {c : ℝ} (hc : 0 < c) :
+private theorem tendsto_exp_neg_mul_nat {c : ℝ} (hc : 0 < c) :
     Tendsto (fun n : ℕ => Real.exp (-(c * n))) atTop (𝓝 0) := by
   have h : Tendsto (fun n : ℕ => c * (n : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.const_mul_atTop hc
@@ -87,6 +87,8 @@ theorem sqrt_deltaOf_le {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) : Real.sqrt (
   calc Real.sqrt (deltaOf ε) ≤ Real.sqrt (ε ^ 2) := Real.sqrt_le_sqrt this
     _ = ε := Real.sqrt_sq h0
 
+attribute [local irreducible] bigN deltaOf
+
 /-- The formulation of Lemma 5.1 with arbitrary `τ > 0` is false (given a12). The statement is
 instantiated with `τ = 2`, `D = 1`, `H_n = ∅` and explicit exponential scales
 `ξ_n = e^{-(6+3β)sn}`, `ξ̄_n = e^{-3sn}`, `r̄_n = e^{-(3+β)sn}`, `l̄_n = e^{-(3+2β)sn}`
@@ -94,8 +96,8 @@ instantiated with `τ = 2`, `D = 1`, `H_n = ∅` and explicit exponential scales
 `UnstablePieces C 2 ε _` cannot exist. -/
 theorem maldonado_lemma51_false {β : ℝ} (T : C1PlusHolderDiffeo I M' β) (μ : Measure M')
     [IsProbabilityMeasure μ] (hμ : MeasurePreserving T μ μ) (herg : Ergodic T μ)
-    (hSRB : IsSRB I β T.toHomeomorph μ) (β₀ C₀ : ℝ) (hβ₀ : 0 < β₀)
-    (hEM : EMBound 1 T μ C₀ β₀) (lam : ℝ) (hlam : IsSmallestPositiveExponent I T μ lam) :
+    (_hSRB : IsSRB I β T.toHomeomorph μ) (β₀ C₀ : ℝ) (hβ₀ : 0 < β₀)
+    (_hEM : EMBound 1 T μ C₀ β₀) (lam : ℝ) (hlam : IsSmallestPositiveExponent I T μ lam) :
     ¬ (∃ ε₁ > 0, ∀ ε ∈ Ioo 0 ε₁, ∀ (du ds : ℕ)
       (C : LyapunovCharts T.toHomeomorph μ lam (deltaOf ε) du ds), ∀ τ > 0, ∀ D > 0,
       ∀ (Hs : ℕ → Set M'), (∀ n, μ (Hs n) < ENNReal.ofReal (ε ^ 1000)) →

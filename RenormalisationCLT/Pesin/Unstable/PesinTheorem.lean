@@ -64,7 +64,7 @@ def pointLeaf (x : M) (β : ℝ) : ImmersedLeaf I M β where
     intro a u v _
     exact @Subsingleton.elim (EuclideanSpace ℝ (Fin 0)) inferInstance u v
 
-/-- **Theorem 4.4 (Pesin).** Global unstable leaves are injectively immersed
+/-- **Theorem 5.4 (Pesin).** Global unstable leaves are injectively immersed
 at the exponent of the diffeomorphism, and admit uniformly contracted
 embedded intrinsic disks on a compact exhaustion in measure. -/
 theorem pesin_unstable_with_path_lifts {β : ℝ} (T : C1PlusHolderDiffeo I M β) (μ : Measure M)
@@ -138,7 +138,7 @@ theorem pesin_unstable_with_path_lifts {β : ℝ} (T : C1PlusHolderDiffeo I M β
   exact ⟨hU, by simpa only [one_mul] using hLower,
     by simpa only [one_mul, R, two_mul, add_halves] using hExp⟩
 
-/-- **Theorem 4.4** (Pesin).  Let `μ` be an ergodic invariant probability of the `C^{1+β}`
+/-- **Theorem 5.4** (Pesin).  Let `μ` be an ergodic invariant probability of the `C^{1+β}`
 diffeomorphism `T`, and let `lam > 0` be its smallest positive Lyapunov exponent.  Then there is
 a family of leaves `L x` such that for `μ`-a.e. `x`, `W^u(x)` is the injectively immersed
 `C^{1+β}` submanifold `L x`; and for `0 < τ < τ₀` there are compact sets `P τ` (the Pesin sets

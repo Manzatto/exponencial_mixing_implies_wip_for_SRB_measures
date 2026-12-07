@@ -3,8 +3,7 @@ import RenormalisationCLT.Section2BL
 /-!
 # Polygonal paths and concatenation
 
-Section 2.3 (the polygonal path and equation (2.4)) and Section 6.1 (the concatenation map,
-equation (6.1), Lemma 6.1 and Lemma 6.2).
+The polygonal path in Section 2.3 and the concatenation estimates in Section 4.1.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology Set
@@ -199,7 +198,7 @@ theorem polygonal_one (n : ℕ) (x : M) :
     birkhoffSum_eq_sum]
 
 /-- The polygonal path of a bounded function differs from the polygonal path of another
-function on the same grid by at most the grid maximum (the argument of (2.4)). -/
+function on the same grid by at most the grid maximum (the argument of equation (5)). -/
 theorem dist_polygonal_le (n : ℕ) (x y : M) (v : M → ℝ) :
     dist (polygonal T u n x) (polygonal T v n y) ≤
       (Finset.range (n + 1)).sup' Finset.nonempty_range_add_one
@@ -225,8 +224,8 @@ theorem dist_polygonal_le (n : ℕ) (x y : M) (v : M → ℝ) :
   exact abs_sum_clamp_le (fun i => u (T^[i] x) - v (T^[i] y)) n (by positivity)
     (mul_le_of_le_one_right (Nat.cast_nonneg n) ht1)
 
-/-- Equation (2.4). -/
-theorem eq_2_4 (n : ℕ) (hn : 1 ≤ n) (x y : M) :
+/-- Equation (5). -/
+theorem polygonal_dist_eq_max (n : ℕ) (hn : 1 ≤ n) (x y : M) :
     dist (polygonal T u n x) (polygonal T u n y) =
       (Finset.range (n + 1)).sup' Finset.nonempty_range_add_one
         (fun i => |birkhoffSum T u i x - birkhoffSum T u i y|) / Real.sqrt n := by
@@ -265,8 +264,8 @@ theorem continuous_concat : Continuous concat := by
       ((continuous_const.mul (continuous_subtype_val.comp continuous_snd)).sub continuous_const))
   · exact Continuous.eval (continuous_snd.comp continuous_fst) continuous_const
 
-/-- Equation (6.1), on `𝒞₀ × 𝒞₀`. -/
-theorem eq_6_1 (u u' v v' : PathSpace) (hv : v 0 = 0) (hv' : v' 0 = 0) :
+/-- The concatenation estimate of Section 4.1, on `𝒞₀ × 𝒞₀`. -/
+theorem concat_norm_sub_le (u u' v v' : PathSpace) (hv : v 0 = 0) (hv' : v' 0 = 0) :
     dist (concat (u, v)) (concat (u', v')) ≤ (dist u u' + dist v v') / Real.sqrt 2 := by
   rw [ContinuousMap.dist_le (by positivity)]
   intro t
@@ -345,8 +344,8 @@ theorem Standing.measurable_U (S : Standing M) (n : ℕ) : Measurable (S.U n) :=
 theorem Standing.measurable_V (S : Standing M) (n : ℕ) : Measurable (S.V n) :=
   S.measurable_W n
 
-/-- **Lemma 6.1**. -/
-theorem Lemma_6_1 (S : Standing M) (m : ℕ) (hm : 1 ≤ m) (x : M) :
+/-- **Lemma 4.1**. -/
+theorem Lemma_4_1 (S : Standing M) (m : ℕ) (hm : 1 ≤ m) (x : M) :
     S.W (2 * m) (S.T.symm^[m] x) = concat (S.U m x, S.V m x) := by
   set y := S.T.symm^[m] x with hy
   have hTy : S.T^[m] y = x :=
@@ -392,8 +391,8 @@ theorem Lemma_6_1 (S : Standing M) (m : ℕ) (hm : 1 ≤ m) (x : M) :
   rw [eW, eU, eV, e0, Nat.cast_mul, Nat.cast_ofNat, Real.sqrt_mul zero_le_two, sub_zero,
     ← add_div, div_div, mul_comm (Real.sqrt m)]
 
-/-- **Lemma 6.1**, consequence: `ℙ_{2m} = Γ_* Law_μ(U_m, V_m)`. -/
-theorem Lemma_6_1_law (S : Standing M) (m : ℕ) (hm : 1 ≤ m) :
+/-- **Lemma 4.1**, consequence: `ℙ_{2m} = Γ_* Law_μ(U_m, V_m)`. -/
+theorem Lemma_4_1_law (S : Standing M) (m : ℕ) (hm : 1 ≤ m) :
     (S.P (2 * m) : Measure PathSpace) =
       (S.μ.map (fun x => (S.U m x, S.V m x))).map concat := by
   have hUV : Measurable fun x => (S.U m x, S.V m x) :=
@@ -401,7 +400,7 @@ theorem Lemma_6_1_law (S : Standing M) (m : ℕ) (hm : 1 ≤ m) :
   rw [Measure.map_map continuous_concat.measurable hUV]
   have hfun : concat ∘ (fun x => (S.U m x, S.V m x)) = S.W (2 * m) ∘ (S.T.symm^[m]) := by
     funext x
-    exact (Lemma_6_1 S m hm x).symm
+    exact (Lemma_4_1 S m hm x).symm
   rw [hfun, ← Measure.map_map (S.measurable_W _) (S.T.symm.continuous.iterate m).measurable]
   have hmp : MeasurePreserving (S.T.symm^[m]) S.μ S.μ := by
     have h1 : MeasurePreserving S.T.toMeasurableEquiv S.μ S.μ := S.inv
@@ -409,8 +408,8 @@ theorem Lemma_6_1_law (S : Standing M) (m : ℕ) (hm : 1 ≤ m) :
   rw [hmp.map_eq]
   rfl
 
-/-- **Lemma 6.2**. Here `a` is any bound for `‖f‖_∞`. -/
-theorem Lemma_6_2 (S : Standing M) (n : ℕ) (hn : 2 ≤ n) (a : ℝ) (ha : ∀ y, |S.f y| ≤ a) :
+/-- **Lemma 4.2**. Here `a` is any bound for `‖f‖_∞`. -/
+theorem Lemma_4_2 (S : Standing M) (n : ℕ) (hn : 2 ≤ n) (a : ℝ) (ha : ∀ y, |S.f y| ≤ a) :
     (∀ x, dist (S.W n x) (S.W (2 * (n / 2)) x) ≤ 2 * a / Real.sqrt n) ∧
     dBL (S.P n : Measure PathSpace) (S.P (2 * (n / 2)) : Measure PathSpace) ≤
       2 * a / Real.sqrt n := by

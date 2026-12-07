@@ -9,7 +9,7 @@ Definitions used to state, in Lean, the results of
 
   C. Maldonado, *Exponential mixing implies Bernoulli for SRB measures*, arXiv:2504.04044v2,
 
-that the paper uses (Theorem 4.6 = Maldonado's Lemma 5.2, and its proof).  Everything here is a
+that the paper uses (Theorem 5.6 = Maldonado's Lemma 5.2, and its proof).  Everything here is a
 definition; the statements are in the other files of this directory, see `BLUEPRINT.md`.
 
 ## Conventions

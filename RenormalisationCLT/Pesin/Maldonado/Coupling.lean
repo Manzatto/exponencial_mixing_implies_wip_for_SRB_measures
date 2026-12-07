@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Couplings of two probabilities matched on finitely many pairs of sets
 
-This is the measure-theoretic core of Step 2 of the proof of Proposition 4.8 of the paper
+This is the measure-theoretic core of the proof of Proposition 5.8 of the paper
 (the construction of the couplings `Π_{W,W'}`).
 
 Let `ν, ν'` be probabilities on `X`, `(A j)_{j ∈ J}`, `(A' j)_{j ∈ J}` two finite families of
@@ -176,7 +176,7 @@ theorem exists_coupling_of_matched (ν ν' : Measure X) [IsProbabilityMeasure ν
         rw [hQ, _root_.add_apply]; exact le_self_add
 
 omit [MeasurableSpace X] in
-/-- The orbit-diameter estimate in Step 1 of Proposition 4.8. Each point in a target cell
+/-- The orbit-diameter estimate in the proof of Theorem 5.6. Each point in a target cell
 shadows a point in the corresponding subset of the reference plaque. The reference subset
 has diameter at most `exp (-2 * ell * n)`, where `exp ell` bounds the expansion in one step. -/
 theorem orbit_dist_le_of_shadowing_reference_cell [PseudoMetricSpace X] (T : X → X)
@@ -225,7 +225,7 @@ theorem orbit_dist_le_of_shadowing_reference_cell [PseudoMetricSpace X] (T : X �
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hmR (neg_nonpos.mpr hc))) (by positivity)
 
-/-- Step 2 of Proposition 4.8. If each conditional measure sees the target cells with the
+/-- The coupling in Proposition 5.8. If each conditional measure sees the target cells with the
 lower mass bound in (B1), and each cell satisfies the strengthened (B2), the conditional
 measures can be coupled with exceptional mass at most `3 * ε`. Here `n₀` is the entrance
 time into the cells, and `[b,m]` is the time window to be controlled. -/

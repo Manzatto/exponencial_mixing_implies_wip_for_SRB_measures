@@ -4,7 +4,7 @@ import RenormalisationCLT.Pesin.Defs.Unstable
 import RenormalisationCLT.Pesin.Defs.SRB
 
 /-!
-# Section 4.1 of the paper: definitions and statements
+# Section 5.1 of the paper: definitions and statements
 
 See `DESIGN.md` in this directory.
 -/

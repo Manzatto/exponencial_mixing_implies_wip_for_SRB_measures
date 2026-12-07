@@ -2,18 +2,18 @@ import RenormalisationCLT.Paths
 import RenormalisationCLT.Section3
 
 /-!
-# Section 5: asymptotic independence of the past and the future
+# Section 6: asymptotic independence of the past and the future
 
-Proposition 5.1.  The SRB property enters only through `SRBInput`, that is, through
-Theorem 4.4 (iii) and Propositions 4.7–4.8 (Remark 5.2).  On `𝒞⁰ × 𝒞⁰` the bounded Lipschitz
+Proposition 6.1.  The SRB property enters only through `SRBInput`, that is, through
+Theorem 5.4 (iii) and Propositions 5.7–5.8.  On `𝒞⁰ × 𝒞⁰` the bounded Lipschitz
 distance is taken with respect to Mathlib's max metric; this gives a (slightly weaker) statement
-which suffices for Proposition 6.6.
+which suffices for Proposition 4.6.
 
 Organisation of the proof.  Instead of the conditional measure `μ_G` of the paper we work with the
 sub-probability `∫_{G} μ_W dζ(W)`, see `Section5.core_independence`, which contains Steps 3–5 in
 an abstract form (a measure `μ` disintegrated over pieces by a Markov kernel).  The deletion of the
 first `b` increments of the future path (Step 2) is done with the polygonal path of a modified
-observable on the skew product `M × ℕ` (`Section5.futureCut`), so that the estimate (2.4) of
+observable on the skew product `M × ℕ` (`Section5.futureCut`), so that the estimate (5) of
 `dist_polygonal_le` applies directly.
 -/
 
@@ -77,7 +77,7 @@ lemma abs_integral_sub_disint_le (μ : Measure M) [IsProbabilityMeasure μ] (ζ 
   linarith
 
 set_option maxHeartbeats 5000000 in
-/-- The measure-theoretic core of Steps 3–5 of the proof of Proposition 5.1. -/
+/-- The measure-theoretic core of Steps 3–5 of the proof of Proposition 6.1. -/
 lemma core_independence (μ : Measure M) [IsProbabilityMeasure μ] (ζ : Measure Ξ)
     [IsFiniteMeasure ζ] (κ : Kernel Ξ M) [IsMarkovKernel κ] {K : Set M} (hK : MeasurableSet K)
     (hdis : μ.restrict K = κ ∘ₘ ζ) {G : Set Ξ} (hG : MeasurableSet G)
@@ -607,8 +607,8 @@ open Section5
 
 variable {M : Type*} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
 
-/-- **Proposition 5.1**. -/
-theorem Proposition_5_1 (S : Standing M) (hSRB : SRBInput S.T S.μ) :
+/-- **Proposition 6.1**. -/
+theorem Proposition_6_1 (S : Standing M) (hSRB : SRBInput S.T S.μ) :
     Tendsto (fun m : ℕ => dBL (S.μ.map (fun x => (S.U m x, S.V m x)))
       ((S.P m : Measure PathSpace).prod (S.P m : Measure PathSpace))) atTop (𝓝 0) := by
   obtain ⟨Cs, -, -, hCs, -, -, -, -, hmax⟩ := Lemma_3_2 S

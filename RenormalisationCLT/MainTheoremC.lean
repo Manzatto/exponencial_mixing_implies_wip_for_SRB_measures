@@ -111,7 +111,7 @@ private theorem brownian_renormPath {P : Measure PathSpace} [IsProbabilityMeasur
       simpa only [NNReal.coe_one, mul_one, ident_ev_one'] using
         ident_map_eval_of_isBrownianLaw hP 1 le_rfl
     rw [ident_map_dyadicIncrements_zero _ hstart, ident_endpoint_renorm _ h0, hEnd,
-      (Lemma_6_7_d (sq_nonneg s)).2]
+      (Lemma_4_9_d (sq_nonneg s)).2]
     simp
   | succ r =>
     rw [ident_map_dyadicIncrements_renormPath _ _ r (map_dyadicIncrements_brownian hP r)]
@@ -150,7 +150,7 @@ private theorem asymptoticIndependence_of_wip (S : Standing M) (P : ProbabilityM
     filter_upwards [eventually_ge_atTop (1 : ℕ)] with m hm
     apply ProbabilityMeasure.toMeasure_injective
     change ((S.P (2 * m) : Measure PathSpace)).map splitPath = (J m : Measure _)
-    rw [Lemma_6_1_law S m hm]
+    rw [Lemma_4_1_law S m hm]
     apply map_concat_map_splitPath
     refine (ae_map_iff ((S.measurable_U m).prodMk (S.measurable_V m)).aemeasurable
       (measurableSet_eq_fun ((continuous_eval_const 0).measurable.comp measurable_snd)

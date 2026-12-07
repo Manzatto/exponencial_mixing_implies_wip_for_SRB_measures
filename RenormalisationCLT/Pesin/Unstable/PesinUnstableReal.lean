@@ -59,7 +59,7 @@ theorem pesin_unstable_of_contMDiffHolder {k : ℕ} (hk : 2 ≤ k) {σ : ℝ} (h
           (by linarith [hlam.1])) hx hlam.1 hδ hdSmall hTemp hs hu hgap hfast hRate⟩
 
 set_option maxHeartbeats 1200000 in
-/-- **Theorem 4.4 at real order `s > 1`.** The global unstable leaves and the
+/-- **Theorem 5.4 at real order `s > 1`.** The global unstable leaves and the
 uniform embedded intrinsic disks have the full regularity of the dynamics. -/
 theorem pesin_unstable_of_contMDiffReal {s : ℝ} (hs : 1 < s) (F : M ≃ₘ^1⟮I, I⟯ M)
     (hF : IsContMDiffReal I I s F) (hInv : IsContMDiffReal I I s F.symm)

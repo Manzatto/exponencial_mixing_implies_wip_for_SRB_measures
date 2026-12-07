@@ -314,7 +314,7 @@ theorem eventually_mul_exp_le {C g : ℝ} (hg : 0 < g) :
   exact mul_le_mul_of_nonneg_right hi (Real.exp_pos _).le
 
 /-- **Every leaf point approaches the base orbit exponentially in the past**, i.e.
-`range leafParam ⊆ W^u(Φ 0 0)` (Definition 4.3), provided the tempering rate `ε` of the charts
+`range leafParam ⊆ W^u(Φ 0 0)` (Definition 5.3), provided the tempering rate `ε` of the charts
 is below the rate `γ`. -/
 theorem exists_backward_rate (hR : Realizes r T Φ ρ) (hγ : 0 < r.γ) (hρ : 0 < ρ) {K ε : ℝ}
     (hK : 0 ≤ K) (hε : ε < r.γ) (hlip : TemperedLip Φ ρ K ε) (u : U) :

@@ -1,4 +1,4 @@
-# Section 4.1 in Lean: design notes
+# Section 5.1 in Lean: design notes
 
 Files (namespace `RenormalisationCLT.Pesin`; `All.lean` imports all four):
 
@@ -30,7 +30,7 @@ instances, not the norm of `E`. This was checked: `‖v‖ = ‖(v : E)‖` is n
 * **Derivative cocycle**: `D_xTⁿ = mfderiv I I T^[n] x`. **`HasLyapunovExp I T x v χ`** says
   `(1/n) log ‖D_xTⁿ v‖ → χ`, which is (4.1). `lyapunovExponent` is the `limUnder`.
   `exponentsAt I T x = {χ(x,v) : v ≠ 0, limit exists}`.
-* **Theorem 4.1** has two forms. (a) `oseledets_lyapunov` is the paper's statement for any invariant
+* **Theorem 5.1** has two forms. (a) `oseledets_lyapunov` is the paper's statement for any invariant
   probability ν. It gives measurable, a.e. `T`-invariant `k`, `χ` with `k ≤ dim M` and `χ` strictly
   increasing on `[0,k)`. Every `v ≠ 0` has its exponent among the `χ x i`, and each of them is
   attained. Indices are shifted by one relative to the paper. (b) `oseledets_splitting_manifold` is
@@ -38,10 +38,10 @@ instances, not the norm of `E`. This was checked: `‖v‖ = ‖(v : E)‖` is n
   and backward exponent `-lamᵢ` (through `T.symm`). This mirrors `ErgodicTheory.oseledets_splitting`
   and uses the same `StrictAnti` convention. Measurability of a subspace field means its graph is
   Borel in `TangentBundle I M` (`MeasurableSubspaceField`).
-* **Definition 4.2**: `HasPositiveExponent` means that a.e. some exponent is `> 0`, i.e. `χ_{k(x)}(x) > 0`.
-  `IsSmallestPositiveExponent T ν lam` gives the `λ` of Theorem 4.4: an a.e. exponent that is `≤`
+* **Definition 5.2**: `HasPositiveExponent` means that a.e. some exponent is `> 0`, i.e. `χ_{k(x)}(x) > 0`.
+  `IsSmallestPositiveExponent T ν lam` gives the `λ` of Theorem 5.4: an a.e. exponent that is `≤`
   every positive exponent a.e. For ergodic ν the exponents are a.e. constant.
-* **Definition 4.3**: `globalUnstable T x = {y | ∃ c > 0, eventually d(T⁻ⁿx, T⁻ⁿy) ≤ e^{-cn}}`. This
+* **Definition 5.3**: `globalUnstable T x = {y | ∃ c > 0, eventually d(T⁻ⁿx, T⁻ⁿy) ≤ e^{-cn}}`. This
   is the paper's `limsup (1/n) log d < 0` with `log 0 = -∞`, so `x ∈ W^u(x)` (`mem_globalUnstable_self`).
   "Immersed submanifold" is **`ImmersedLeaf I M β`**: an injective `C^{1+β}` immersion
   `param : ℝ^u → M` (`EuclideanSpace ℝ (Fin u)`, injective `mfderiv`). It has the following
@@ -67,7 +67,7 @@ instances, not the norm of `E`. This was checked: `‖v‖ = ‖(v : E)‖` is n
   `⋃ₙ Tⁿ W^u_loc(T⁻ⁿx) ≅ ℝ^u`. An alternative was the length metric of `M`-paths contained in the set
   `W^u(x)`. It was rejected: it equals the leaf distance only for weakly embedded leaves, which is
   not clear for Pesin leaves, and it can only enlarge balls, which would strengthen (4.2).
-* **Theorem 4.4** (`pesin_unstable`): `T` is `C^{1+β}`, μ is ergodic and invariant, and `lam` is the
+* **Theorem 5.4** (`pesin_unstable`): `T` is `C^{1+β}`, μ is ergodic and invariant, and `lam` is the
   smallest positive exponent. The conclusion is that there are leaves `L` with
   `IsUnstableLeaf T x (L x)` a.e., `τ₀ > 0`, compact `P τ`, `ξ τ > 0`, and `C τ` for `τ ∈ (0,τ₀)`
   such that:
@@ -76,7 +76,7 @@ instances, not the norm of `E`. This was checked: `‖v‖ = ‖(v : E)‖` is n
   * (iii) (4.2) holds with `e^{-lam i/2}`.
 
   Ergodicity is assumed: in the paper μ is mixing, and λ needs constant exponents.
-* **Definition 4.5**:
+* **Definitions 1.1 and 5.5**:
   * `MeasurablePartition M` is a countable generating family of measurable sets, with
     `atom x = {y | same membership pattern}`. These are exactly Rokhlin's measurable partitions
     (mod 0). A partition of a full-measure set reduces to this by adding the complement as one atom.
@@ -98,8 +98,8 @@ instances, not the norm of `E`. This was checked: `‖v‖ = ‖(v : E)‖` is n
 
 ## Scope of the proved results
 
-`oseledets_lyapunov` and `oseledets_splitting_manifold` use ergodicity. Theorem 4.1 of the
-manuscript allows general invariant probabilities. Theorem 4.4 now follows from the assembled
+`oseledets_lyapunov` and `oseledets_splitting_manifold` use ergodicity. Theorem 5.1 of the
+manuscript allows general invariant probabilities. Theorem 5.4 now follows from the assembled
 unstable leaves and compact Pesin blocks. The proof of `exists_srbMeasure` also uses the effective
 equidistribution result of Maldonado. Its remaining geometric inputs are tracked in the
 [Maldonado blueprint](../Maldonado/BLUEPRINT.md).

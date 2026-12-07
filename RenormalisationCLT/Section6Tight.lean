@@ -2,9 +2,9 @@ import RenormalisationCLT.Paths
 import RenormalisationCLT.Section3
 
 /-!
-# Section 6.2: tightness
+# Section 4.2: tightness
 
-Lemma 6.3 and Corollary 6.5.  Theorem 6.4 (Billingsley) is `Theorem_6_4` in
+Lemma 4.3 and Corollary 4.5.  Theorem 4.4 (Billingsley) is `Theorem_4_4` in
 `RenormalisationCLT.Cited`.
 -/
 
@@ -93,7 +93,7 @@ theorem tight_pow_four_le_of_abs_le {X a d D : ℝ} (hX : |X| ≤ a * d) (hd0 : 
     _ = a ^ 4 * d ^ 4 := by ring
     _ ≤ a ^ 4 * D ^ 2 := mul_le_mul_of_nonneg_left (h2.trans h3) ha4
 
-/-- The pointwise estimate behind Lemma 6.3. -/
+/-- The pointwise estimate behind Lemma 4.3. -/
 theorem tightPolyG_sub_pow_four_le (n : ℕ) (x : M) {a : ℝ} (ha : ∀ y, |u y| ≤ a)
     {p q : ℝ} (hp0 : 0 ≤ p) (hpq : p ≤ q) (hqn : q ≤ n) :
     (tightPolyG T u n x q - tightPolyG T u n x p) ^ 4 ≤
@@ -179,8 +179,8 @@ theorem Standing.tight_integral_birkhoffSum_pow_four_le (S : Standing M) (M₄ :
     rw [div_le_iff₀ (by positivity)] at h
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
 
-/-- **Lemma 6.3**. -/
-theorem Lemma_6_3 (S : Standing M) :
+/-- **Lemma 4.3**. -/
+theorem Lemma_4_3 (S : Standing M) :
     ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n → ∀ s t : I, s ≤ t →
       ∫ x, |S.W n x t - S.W n x s| ^ 4 ∂S.μ ≤ C * ((t : ℝ) - s) ^ 2 := by
   obtain ⟨a, ha0, ha⟩ := S.tight_abs_f_le
@@ -248,7 +248,7 @@ theorem Standing.tight_P_map_eval_zero (S : Standing M) (n : ℕ) :
   rw [this, Measure.map_const]
   simp
 
-/-- Markov's inequality and Lemma 6.3: the increment hypothesis of Theorem 6.4. -/
+/-- Markov's inequality and Lemma 4.3: the increment hypothesis of Theorem 4.4. -/
 theorem Standing.tight_meas_inc_le (S : Standing M) (C : ℝ)
     (hC : ∀ n : ℕ, 1 ≤ n → ∀ s t : I, s ≤ t →
       ∫ x, |S.W n x t - S.W n x s| ^ 4 ∂S.μ ≤ C * ((t : ℝ) - s) ^ 2)
@@ -277,10 +277,10 @@ theorem Standing.tight_meas_inc_le (S : Standing M) (C : ℝ)
     rw [le_div_iff₀ (by positivity)]
     linarith [hC n hn s t hst]
 
-/-- Tightness of `{ℙ_n}` (first part of Corollary 6.5). -/
+/-- Tightness of `{ℙ_n}` (first part of Corollary 4.5). -/
 theorem Standing.isTight_P (S : Standing M) :
     IsTightMeasureSet (range fun n => (S.P n : Measure PathSpace)) := by
-  obtain ⟨C, hC⟩ := Lemma_6_3 S
+  obtain ⟨C, hC⟩ := Lemma_4_3 S
   set C' := max C 0 with hC'_def
   have hC'0 : 0 ≤ C' := le_max_right _ _
   have hC' : ∀ n : ℕ, 1 ≤ n → ∀ s t : I, s ≤ t →
@@ -294,7 +294,7 @@ theorem Standing.isTight_P (S : Standing M) :
     rw [Real.rpow_neg hl.le, Real.rpow_two, sq_abs, ← mul_sub, mul_pow, Real.sq_sqrt hC'0]
     norm_num
     ring
-  refine Theorem_6_4 (fun n => (S.P n : Measure PathSpace)) (Real.sqrt C') ?_ ?_
+  refine Theorem_4_4 (fun n => (S.P n : Measure PathSpace)) (Real.sqrt C') ?_ ?_
   · intro n
     show ∀ᵐ w ∂(S.μ.map (S.W n)), w 0 = 0
     rw [ae_map_iff (S.measurable_W n).aemeasurable
@@ -318,8 +318,8 @@ theorem Standing.isCompact_closure_range_P (S : Standing M) : IsCompact (closure
   convert S.isTight_P using 1
   ext ν; simp
 
-/-- **Corollary 6.5**. -/
-theorem Corollary_6_5 (S : Standing M) :
+/-- **Corollary 4.5**. -/
+theorem Corollary_4_5 (S : Standing M) :
     IsTightMeasureSet (range fun n => (S.P n : Measure PathSpace)) ∧
     ∀ k : ℕ → ℕ, ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ P' : ProbabilityMeasure PathSpace,
       Tendsto (fun l => S.P (k (φ l))) atTop (𝓝 P') := by

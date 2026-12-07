@@ -1,12 +1,12 @@
-# Maldonado blueprint (Section 4.2 of the paper)
+# Maldonado blueprint (Section 5.2 of the paper)
 
 Formal blueprint of the part of the proof that uses
 
 * Amadeus Maldonado, *Exponential mixing implies Bernoulli for SRB measures*, arXiv:2504.04044v2
   (the "source"; references below use the **LaTeX labels** of `EMBSRBv2.tex`, with the paper's
   numbering where the paper cites it), and
-* the paper `main_new.tex`, Section 4.2: Theorem 4.6 (= source Lemma 5.2), Proposition 4.7,
-  Proposition 4.8.
+* the paper `main_new.tex`, Section 5.2: Theorem 5.6 (= source Lemma 5.2), Proposition 5.7,
+  Proposition 5.8.
 
 The build target is `RenormalisationCLT.Pesin.Maldonado.All`. The chart estimates,
 the SRB density formula, the good-box construction, the fake center-stable
@@ -15,7 +15,7 @@ The Riemannian endpoints `Theorem_A_Riemannian` and `Corollary_B_Riemannian`
 have been checked with `#print axioms`, which reports `propext`,
 `Classical.choice` and `Quot.sound`.
 
-Theorem 4.4 is proved in `Pesin/Unstable/PesinTheorem.lean`. Its stronger form supplies
+Theorem 5.4 is proved in `Pesin/Unstable/PesinTheorem.lean`. Its stronger form supplies
 uniform lifts of paths on the unstable leaves. The bridge uses these lifts and the affine
 charts retained by d2 when applying the intrinsic radius bound of a13.
 `Pesin/Unstable/PesinUnstableReal.lean` gives the full real regularity of the
@@ -32,14 +32,14 @@ leaf parametrizations and of the disks on the compact Pesin blocks.
 | `GoodBoxes.lean` | (b1) Lemma 3.1 `goodbox` with (P1)–(P8) (`IsGoodBoxFamily`, `BoxFamily.P8`) |
 | `Proofs/GoodBoxesMixing.lean` | (b2) Mixing of good boxes, using quantitative openness of Riemannian charts |
 | `FakeCS.lean` | (c1) Proposition 4.1 `fakecsconstruction` with (F1)–(F3); `deltaOf ε = ε^{100^{100}}` |
-| `Lemma52.lean` | (d1) Lemma 5.1 `MainLemma`; (d2) **effective Lemma 5.2** (`Lemma52Data`) |
+| `Lemma52.lean` | (d1) Lemma 5.1 `MainLemma`; (d2) **effective form of Maldonado’s Lemma 5.2** (`Lemma52Data`) |
 | `Lemma52Connected.lean` | (d2) Whole plaques with the path connectedness in (U2) |
 | `Lemma52IntrinsicWhole.lean` | Exact measurable fibers with Pesin anchors and intrinsic diameter bounds |
 | `Lemma52Subordinate.lean` | Intrinsic path connectedness and neighborhoods in the whole plaques |
-| `Lemma52AnyEpsilon.lean` | Theorem 4.6 for every positive tolerance, with the exact intermediate time, (U1), (U2), (B1) and (B2) |
-| `Coupling.lean` | `exists_coupling_of_matched` (**proved**), the core of Step 2 of Prop. 4.8 |
+| `Lemma52AnyEpsilon.lean` | Maldonado’s qualitative estimate for every positive tolerance, with the exact intermediate time and whole subordinate plaques |
+| `Coupling.lean` | `exists_coupling_of_matched` (**proved**), the core of the proof of Proposition 5.8 |
 | `Bridge.lean` | (e) Props. 4.7/4.8 (`piecesData_of_lemma52`), `exists_srbMeasure_of_pesinData`, `Pesin.exists_srbMeasure` |
-| `WholePiecesCouplings.lean` | Props. 4.7–4.8 for the same exact measurable partition, using its whole connected pieces |
+| `WholePiecesCouplings.lean` | Props. 5.7–5.8 for the same exact measurable partition, using its whole connected pieces |
 | `Proofs/UnstableHolonomyGlobalPartition.lean` | Absolutely continuous conditionals on a subordinate unstable partition for an absolutely continuous ambient probability |
 
 ## Bridge to Theorem A
@@ -56,7 +56,7 @@ from `Proofs/UnstableHolonomyGoodBoxesExistence.lean` supply the local
 disintegrations, and `Proofs/UnstableHolonomyGlobalPartition.lean` glues
 them into one subordinate partition on a set of full measure.
 
-### Parameter choices in `exists_srbMeasure_of_pesinData` (proof of Prop. 4.7)
+### Parameter choices in `exists_srbMeasure_of_pesinData` (proof of Proposition 5.7)
 
 The choices are those of the paper:
 
@@ -73,7 +73,7 @@ The choices are those of the paper:
 The pieces lie in `G`, a measurable conull set on which `L x` is the unstable leaf. Then (U2) and
 (a13) give `piece ⊆ W^u_{r_{q,m}}(x)`, the intrinsic ball, for every `x` in the piece.
 
-### Coupling (Step 2 of Prop. 4.8): deviation from the paper
+### The coupling in Proposition 5.8
 
 The paper uses non-atomicity to cut subsets of mass exactly `μ(B_j)/(1+ε)`.
 `exists_coupling_of_matched` instead takes
@@ -195,7 +195,7 @@ Difficulty scale:
 | id | Lean name | source | statement | deps | diff. |
 |---|---|---|---|---|---|
 | a12 | `exists_lyapunovCharts` | Def. `regular`, Thm 2.2 of [ExpMix], Lemma `LyapCharts`, `(SlowExp)`, Lemma `changecoordinates` | existence of `LyapunovCharts` at every small `δ`, with `du ≥ 1` and `du + ds = dim M` | Oseledets splitting, tempered Lyapunov norms, Hölder adapted frames, and affine rescalings of a finite smooth atlas | VH |
-| a13 | `localUnstable_subset_leafBall` | paper, proof of Prop. 4.7 (`Θ_q`) | `W^u_ρ(z) ⊆ W^u_{Θρ}(y)` in the assembled leaf for sufficiently small `ρ` | a2, a3, affine charts and the path lifts from Theorem 4.4 | proved |
+| a13 | `localUnstable_subset_leafBall` | paper, proof of Proposition 5.7 (`Θ_q`) | `W^u_ρ(z) ⊆ W^u_{Θρ}(y)` in the assembled leaf for sufficiently small `ρ` | a2, a3, affine charts and the path lifts from Theorem 5.4 | proved |
 | a14 | `srb_condMeasure_approx` | Lemma `SRBdensityHol` (and `SRBdensity` = LY (6.1), Lemma `JuHol`, Cor. `JacHolderCor`) | for plaque disintegrations: `κ_w(A) ∼_{1+ε} m^u(A∩W)/m^u(W)` | a3, Ledrappier–Young (independence of the partition, density formula), log-Hölder `J^u` | VH |
 | a15 | `ae_dim_pos_of_unstableLeaf` | paragraph after Def. 4.5 of the paper | `0 < dim L x` a.e. (used for non-atomicity via `nullSingletons_of_leaf_conditionals`) | Pesin's unstable manifold theorem at regular points; a12 and the chart-level unstable manifold theorem | M–H |
 
@@ -217,7 +217,7 @@ Difficulty scale:
 | id | Lean name | source | statement | deps | diff. |
 |---|---|---|---|---|---|
 | d1 | `maldonado_lemma51` | Lemma 5.1 `MainLemma` (Sec. 5.1), scales `scaleslemma` | unstable pieces of size `∼ξ_n` (`UnstablePieces`) with (U1)–(U3) and (E1) for any good boxes `C̄_i` | b1, b2, a11, a14 | VH |
-| d2 | `maldonado_lemma52_effective` | Lemma 5.2 `MainLemma2` (= paper Thm 4.6) + paper Prop. 4.8 **Step 1** | `Lemma52Data`: (U1); (U2) as `piece ⊆ W^u_{Λξ_{n'}}(z)`, `z ∈ 𝒫_τ`; Rokhlin disintegration; `K ⊆ G`; (B1); **sharp (B2)** `d(T^ky, T^ky') ≤ C_B e^{-δn}`, `C_B = 2τ⁻²+1 ≥ 0` | d1, b1, c1, a11, a14, a2, a9/(F3); refinement of `B̂_{l,j}` to diameter `q²L^{-2n}`, keeping the covering condition (paper's (5.25)); estimates (5.26)–(5.35) of the source | H (given d1, b1, c1) |
+| d2 | `maldonado_lemma52_effective` | Maldonado’s Lemma 5.2 and the effective bounds of Theorem 5.6 | `Lemma52Data`: (U1); (U2) as `piece ⊆ W^u_{Λξ_{n'}}(z)`, `z ∈ 𝒫_τ`; Rokhlin disintegration; `K ⊆ G`; (B1); **sharp (B2)** `d(T^ky, T^ky') ≤ C_B e^{-δn}`, `C_B = 2τ⁻²+1 ≥ 0` | d1, b1, c1, a11, a14, a2, a9/(F3); refinement of `B̂_{l,j}` to diameter `q²L^{-2n}`, keeping the covering condition (paper's (5.25)); estimates (5.26)–(5.35) of the source | H (given d1, b1, c1) |
 
 ## Suggested distribution
 

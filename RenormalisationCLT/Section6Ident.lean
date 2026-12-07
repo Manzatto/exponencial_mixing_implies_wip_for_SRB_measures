@@ -4,9 +4,9 @@ import RenormalisationCLT.Section2EM
 import RenormalisationCLT.CitedProofs.Brownian
 
 /-!
-# Sections 6.5 and 6.6: identification of the limit, proof of Theorem A (i) and (ii)
+# Sections 4.5 and 4.6: identification of the limit, proof of the forward implication of Theorem C
 
-Lemma 6.8, Lemma 6.9 and the proof of items (i) and (ii) of Theorem A.
+Lemma 4.11, Lemma 4.12 and the proof of items (i) and (ii) of Theorem A.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology Set
@@ -125,7 +125,7 @@ theorem ident_dyadicIncrements_concat_finR (r : ℕ) (p : PathSpace × PathSpace
   · rw [ident_two_pow_succ_real, div_le_iff₀ (by positivity)]; linarith
   · rw [ident_two_pow_succ_real, div_le_iff₀ (by positivity)]; linarith
 
-/-! ### Lemma 6.9 -/
+/-! ### Lemma 4.12 -/
 
 theorem ident_map_div_sqrt_succ (μ : Measure ℝ) (r : ℕ) {B : Set ℝ} (hB : MeasurableSet B) :
     (μ.map (fun x => x / Real.sqrt (2 ^ (r + 1)))) B =
@@ -138,7 +138,7 @@ theorem ident_map_div_sqrt_succ (μ : Measure ℝ) (r : ℕ) {B : Set ℝ} (hB :
   rw [pow_succ, Real.sqrt_mul (by positivity), div_div]
 
 
-/-! ### Lemma 6.8 -/
+/-! ### Lemma 4.11 -/
 
 theorem ident_abs_pow_three_le_one_add_pow_four (x : ℝ) : |x| ^ 3 ≤ 1 + x ^ 4 := by
   have ha := abs_nonneg x
@@ -174,7 +174,7 @@ theorem Standing.ident_integral_Sn (S : Standing M) (n : ℕ) : ∫ x, S.Sn n x 
         (integral_map hmp.measurable.aemeasurable S.continuous_f.aestronglyMeasurable).symm
     _ = 0 := by rw [hmp.map_eq]; exact S.f_centred
 
-/-- The moment part of Lemma 6.8, for one limit `Q` of a sequence `ℙ_{N_l}`. -/
+/-- The moment part of Lemma 4.11, for one limit `Q` of a sequence `ℙ_{N_l}`. -/
 theorem Standing.ident_endpoint_limit (S : Standing M) (N : ℕ → ℕ)
     (hN : Tendsto N atTop atTop) (Q : ProbabilityMeasure PathSpace)
     (hconv : Tendsto (fun l => S.P (N l)) atTop (𝓝 Q)) (M₄ : ℝ)
@@ -270,7 +270,7 @@ theorem ident_concat_apply_one_eq (p : PathSpace × PathSpace) :
   rw [ident_ev_one', ident_ev_of_one_le _ (by norm_num), ident_ev_of_one_le _ (by norm_num)] at h
   exact h
 
-/-- The renormalisation step of Lemma 6.8: `(ev₁)_* Γ_*(P ⊗ P) = ℛ ((ev₁)_* P)`. -/
+/-- The renormalisation step of Lemma 4.11: `(ev₁)_* Γ_*(P ⊗ P) = ℛ ((ev₁)_* P)`. -/
 theorem ident_endpoint_renorm (P : Measure PathSpace) [IsProbabilityMeasure P]
     (h0 : ∀ᵐ w ∂P, w 0 = 0) :
     (renormPath P).map (fun w => w 1) = renorm (P.map (fun w => w 1)) := by
@@ -285,11 +285,11 @@ theorem ident_endpoint_renorm (P : Measure PathSpace) [IsProbabilityMeasure P]
   simp only [Function.comp_apply, Prod.map]
   rw [ident_concat_apply_one_eq, hp, sub_zero]
 
-/-- The contraction argument of Lemma 6.8. -/
+/-- The contraction argument of Lemma 4.11. -/
 theorem ident_gaussian_of_chain {v K : ℝ} (hv : 0 ≤ v) (ν : ℕ → Measure ℝ)
     (hM : ∀ r, ν r ∈ Mset v) (hK : ∀ r, ∫ x, |x| ^ 3 ∂(ν r) ≤ K)
     (hrec : ∀ r, ν r = renorm (ν (r + 1))) (r : ℕ) : ν r = gaussianReal 0 v.toNNReal := by
-  obtain ⟨hγ, hRγ⟩ := Lemma_6_7_d hv
+  obtain ⟨hγ, hRγ⟩ := Lemma_4_9_d hv
   set γ : Measure ℝ := gaussianReal 0 v.toNNReal
   set C := (K + ∫ x, |x| ^ 3 ∂γ) / 6
   have hs : (1 : ℝ) < Real.sqrt 2 := by
@@ -300,24 +300,24 @@ theorem ident_gaussian_of_chain {v K : ℝ} (hv : 0 ≤ v) (ν : ℕ → Measure
     | zero =>
       intro r
       simp only [pow_zero, mul_one]
-      refine (Lemma_6_7_a (hM r) hγ).2.trans ?_
+      refine (Lemma_4_9_a (hM r) hγ).2.trans ?_
       have := hK r
       simp only [C]; linarith
     | succ k ih =>
       intro r
       calc d3 (ν r) γ = d3 (renorm (ν (r + 1))) (renorm γ) := by rw [← hrec r, hRγ]
-        _ ≤ d3 (ν (r + 1)) γ / Real.sqrt 2 := Lemma_6_7_b (hM _) hγ
+        _ ≤ d3 (ν (r + 1)) γ / Real.sqrt 2 := Lemma_4_9_b (hM _) hγ
         _ ≤ C * (1 / Real.sqrt 2) ^ k / Real.sqrt 2 := by gcongr; exact ih _
         _ = C * (1 / Real.sqrt 2) ^ (k + 1) := by ring
   have hlim : Tendsto (fun k : ℕ => C * (1 / Real.sqrt 2) ^ k) atTop (𝓝 0) := by
     have h1 : 1 / Real.sqrt 2 < 1 := by rw [div_lt_one (by positivity)]; exact hs
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) h1).const_mul C
   have : d3 (ν r) γ ≤ 0 := ge_of_tendsto' hlim (fun k => hbound k r)
-  exact Lemma_6_7_c (hM r) hγ (le_antisymm this (ident_d3_nonneg _ _))
+  exact Lemma_4_9_c (hM r) hγ (le_antisymm this (ident_d3_nonneg _ _))
 
-/-- **Lemma 6.8**.  The sequence `k = n ∘ φ` and the limits `Pr r` are those of
-Proposition 6.6, and `ν r = (ev₁)_* Pr r`. -/
-theorem Lemma_6_8 (S : Standing M) (k : ℕ → ℕ) (hk : Tendsto k atTop atTop)
+/-- **Lemma 4.11**.  The sequence `k = n ∘ φ` and the limits `Pr r` are those of
+Proposition 4.6, and `ν r = (ev₁)_* Pr r`. -/
+theorem Lemma_4_11 (S : Standing M) (k : ℕ → ℕ) (hk : Tendsto k atTop atTop)
     (Pr : ℕ → ProbabilityMeasure PathSpace)
     (hconv : ∀ r : ℕ, Tendsto (fun l => S.P (k l / 2 ^ r)) atTop (𝓝 (Pr r)))
     (hrec : ∀ r : ℕ, (Pr r : Measure PathSpace) = renormPath (Pr (r + 1) : Measure PathSpace))
@@ -408,8 +408,8 @@ theorem ident_map_dyadicIncrements_renormPath (P : Measure PathSpace) [IsProbabi
     Measure.map_apply (by fun_prop) (hs i)
   simp only [happly]
 
-/-- **Lemma 6.9**. -/
-theorem Lemma_6_9 (Pr : ℕ → ProbabilityMeasure PathSpace)
+/-- **Lemma 4.12**. -/
+theorem Lemma_4_12 (Pr : ℕ → ProbabilityMeasure PathSpace)
     (hrec : ∀ r : ℕ, (Pr r : Measure PathSpace) = renormPath (Pr (r + 1) : Measure PathSpace))
     (h0 : ∀ r : ℕ, ∀ᵐ w ∂(Pr r : Measure PathSpace), w 0 = 0) (ℓ r : ℕ) :
     (Pr ℓ : Measure PathSpace).map (dyadicIncrements r) =
@@ -627,7 +627,7 @@ theorem ident_map_dyadicIncrements_wiener {W : Measure PathSpace} (hW : IsBrowni
   rw [ident_dyadicIncrements_eq_comp, ← Measure.map_map (by unfold ident_incSel; fun_prop)
     (ident_measurable_evalFinset _), h1', ident_map_incSel_projectiveFamily]
 
-/-- Section 6.6: a law on paths starting at `0` whose dyadic increments at every level `r` are
+/-- Section 4.6: a law on paths starting at `0` whose dyadic increments at every level `r` are
 independent with law `𝒩(0, 2^{-r} σ²)` is the law of `σ B`. -/
 theorem isBrownianLaw_of_dyadicIncrements {σ : ℝ} (hσ : 0 ≤ σ) (P : Measure PathSpace)
     [IsProbabilityMeasure P] (h0 : ∀ᵐ w ∂P, w 0 = 0)
@@ -675,14 +675,14 @@ theorem limitLaws_of_asymptoticIndependence (S : Standing M) (hAI : S.Asymptotic
         IsBrownianLaw (Real.sqrt S.sigmaSq) (Q : Measure PathSpace) ∧
         Tendsto (fun l => S.P (n (φ l))) atTop (𝓝 Q) := by
     intro n hn
-    obtain ⟨φ, hφ, Pr, hconv, hrec, h0⟩ := Proposition_6_6_of_asymptoticIndependence S hAI n hn
+    obtain ⟨φ, hφ, Pr, hconv, hrec, h0⟩ := Proposition_4_6 S hAI n hn
     have hk : Tendsto (n ∘ φ) atTop atTop := hn.comp hφ.tendsto_atTop
     have hg : ∀ r, (Pr r : Measure PathSpace).map (fun w => w 1) =
         gaussianReal 0 S.sigmaSq.toNNReal :=
-      fun r => (Lemma_6_8 S (n ∘ φ) hk Pr hconv hrec h0 M₄ hM₄ r).2.2.2
+      fun r => (Lemma_4_11 S (n ∘ φ) hk Pr hconv hrec h0 M₄ hM₄ r).2.2.2
     refine ⟨φ, hφ, Pr 0, ?_, ?_⟩
     · refine isBrownianLaw_of_dyadicIncrements (Real.sqrt_nonneg _) _ (h0 0) fun r => ?_
-      rw [Lemma_6_9 Pr hrec h0 0 r, zero_add, hg r, gaussianReal_map_div_const]
+      rw [Lemma_4_12 Pr hrec h0 0 r, zero_add, hg r, gaussianReal_map_div_const]
       congr 1
       funext i
       congr 1
@@ -711,13 +711,13 @@ theorem limitLaws_of_asymptoticIndependence (S : Standing M) (hAI : S.Asymptotic
   refine this.congr fun n => ?_
   exact S.ident_map_P_endpoint n
 
-/-- Section 6.6: **items (i) and (ii) of Theorem A**. -/
+/-- Items (i) and (ii) of Theorem A, by Proposition 6.1 and Theorem C. -/
 theorem Theorem_A_i_ii (S : Standing M) (hSRB : SRBInput S.T S.μ) :
     Summable (fun i : ℕ => |S.corr i|) ∧ 0 ≤ S.sigmaSq ∧
     Tendsto (fun n : ℕ => law S.μ (fun x => S.Sn n x / Real.sqrt n)) atTop
       (𝓝 (gaussian S.sigmaSq)) ∧
     ∃ P : ProbabilityMeasure PathSpace, IsBrownianLaw (Real.sqrt S.sigmaSq) (P : Measure PathSpace) ∧
       Tendsto S.P atTop (𝓝 P) :=
-  limitLaws_of_asymptoticIndependence S (Proposition_5_1 S hSRB)
+  limitLaws_of_asymptoticIndependence S (Proposition_6_1 S hSRB)
 
 end RenormalisationCLT

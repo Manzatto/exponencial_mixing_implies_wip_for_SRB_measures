@@ -3,14 +3,14 @@ import RenormalisationCLT.Pesin.Maldonado.Coupling
 import RenormalisationCLT.Pesin.Unstable.PesinTheorem
 
 /-!
-# (e) Propositions 4.7 and 4.8 of the paper, and the bridge theorem
+# (e) Propositions 5.7 and 5.8 of the paper, and the bridge theorem
 
 The construction uses the geometric results of the preceding sections and `pesin_unstable`.
 
-* `piecesData_of_lemma52` — Proposition 4.7 (i)–(iii) and Step 2 of the proof of
-  Proposition 4.8 (the couplings, via `exists_coupling_of_matched`), for one `(q, m)`.
+* `piecesData_of_lemma52` — Proposition 5.7 (i)–(iii) and the proof of
+  Proposition 5.8 (the couplings, via `exists_coupling_of_matched`), for one `(q, m)`.
 * `Pesin.exists_srbMeasure` gives the abstract SRB input from the geometric data, with the
-  parameter choices of the proof of Proposition 4.7: `ε = q²`, `n = ⌊m/q⌋`, `n' = ⌊εn⌋`,
+  parameter choices of the proof of Proposition 5.7: `ε = q²`, `n = ⌊m/q⌋`, `n' = ⌊εn⌋`,
   `ξ_k = e^{-ak}`, `ω(q) = 3q²`, `c_q = δ = ε^{100^{100}}`, `C_q = C_B`.
 
 -/
@@ -60,7 +60,7 @@ theorem measure_compl_le_of_lt {X : Type*} [MeasurableSpace X] {μ : Measure X}
   · calc (1 : ℝ≥0∞) ≤ ENNReal.ofReal (3 * ε) := ENNReal.one_le_ofReal.2 (by linarith)
       _ ≤ _ := le_self_add
 
-/-- The mass estimate of Step 2 of Proposition 4.8:
+/-- The mass estimate in the proof of Proposition 5.8:
 `1 - S/(1+ε) ≤ 3ε` when `S ≥ μ(X ∩ Y)` and `μ X, μ Y > 1 - ε`. -/
 theorem mass_bound {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 4) {x y s : ℝ≥0∞}
     (hx : ENNReal.ofReal (1 - ε) < x) (hy : ENNReal.ofReal (1 - ε) < y) (hs : x + y ≤ s + 1) :
@@ -84,9 +84,9 @@ theorem mass_bound {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 4) {x y s : �
   have h6 : 3 * ε / (1 + ε) ≤ 3 * ε := div_le_self (by linarith) (by linarith)
   linarith
 
-/-! ## Propositions 4.7 and 4.8 for one pair `(q, m)` -/
+/-! ## Propositions 5.7 and 5.8 for one pair `(q, m)` -/
 
-/-- The matched couplings in Proposition 4.8 depend on the conditional
+/-- The matched couplings in Proposition 5.8 depend on the conditional
 masses and time bounds of the effective lemma. -/
 theorem conditional_couplings_of_lemma52 {M : Type u} [MetricSpace M] [MeasurableSpace M] [BorelSpace M]
     {T : M ≃ₜ M} {μ : Measure M} [IsProbabilityMeasure μ] {lam δ : ℝ}
@@ -157,11 +157,11 @@ theorem conditional_couplings_of_lemma52 {M : Type u} [MetricSpace M] [Measurabl
         _ ≤ 1 + μ (⋃ j ∈ J, Dn.B j) := add_le_add prob_le_one (measure_mono hXY)
         _ = _ := add_comm _ _
 
-/-- **Propositions 4.7 and 4.8 for one `(q, m)`**, from the data of the effective Lemma 5.2 at
+/-- **Propositions 5.7 and 5.8 for one `(q, m)`**, from the data of the effective Lemma 5.2 at
 time `n ≥ m` with `ε = q²` and `n' = ⌊q² n⌋ ≤ ⌊q m⌋`, given that the pieces lie in the intrinsic
 balls `Wu x rr` (which `exists_srbMeasure'` derives from (U2) and
-`localUnstable_subset_leafBall`).  Proposition 4.7 (i)–(iii) are (U1) and the disintegration;
-the couplings are Step 2 of the proof of Proposition 4.8. -/
+`localUnstable_subset_leafBall`).  Proposition 5.7 (i)–(iii) are (U1) and the disintegration;
+the couplings are those of Proposition 5.8. -/
 def piecesData_of_lemma52 {M : Type u} [MetricSpace M] [MeasurableSpace M] [BorelSpace M]
     {T : M ≃ₜ M} {μ : Measure M} [IsProbabilityMeasure μ] (P : PesinData T μ) {lam δ : ℝ}
     {du ds : ℕ} {C : LyapunovCharts T μ lam δ du ds} {τ Λ CB : ℝ} {ξ : ℕ → ℝ} {q : ℝ}
@@ -198,7 +198,7 @@ variable
 
 attribute [local irreducible] bigN deltaOf
 
-/-- **Propositions 4.7–4.8 and non-atomicity, for given Pesin data.**  If `L` is an a.e. family
+/-- **Propositions 5.7–5.8 and non-atomicity, for given Pesin data.**  If `L` is an a.e. family
 of unstable leaves and `D : PesinData` has `D.Wu x r = W^u_r(x)` (intrinsic balls of `L x`), then
 `D` extends to an `SRBMeasure` (this is the `hpieces` step of `Pesin.exists_srbMeasure`). -/
 theorem exists_srbMeasure_of_pesinData {β : ℝ} (T : C1PlusHolderDiffeo I M β) (μ : Measure M)
@@ -339,7 +339,7 @@ theorem exists_srbMeasure_of_pesinData {β : ℝ} (T : C1PlusHolderDiffeo I M β
     rfl⟩
 
 /-- An exponentially mixing Riemannian SRB measure supplies the Pesin data and matched
-couplings of Propositions 4.7 and 4.8, with the intrinsic balls of its unstable leaves. -/
+couplings of Propositions 5.7 and 5.8, with the intrinsic balls of its unstable leaves. -/
 theorem _root_.RenormalisationCLT.Pesin.exists_srbMeasure {β : ℝ} (T : C1PlusHolderDiffeo I M β) (μ : Measure M)
     [IsProbabilityMeasure μ] (hμ : MeasurePreserving T μ μ) (hSRB : IsSRB I β T.toHomeomorph μ)
     (α : ℝ) (hα : 0 < α) (hα1 : α ≤ 1) (hEM : ExpMixing α T μ) :

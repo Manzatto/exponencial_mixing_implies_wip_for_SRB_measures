@@ -130,13 +130,13 @@ theorem dBLProdSum_bounds [OpensMeasurableSpace (X × Y)] (P Q : Measure (X × Y
     ⟨2 * dBLNormOne P Q, fun _ ⟨F, heq⟩ => heq ▸ hSup F.2⟩
   exact ⟨ciSup_le fun F => le_ciSup hBdd' ⟨F, hIn F.2⟩, ciSup_le fun F => hSup F.2⟩
 
-/-- **Proposition 5.1**, with the manuscript's sum metric and bounded
-Lipschitz normalization. -/
-theorem Proposition_5_1_prodSum {M : Type*} [MetricSpace M] [CompactSpace M]
+/-- **Proposition 6.1**, with the manuscript's sum metric and the equivalent
+single bound on the sum of the supremum norm and Lipschitz constant. -/
+theorem Proposition_6_1_prodSum {M : Type*} [MetricSpace M] [CompactSpace M]
     [MeasurableSpace M] [BorelSpace M] (S : Standing M) (hSRB : SRBInput S.T S.μ) :
     Tendsto (fun m : ℕ => dBLProdSum (S.μ.map (fun x => (S.U m x, S.V m x)))
       ((S.P m : Measure PathSpace).prod (S.P m : Measure PathSpace))) atTop (𝓝 0) := by
-  have h := (Proposition_5_1 S hSRB).const_mul (2 : ℝ)
+  have h := (Proposition_6_1 S hSRB).const_mul (2 : ℝ)
   rw [mul_zero] at h
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h
     (fun m => Real.iSup_nonneg fun _ => abs_nonneg _) ?_

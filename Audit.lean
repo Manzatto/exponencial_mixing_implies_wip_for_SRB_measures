@@ -1,6 +1,16 @@
+import Lean.Util.CollectAxioms
+import ErgodicTheory.Vendor.BirkhoffIntegrable
+import ErgodicTheory.Vendor.BirkhoffMaximal
 import RenormalisationCLT
 import RenormalisationCLT.MainTheoremsRiemannian
 import RenormalisationCLT.MainTheoremsRiemannianHolder
+import RenormalisationCLT.Pesin.Maldonado.All
+import RenormalisationCLT.Pesin.Maldonado.Proofs.ChartB_A4
+import RenormalisationCLT.Pesin.Maldonado.Proofs.FakeCS
+import RenormalisationCLT.Pesin.Maldonado.Proofs.Lemma52Boundary
+import RenormalisationCLT.Pesin.Maldonado.Proofs.Lemma52D1
+import RenormalisationCLT.Pesin.Maldonado.Proofs.Lemma52Reference
+import RenormalisationCLT.Pesin.Unstable.SmoothCutoffDiscs
 import RenormalisationCLT.Pesin.Maldonado.ChartLemmas
 import RenormalisationCLT.Pesin.Maldonado.Preliminaries
 import RenormalisationCLT.Pesin.Maldonado.Proofs.GoodBoxesMixing
@@ -17,14 +27,24 @@ import RenormalisationCLT.Pesin.Unstable.LeafNull
 import RenormalisationCLT.Pesin.Unstable.PesinTheorem
 import RenormalisationCLT.Pesin.Oseledets.ErgodicComponents
 
-/-! Axiom audit for the abstract results, the geometric development and the Riemannian endpoint.
-Completed results use only `propext`, `Classical.choice` and `Quot.sound`. -/
+/-! Axiom audit for the full project. The named checks make the manuscript and cited
+results easy to find in the output. The final command checks all declarations of both
+local libraries and fails if a source module is missing or an extra axiom is found. -/
 
 open RenormalisationCLT
 
 #print axioms Theorem_A
 #print axioms Theorem_B
 #print axioms Theorem_C
+#print axioms ErgodicTheory.tendsto_birkhoffAverage_ae_integral
+#print axioms Billingsley_Theorem_3_4
+#print axioms Billingsley_Theorem_3_5
+#print axioms Standing.isCompact_closure_range_P
+#print axioms Manifold.exists_bump_radius
+#print axioms Pesin.Maldonado.exists_lemma52_scaleData
+#print axioms Pesin.Maldonado.eventually_effective_leaf_width
+#print axioms Pesin.Maldonado.exists_equal_mass_small_cells
+#print axioms Pesin.Maldonado.sharp_iterate_dist_of_saturation
 #print axioms limitLaws_and_variance_of_srbMeasure
 #print axioms srbMeasure_and_limitLaws_of_absolutelyContinuous
 #print axioms asymptoticallyIndependent_iff_wip
@@ -43,7 +63,7 @@ open RenormalisationCLT
 #print axioms Lemma_2_2_d
 #print axioms Lemma_2_2_e
 #print axioms Lemma_2_3
-#print axioms eq_2_4
+#print axioms polygonal_dist_eq_max
 #print axioms Lemma_2_4
 #print axioms ExpMixing.holder_interpolate
 #print axioms exists_smoothApprox_with_derivative_bounds
@@ -59,28 +79,29 @@ open RenormalisationCLT
 #print axioms CitedProofs.Theorem_3_1
 #print axioms Lemma_3_2
 #print axioms Corollary_3_3
-#print axioms Proposition_5_1
-#print axioms Proposition_5_1_prodSum
-#print axioms eq_6_1
-#print axioms Lemma_6_1
-#print axioms Lemma_6_1_law
-#print axioms Lemma_6_2
-#print axioms Lemma_6_3
-#print axioms Theorem_6_4
-#print axioms CitedProofs.Theorem_6_4
-#print axioms Corollary_6_5
-#print axioms Proposition_6_6
-#print axioms eq_6_4
-#print axioms Lemma_6_7_a
-#print axioms Lemma_6_7_b
-#print axioms Lemma_6_7_c
-#print axioms Lemma_6_7_d
-#print axioms Lemma_6_8
-#print axioms Lemma_6_9
+#print axioms Proposition_6_1
+#print axioms Proposition_6_1_prodSum
+#print axioms concat_norm_sub_le
+#print axioms Lemma_4_1
+#print axioms Lemma_4_1_law
+#print axioms Lemma_4_2
+#print axioms Lemma_4_3
+#print axioms Theorem_4_4
+#print axioms CitedProofs.Theorem_4_4
+#print axioms Corollary_4_5
+#print axioms Proposition_4_6
+#print axioms Proposition_4_6_of_srbInput
+#print axioms charFun_renorm
+#print axioms Lemma_4_9_a
+#print axioms Lemma_4_9_b
+#print axioms Lemma_4_9_c
+#print axioms Lemma_4_9_d
+#print axioms Lemma_4_11
+#print axioms Lemma_4_12
 #print axioms Theorem_A_i_ii
-#print axioms Lemma_7_1
 #print axioms Lemma_7_2
-#print axioms Proposition_7_3
+#print axioms Lemma_7_3
+#print axioms Proposition_7_4
 #print axioms exists_macroscopic_ball_image
 #print axioms mean_block_growth_lower
 #print axioms Manifold.dist_map_le_of_norm_mfderiv_ball
@@ -179,3 +200,37 @@ open RenormalisationCLT
 #print axioms Corollary_B_Riemannian_of_real_mixing
 #print axioms Corollary_B_Riemannian_of_real_orders
 #print axioms Pesin.Maldonado.exists_subordinate_partition_of_goodBox_product_covers
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let modules := env.allImportedModuleNames
+  let roots := [`RenormalisationCLT, `ErgodicTheory]
+  let mut sourceCount : Nat := 1
+  for root in roots do
+    for path in ← liftIO ((System.FilePath.mk root.toString).walkDir) do
+      if path.extension == some "lean" then
+        let name := path.withExtension "" |>.components.foldl Name.str .anonymous
+        unless modules.contains name do
+          throwError "Audit is missing source module {name}"
+        sourceCount := sourceCount + 1
+  let localModules := modules.map fun name => roots.any (·.isPrefixOf name)
+  let declarations := env.constants.fold (init := #[]) fun entries name info =>
+    match env.getModuleIdxFor? name with
+    | some idx =>
+      if localModules[idx.toNat]! then entries.push (name, info) else entries
+    | none => entries
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut theoremCount : Nat := 0
+  let mut failed := false
+  for (name, info) in declarations do
+    let unexpected := (← collectAxioms name).filter fun axiomName => !allowed.contains axiomName
+    unless unexpected.isEmpty do
+      failed := true
+      logError m!"{name} depends on unexpected axioms {unexpected.toList}"
+    if let .thmInfo _ := info then
+      theoremCount := theoremCount + 1
+  if failed then
+    throwError "The axiom audit failed"
+  logInfo m!"Audited {theoremCount} theorems and {declarations.size} declarations across {sourceCount} source modules."

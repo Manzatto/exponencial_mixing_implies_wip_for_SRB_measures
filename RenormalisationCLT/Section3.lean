@@ -249,7 +249,7 @@ theorem integral_cut_le (S : Standing M) {m : ℕ} {θ : ℝ} (hθ : 0 < θ) :
   · rw [cut_eq_zero hθ (not_lt.1 hx)]
     exact indicator_nonneg (fun _ _ => zero_le_one) _
 
-/-- Step 4 of the proof of Lemma 3.2: the pair bound via (EM). -/
+/-- Step 3 of the proof of Lemma 3.2: the pair bound via (EM). -/
 theorem pair_bound (S : Standing M) {A : ℝ} (hA : HolderNormLE S.α S.f A) {m1 m2 r1 k : ℕ}
     (hm1 : 1 ≤ m1) (hm2 : 1 ≤ m2) (hk : 1 ≤ k) {θ : ℝ} (hθ : 0 < θ) :
     S.μ.real {x | θ < |S.Sn m1 ((⇑S.T)^[r1] x)| ∧ θ < |S.Sn m2 ((⇑S.T)^[k + r1] x)|} ≤
@@ -1003,7 +1003,7 @@ theorem maxS_nonneg (S : Standing M) (n : ℕ) (x : M) : 0 ≤ S.maxS n x :=
 theorem maxS_measurable (S : Standing M) (n : ℕ) : Measurable (S.maxS n) :=
   Finset.measurable_range_sup'' fun k _ => (S.Sn_cont k).abs.measurable
 
-/-- Step 8, the maximal inequality (3.3), via Billingsley's Theorem 3.1. -/
+/-- Step 6 of the proof of Lemma 3.2, using the maximal inequality in Theorem 3.1. -/
 theorem max_bound (S : Standing M) {H : ℝ} (hH1 : 1 ≤ H) {ρn : ℕ}
     (htail : ∀ k : ℕ, ∀ n : ℕ, 1 ≤ n → ∀ τ : ℝ, 0 < τ → S.μ.real {x | τ < |S.Sn n x|} ≤
       (H * ((2 ^ k : ℕ) : ℝ) ^ ρn * Real.sqrt n / τ) ^ (2 * 2 ^ k)) :
@@ -1129,7 +1129,7 @@ theorem norm_moment (S : Standing M) {H : ℝ} (hH1 : 1 ≤ H) {ρn : ℕ}
 
 end Standing
 
-/-- **Lemma 3.2**: the tail bound (3.1), the moment bound (3.2) and the maximal inequality (3.3).
+/-- **Lemma 3.2**: the moment bound and the maximal inequality, with the uniform tail estimates used in the proof.
 The `L^p` norms are written with integrals. -/
 theorem Lemma_3_2 (S : Standing M) :
     ∃ Cs cs ρ : ℝ, 0 < Cs ∧ 0 < cs ∧ 1 ≤ ρ ∧

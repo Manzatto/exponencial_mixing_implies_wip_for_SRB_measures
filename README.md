@@ -14,7 +14,7 @@ The three main results are in [MainResults.lean](RenormalisationCLT/MainResults.
 | Corollary B | An exponentially mixing invariant probability absolutely continuous with respect to Riemannian volume is SRB. The limit laws hold for every centred Hölder observable, and some smooth centred observable has positive variance. | `Theorem_B` |
 | Theorem C | Under exponential mixing, asymptotic independence of the past and future paths is equivalent to the WIP. Either condition implies the CLT. | `Theorem_C` |
 
-[StatementAudit.md](docs/StatementAudit.md) compares the hypotheses and conclusions with the manuscript, including the real regularity convention, the SRB condition and the space of continuous paths starting at zero.
+[StatementAudit.md](docs/StatementAudit.md) compares the hypotheses and conclusions of the main theorems, the numbered supporting results and the cited ingredients. It follows the numbering of the current manuscript.
 
 ## Proof structure
 
@@ -52,5 +52,4 @@ lake --wfail build RenormalisationCLT RenormalisationCLT.MainTheoremsRiemannian 
 lake --wfail lean Audit.lean
 ```
 
-[Audit.lean](Audit.lean) reports the axioms of the main theorems, their abstract counterparts and the principal geometric results used in their proofs.
-`Theorem_A`, `Theorem_B` and `Theorem_C` depend only on `propext`, `Classical.choice` and `Quot.sound`.
+[Audit.lean](Audit.lean) reports the axioms of the named results and checks every declaration in the two local libraries, including cited and auxiliary results. It fails if a source module is missing or a declaration depends on an axiom outside `propext`, `Classical.choice` and `Quot.sound`.
