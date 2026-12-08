@@ -1,6 +1,6 @@
 # Exponentially mixing SRB measures satisfy the weak invariance principle — Lean formalization
 
-This repository formalizes the main results of B. Bassols Cornudella and M. M. Castro, *Exponentially mixing SRB measures satisfy the weak invariance principle: a renormalisation approach*.
+This repository formalizes the main results of M. M. Castro, *Exponentially mixing SRB measures satisfy the weak invariance principle: a renormalisation approach*.
 
 The project uses Lean 4.36.0 and Mathlib 4.36.0.
 
