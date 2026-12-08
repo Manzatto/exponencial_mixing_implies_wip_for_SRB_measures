@@ -7,8 +7,10 @@ This document compares the Lean declarations with the current manuscript, *Expon
 | `thm:A` | `RenormalisationCLT.Theorem_A` |
 | `cor:B` | `RenormalisationCLT.Theorem_B` |
 | `thm:C` | `RenormalisationCLT.Theorem_C` |
+| `rem:clt-criterion` | `RenormalisationCLT.Remark_4_13` |
+| `rem:theorem-c-without-mixing` | `RenormalisationCLT.Remark_4_14` |
 
-All three declarations are in [MainResults.lean](../RenormalisationCLT/MainResults.lean). The numbering below comes from compiling the current manuscript.
+These declarations are in [MainResults.lean](../RenormalisationCLT/MainResults.lean). The numbering below comes from compiling the current manuscript.
 
 ## Shared definitions
 
@@ -62,19 +64,27 @@ The manifold is compact, connected and boundaryless. `T` is a `C¹` diffeomorphi
 
 | Article | Lean |
 | --- | --- |
-| (i) Asymptotic independence (`eq:asymptotic-independence`) | `AsymptoticallyIndependent I T μ f` compares the law of `(Wᵐ ∘ T⁻ᵐ, Wᵐ)` with `ℙₘ ⊗ ℙₘ` on the product of the two zero-start path spaces. |
+| (i) Asymptotic independence (`C:indep`) | `AsymptoticallyIndependent I T μ f` compares the law of `(Wᵐ ∘ T⁻ᵐ, Wᵐ)` with `ℙₘ ⊗ ℙₘ` on the product of the two zero-start path spaces. |
 | (ii) WIP | `SatisfiesWIP T μ f`, equivalent to (i). |
 | Either condition implies the CLT | `AsymptoticallyIndependent I T μ f → SatisfiesCLT T μ f`. Implication from (ii) follows using the equivalence. |
 
 The public statement uses the sum metric on pairs of paths and bounds `‖F‖∞` and `Lip(F)` separately by 1, as in the manuscript. The proof uses the equivalent distance with the single bound `‖F‖∞ + Lip(F) ≤ 1`. The two distances differ by at most a factor of two.
 
+## Remark 4.13 (`rem:clt-criterion`)
+
+Under the hypotheses of Theorem C, `Remark_4_13` gives the equivalence between the Green–Kubo CLT and convergence to zero of the bounded Lipschitz distance between the true law at length `2m` and the scalar renormalisation of the law at length `m`. It also gives the finite-length upper bound by the bounded Lipschitz distance of the joint endpoint law from the product law, using the sum metric, and the resulting sufficient condition for the CLT. The [proof of the scalar criterion](../RenormalisationCLT/Remark413.lean) applies the Gaussian contraction to the endpoint limit laws, with centering and variance secured by the moment bounds.
+
+## Remark 4.14 (`rem:theorem-c-without-mixing`)
+
+[`Remark_4_14`](../RenormalisationCLT/TheoremCWithoutMixing.lean) takes a homeomorphism of a compact metric space, an invariant Borel probability, and a centered continuous observable. It assumes a uniform bound on `∫ |Sₙ f / √n|³` and convergence of `∫ (Sₙ f / √n)²` to `v`. It gives the equivalence of asymptotic independence in the manuscript's bounded Lipschitz distance and weak convergence to Brownian motion with variance parameter `v` on the space of continuous paths starting at zero.
+
 ## Consequences in the introduction
 
 Question 1.1 (`q:dolgopyat`) states the quantitative multiple-mixing question and the CLT question. Theorem A and Corollary B give the WIP and the CLT in the settings described above, which address item (2) for smooth invariant measures and for SRB measures.
 
-In Section 1.4.2, estimate (E3) displays independence of two scalar endpoints. The WIP implication of Theorem C assumes independence of the two whole paths. Proposition 6.1 proves the path statement, which also gives the endpoint statement by continuous evaluation at time one. Both the Lean proof and the proof in Section 6 use the path statement.
+In Section 1.4.2, estimate (E3) displays independence of two scalar endpoints. The WIP implication of Theorem C assumes independence of the two whole paths. Proposition 6.1 proves the path statement, which also gives the endpoint statement by continuous evaluation at time one. Remark 4.13 gives the CLT from the scalar statement. Both proofs of the WIP in Theorem A use the path statement.
 
-The new running-maximum example follows from [`SatisfiesWIP.tendsto_law_running_max`](../RenormalisationCLT/MainResults.lean). The norm of a polygonal path is the largest absolute normalized partial sum at the interpolation times. The continuous mapping theorem sends the WIP to convergence in law of this norm, with limit the uniform norm of the scaled Brownian path.
+The running-maximum example follows from [`SatisfiesWIP.tendsto_law_running_max`](../RenormalisationCLT/MainResults.lean). The norm of a polygonal path is the largest absolute normalized partial sum at the interpolation times. The continuous mapping theorem sends the WIP to convergence in law of this norm, with limit the uniform norm of the scaled Brownian path.
 
 ## Numbered results in the manuscript
 
@@ -84,15 +94,14 @@ The table records the corresponding statement or set of declarations. The scope 
 | --- | --- | --- |
 | Theorem 2.1, Dudley (`thm:dudley`) | [`Theorem_2_1`, `Theorem_2_1_dBL`](../RenormalisationCLT/Section2BL.lean) and [`Theorem_2_1_dBLNormOne`, `dBLNormOne_triangle`, `dBLNormOne_eq_zero_iff`](../RenormalisationCLT/Section2NormOne.lean) | Weak convergence, convergence against bounded Lipschitz functions, and convergence in the bounded Lipschitz distance. The norm conventions are compared by explicit inequalities. |
 | Lemma 2.2 (`lem:BL`) | [`Lemma_2_2_a` through `Lemma_2_2_e`](../RenormalisationCLT/Section2BL.lean) | Restriction, the bound by the expected distance of coupled variables, continuity of products, and preservation of weak limits under vanishing distance. The product estimate uses the bounded Lipschitz norm and product metric of the internal development. |
-| Lemma 2.3, Billingsley (`lem:determining`) | [`Lemma_2_3`](../RenormalisationCLT/Cited.lean) | Equality of laws from the finite dyadic evaluations. Lean states it on the ambient continuous path space. |
+| Lemma 2.3 (`lem:determining`) | [`eq_of_zeroStart_dyadicIncrements`](../RenormalisationCLT/ZeroStartPaths.lean) and [`Lemma_2_3`](../RenormalisationCLT/Cited.lean) | Equality of probabilities on the zero-start space from equality of all dyadic increment laws. The proof reconstructs the dyadic evaluations by partial sums and applies the ambient-space uniqueness theorem. |
 | Lemma 2.4 (`lem:derivative`) | [`Lemma_2_4`, `EMSystem.holder_iterate`](../RenormalisationCLT/Section2EM.lean) and [`Manifold.exists_lipschitzWith_of_contMDiff_self`](../RenormalisationCLT/Manifold/RiemannianModel.lean) | Composition and Birkhoff sum estimates in terms of a bundled Lipschitz bound. The displayed constants in the article use the derivative norm of $T$. |
 | Lemma 2.5, interpolation (`lem:holdermix`) | [`Manifold.CompactChartCover.expMixingReal_iff_holder`](../RenormalisationCLT/Manifold/HigherOrderMixing.lean), [`ExpMixing.holder_interpolate`](../RenormalisationCLT/Section2Interpolation.lean), and [`EMBound.lipschitz`](../RenormalisationCLT/Section2EM.lean) | Change of positive order via a finite chart cover and preservation of the decay rate when passing from metric Hölder to Lipschitz tests. |
 | Lemma 2.6 (`lem:variance`) | [`Lemma_2_6`](../RenormalisationCLT/Section2EM.lean) | Summability over nonnegative times, with $V_f$ written using symmetry as the time-zero term plus twice the positive-time absolute sum. Includes the variance bound and limit. |
 | Theorem 2.7, DDKN (`thm:ddkn`) | [`Theorem_2_7`](../RenormalisationCLT/Cited.lean) | $L^2$ coboundary from bounded $L^2$ Birkhoff sums for a measure-preserving measurable equivalence. |
 | Proposition 2.8 (`prop:coboundary`) | [`Proposition_2_8`](../RenormalisationCLT/Section2EM.lean) | The Green–Kubo variance vanishes exactly for $L^2$ coboundaries, with equality almost everywhere. |
-| Theorem 3.1, Billingsley (`thm:maximal`) | [`CitedProofs.Theorem_3_1`](../RenormalisationCLT/CitedProofs/MaximalWeighted.lean) | Arbitrary nonnegative weights, with zero-based finite indices in Lean. |
-| Lemma 3.2 (`prop:moments`) | [`Lemma_3_2`](../RenormalisationCLT/Section3.lean) | Includes the fourth moment of the sum, the third moment of the running maximum, and additional uniform tail and moment estimates. |
-| Corollary 3.3 (`cor:moments`) | [`Corollary_3_3`](../RenormalisationCLT/Section3.lean) | Uniform integrability and a uniform upper bound on the normalized fourth moments. |
+| Lemma 3.1 (`prop:moments`) | [`Lemma_3_2`](../RenormalisationCLT/Section3.lean) | Includes both stated bounds. The Lean proof derives a tail bound for the sum and then applies a maximal inequality. The manuscript uses a block induction for the maximum. |
+| Corollary 3.2 (`cor:moments`) | [`Corollary_3_3`](../RenormalisationCLT/Section3.lean) | Uniform integrability and a uniform upper bound on the normalized fourth moments. |
 | Lemmas 4.1 and 4.2 (`lem:concat`, `lem:odd`) | [`Lemma_4_1`, `Lemma_4_1_law`, `Lemma_4_2`](../RenormalisationCLT/Paths.lean) | Concatenation at equal lengths and the odd-length comparison. The Lean signatures package the system and observable as `Standing`. |
 | Lemma 4.3 (`lem:increments`) | [`Lemma_4_3`](../RenormalisationCLT/Section6Tight.lean) | Fourth-moment increment bound on the whole time interval. |
 | Theorem 4.4, Billingsley (`thm:tightness`) | [`CitedProofs.Theorem_4_4`](../RenormalisationCLT/CitedProofs/TightnessGeneral.lean) | Tight initial laws and a continuous nondecreasing time change. The signature uses the path laws directly. |
@@ -102,10 +111,12 @@ The table records the corresponding statement or set of declarations. The scope 
 | Theorem 4.10, Billingsley (`thm:billingsley-moments`) | [`Billingsley_Theorem_3_4`, `Billingsley_Theorem_3_5`](../RenormalisationCLT/Cited.lean) | Part (a) has a nonnegative-moment version. For (b), the development proves the first- and second-moment convergence needed in Lemma 4.11 using a uniform fourth-moment bound. The article states (b) using general uniform integrability. |
 | Lemma 4.11 (`lem:endpoints`) | [`Lemma_4_11`](../RenormalisationCLT/Section6Ident.lean) | Centering, variance, fourth-moment bound, recursion, and Gaussian identification of the endpoint laws. |
 | Lemma 4.12 (`lem:increments-dyadic`) | [`Lemma_4_12`](../RenormalisationCLT/Section6Ident.lean) | Product law of the rescaled dyadic increments at every scale. The internal laws on the ambient path space are required to start at zero almost surely. |
+| Remark 4.13 (`rem:clt-criterion`) | [`Remark_4_13`](../RenormalisationCLT/MainResults.lean) | Scalar doubling criterion for the CLT, the adjacent endpoint comparison, and its limiting implication. |
+| Remark 4.14 (`rem:theorem-c-without-mixing`) | [`Remark_4_14`](../RenormalisationCLT/TheoremCWithoutMixing.lean) | Path asymptotic independence and the WIP under a uniform third absolute moment bound and a limiting variance. |
 | Theorem 5.1, Oseledets (`thm:oseledets`) | [`Pesin.oseledets_lyapunov_nonergodic`](../RenormalisationCLT/Pesin/Oseledets/ManifoldNonergodic.lean) | The measurable spectrum applies to any invariant probability. Invariance of the measurable spectrum is stated almost everywhere in Lean. |
 | Theorem 5.4, Pesin (`thm:pesin`) | [`Pesin.pesin_unstable_of_contMDiffReal`](../RenormalisationCLT/Pesin/Unstable/PesinUnstableReal.lean) | Injectively immersed global leaves of real order $1+\beta$, compact nested blocks and the stated backward contraction. In (ii), [`IsEmbeddedDisc`](../RenormalisationCLT/Pesin/Defs/Unstable.lean) asserts compactness of the closed intrinsic ball and that its restricted parametrization is a topological embedding. An identification of this ball with a Euclidean disc is absent from the predicate. |
 | Theorem 5.6, effective Maldonado (`thm:maldonado`) | [`Pesin.Maldonado.maldonado_effective_exponential_pieces`](../RenormalisationCLT/Pesin/Maldonado/WholePiecesCouplings.lean) and [`Lemma52Data`](../RenormalisationCLT/Pesin/Maldonado/Lemma52Data.lean) | The input is Lipschitz mixing. For any admissible $a$, the result specializes to the exponential width $e^{-ak}$. It provides an exact measurable partition for $n>n_0$, connected subordinate plaques, and a common constant for the intrinsic diameter and orbit diameter estimates. The (B1) inequalities in Lean use the stronger error $\varepsilon$ and factor $1+\varepsilon$. |
-| Proposition 5.7 (`prop:coupling`) | [`Pesin.Maldonado.couple_effective_pieces_same_time`](../RenormalisationCLT/Pesin/Maldonado/WholePiecesCouplings.lean) | Every pair of labels in the partition at time $n$ has a coupling with the prescribed conditional marginals and mass at least $1-224\sqrt{\varepsilon}$ on the event in (33), over $\lfloor\varepsilon n\rfloor\le i\le n$. The ambient product formulation uses marginals carried by their respective plaques. |
+| Proposition 5.7 (`prop:coupling`) | [`Pesin.Maldonado.couple_effective_pieces_same_time`](../RenormalisationCLT/Pesin/Maldonado/WholePiecesCouplings.lean) | Every pair of labels in the partition at time $n$ has a coupling with the prescribed conditional marginals and mass at least $1-224\sqrt{\varepsilon}$ on the event in (34), over $\lfloor\varepsilon n\rfloor\le i\le n$. The ambient product formulation uses marginals carried by their respective plaques. |
 | Proposition 6.1 (`prop:independence`) | [`Proposition_6_1`](../RenormalisationCLT/Section5.lean), [`Proposition_6_1_prodSum`](../RenormalisationCLT/Section5ProdSum.lean), and [`Pesin.Maldonado.piecesData_at_effective_time`](../RenormalisationCLT/Pesin/Maldonado/Bridge.lean) | The SRB bridge supplies the geometric input at the same time $m$, with the coupling starting at $\lfloor\varepsilon m\rfloor$. It uses the stronger failure bound $3\varepsilon$. [`Standing.asymptoticallyIndependent_iff_prodSum`](../RenormalisationCLT/MainTheoremC.lean) gives the equivalence with the public product distance. |
 | Lemma 7.2, smooth bump functions (`lem:bump`) | [`Lemma_7_2`](../RenormalisationCLT/Section7.lean) and [`Manifold.exists_bump_radius`](../RenormalisationCLT/Manifold/RiemannianModel.lean) | On the manifold, Lean obtains a uniform small radius from charts. The abstract lemma then gives the bump function and the same Hölder bound. |
 | Lemma 7.3 (`lem:smallballs`) | [`Lemma_7_3`](../RenormalisationCLT/Section7.lean) | A quantitative bound for the supremum of small-ball masses implies the logarithmic decay asserted in the article. |

@@ -2,6 +2,8 @@ import RenormalisationCLT.MainTheoremsHigherOrder
 import RenormalisationCLT.MainTheoremsCorollaryBReal
 import RenormalisationCLT.MainTheoremCRiemannian
 import RenormalisationCLT.ZeroStartPaths
+import RenormalisationCLT.Remark413
+import RenormalisationCLT.TheoremCWithoutMixing
 
 /-! The three main results in the order of the manuscript. -/
 
@@ -115,6 +117,50 @@ theorem Theorem_C (T : M ≃ₘ^1⟮I, I⟯ M)
   have hWIP := wip_zeroStart_iff T μ f T.continuous hCont
   obtain ⟨hEquiv, hCLT⟩ := Theorem_C_Riemannian I T μ hμ C hα hC f hf hf₀
   exact ⟨hAI.trans (hEquiv.trans hWIP.symm), fun h => hCLT (hAI.mp h)⟩
+
+/-- **Remark 4.13.** The CLT is equivalent to vanishing of the scalar renormalisation
+defect. Asymptotic independence of the adjacent endpoints suffices, by the displayed
+bounded-Lipschitz comparison. -/
+theorem Remark_4_13 (T : M ≃ₘ^1⟮I, I⟯ M)
+    (μ : Measure M) [IsProbabilityMeasure μ] (hμ : MeasurePreserving T μ μ)
+    {α : ℝ} (hα : 0 < α) (hMix : ExponentiallyMixing I α T μ)
+    (f : M → ℝ) (hf : IsRealRegularObservable I α f) (hf₀ : ∫ x, f x ∂μ = 0) :
+    let X (n : ℕ) (x : M) := birkhoffSum T f n x / Real.sqrt n
+    let L (n : ℕ) := (law μ (X n) : Measure ℝ)
+    let defect (m : ℕ) := dBL (L (2 * m)) (renorm (L m))
+    let dependence (m : ℕ) := dBLProdSumSeparate
+      (μ.map (fun x => (X m ((T.symm : M → M)^[m] x), X m x))) ((L m).prod (L m))
+    (SatisfiesCLT T μ f ↔ Tendsto defect atTop (𝓝 0)) ∧
+    (∀ m ≥ 1, defect m ≤ dependence m) ∧
+    (Tendsto dependence atTop (𝓝 0) → SatisfiesCLT T μ f) := by
+  intro X L defect dependence
+  obtain ⟨C, hC⟩ := hMix
+  let b := min α 1
+  have hb : 0 < b := lt_min hα zero_lt_one
+  have hb1 : b ≤ 1 := min_le_right _ _
+  have hfb : IsHolder b f := by
+    unfold IsRealRegularObservable at hf
+    split at hf
+    · rename_i ha
+      simpa [b, min_eq_left ha.le] using hf
+    · rename_i ha
+      rw [show b = 1 from min_eq_right (le_of_not_gt ha)]
+      obtain ⟨A, K, hK, hChart⟩ := Manifold.exists_compactChartCover_with_chartDerivativeBound
+        (I := I) (M := M)
+      obtain ⟨B, hB⟩ := A.exists_normLE_of_contMDiff
+        (hf.contMDiff I 𝓘(ℝ) (k := 1) (by simpa using le_of_not_gt ha))
+      exact ⟨_, A.holderNormLE_one_of_normLE hK hChart le_rfl hB⟩
+  obtain ⟨C₀, c, hc, hEM⟩ := C.expMixing_holder_of_real hα hb hb1 hμ.measurable hC
+  obtain ⟨K, hK⟩ := Manifold.exists_lipschitzWith_of_contMDiff_self (I := I) T T.contMDiff
+  let system := mkEMSystem T.toHomeomorph K hK μ hμ b C₀ c hb hb1 hc hEM
+  let S : Standing M := { system with f := f, f_holder := hfb, f_centred := hf₀ }
+  have hEquiv : SatisfiesCLT T μ f ↔ Tendsto defect atTop (𝓝 0) := S.clt_iff_scalarRenorm
+  have hBound (m : ℕ) (hm : 1 ≤ m) : defect m ≤ dependence m :=
+    S.scalarRenorm_le_endpointDependence m hm
+  refine ⟨hEquiv, hBound, fun h => hEquiv.mpr ?_⟩
+  refine squeeze_zero' (Eventually.of_forall fun _ => dBL_nonneg _ _) ?_ h
+  filter_upwards [eventually_ge_atTop (1 : ℕ)] with m hm
+  exact hBound m hm
 
 private theorem norm_polygonal_eq_running_max {X : Type*} (T : X → X) (f : X → ℝ)
     (n : ℕ) (hn : 1 ≤ n) (x : X) :

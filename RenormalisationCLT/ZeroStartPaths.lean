@@ -13,6 +13,27 @@ namespace RenormalisationCLT
 /-- The space `𝒞₀⁰` with the uniform metric. -/
 abbrev ZeroStartPath := {w : PathSpace // w 0 = 0}
 
+/-- **Lemma 2.3.** The dyadic increments determine a probability on paths starting at zero. -/
+theorem eq_of_zeroStart_dyadicIncrements (P Q : ProbabilityMeasure ZeroStartPath)
+    (h : ∀ r : ℕ, (P : Measure ZeroStartPath).map (fun w => dyadicIncrements r w.val) =
+      (Q : Measure ZeroStartPath).map (fun w => dyadicIncrements r w.val)) : P = Q := by
+  have hClosed : IsClosed {w : PathSpace | w 0 = 0} :=
+    isClosed_eq (continuous_eval_const 0) continuous_const
+  let val : ZeroStartPath → PathSpace := Subtype.val
+  have hv : MeasurableEmbedding val := MeasurableEmbedding.subtype_coe hClosed.measurableSet
+  have hZero (R : ProbabilityMeasure ZeroStartPath) :
+      ∀ᵐ w ∂(R : Measure ZeroStartPath).map val, w 0 = 0 :=
+    (ae_map_iff hv.measurable.aemeasurable hClosed.measurableSet).mpr
+      (Eventually.of_forall fun w => w.property)
+  apply ProbabilityMeasure.toMeasure_injective
+  apply hv.map_injective
+  apply Lemma_2_3
+  intro r
+  rw [ident_map_dyadicGrid_eq_cumsum r _ (hZero P), ident_map_dyadicGrid_eq_cumsum r _ (hZero Q),
+    Measure.map_map (ident_measurable_dyadicIncrements r) hv.measurable,
+    Measure.map_map (ident_measurable_dyadicIncrements r) hv.measurable]
+  exact congrArg (fun R : Measure (Fin (2 ^ r) → ℝ) => R.map (ident_cumsum r)) (h r)
+
 private def zeroStart (w : PathSpace) : ZeroStartPath :=
   ⟨w - ContinuousMap.const _ (w 0), by simp⟩
 
@@ -55,13 +76,13 @@ variable {M : Type*} [TopologicalSpace M] [MeasurableSpace M] [OpensMeasurableSp
 def IsBrownianLawZeroStart (s : ℝ) (P : Measure ZeroStartPath) : Prop :=
   IsBrownianLaw s (P.map Subtype.val)
 
-theorem wip_zeroStart_iff (T : M → M) (μ : Measure M) [IsProbabilityMeasure μ] (f : M → ℝ)
-    (hT : Continuous T) (hf : Continuous f) :
+theorem wip_zeroStart_iff_of_scale (T : M → M) (μ : Measure M) [IsProbabilityMeasure μ] (f : M → ℝ)
+    (hT : Continuous T) (hf : Continuous f) (s : ℝ) :
     (∃ Q : ProbabilityMeasure ZeroStartPath,
-      IsBrownianLawZeroStart (Real.sqrt (greenKubo T μ f)) (Q : Measure ZeroStartPath) ∧
+      IsBrownianLawZeroStart s (Q : Measure ZeroStartPath) ∧
       Tendsto (fun n : ℕ => law μ (polygonalZeroStart T f n)) atTop (𝓝 Q)) ↔
     (∃ P : ProbabilityMeasure PathSpace,
-      IsBrownianLaw (Real.sqrt (greenKubo T μ f)) (P : Measure PathSpace) ∧
+      IsBrownianLaw s (P : Measure PathSpace) ∧
       Tendsto (fun n : ℕ => law μ (polygonal T f n)) atTop (𝓝 P)) := by
   have hZeroStart := zeroStart_lipschitz.continuous
   have hVal : Continuous (Subtype.val : ZeroStartPath → PathSpace) := continuous_subtype_val
@@ -85,6 +106,16 @@ theorem wip_zeroStart_iff (T : M → M) (μ : Measure M) [IsProbabilityMeasure �
         fun n => ?_
       simpa only [Function.comp_def, zeroStart_polygonal] using
         map_law_of_measurable μ (hPoly n).measurable hZeroStart.measurable
+
+theorem wip_zeroStart_iff (T : M → M) (μ : Measure M) [IsProbabilityMeasure μ] (f : M → ℝ)
+    (hT : Continuous T) (hf : Continuous f) :
+    (∃ Q : ProbabilityMeasure ZeroStartPath,
+      IsBrownianLawZeroStart (Real.sqrt (greenKubo T μ f)) (Q : Measure ZeroStartPath) ∧
+      Tendsto (fun n : ℕ => law μ (polygonalZeroStart T f n)) atTop (𝓝 Q)) ↔
+    (∃ P : ProbabilityMeasure PathSpace,
+      IsBrownianLaw (Real.sqrt (greenKubo T μ f)) (P : Measure PathSpace) ∧
+      Tendsto (fun n : ℕ => law μ (polygonal T f n)) atTop (𝓝 P)) :=
+  wip_zeroStart_iff_of_scale T μ f hT hf _
 
 private theorem dBLProdSum_map_le_two {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace X] [BorelSpace Y]

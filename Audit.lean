@@ -36,6 +36,9 @@ open RenormalisationCLT
 #print axioms Theorem_A
 #print axioms Theorem_B
 #print axioms Theorem_C
+#print axioms Remark_4_13
+#print axioms Remark_4_14
+#print axioms eq_of_zeroStart_dyadicIncrements
 #print axioms SatisfiesWIP.tendsto_law_running_max
 #print axioms ErgodicTheory.tendsto_birkhoffAverage_ae_integral
 #print axioms Billingsley_Theorem_3_4

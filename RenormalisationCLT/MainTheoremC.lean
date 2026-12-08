@@ -1,10 +1,11 @@
+import RenormalisationCLT.CitedProofs.ThirdMoment
 import RenormalisationCLT.Section6Ident
 import RenormalisationCLT.Section5ProdSum
 
 /-! Theorem C: the weak invariance principle is equivalent to asymptotic independence of
 the two half-paths. -/
 
-open MeasureTheory ProbabilityTheory Filter Topology
+open MeasureTheory ProbabilityTheory Filter Topology Set
 open scoped NNReal unitInterval
 
 noncomputable section
@@ -212,5 +213,169 @@ theorem clt_of_asymptoticallyIndependent_prodSum (S : Standing M)
     Tendsto (fun n : ℕ => law S.μ (fun x => S.Sn n x / Real.sqrt n))
       atTop (𝓝 (gaussian S.sigmaSq)) :=
   (limitLaws_of_asymptoticIndependence S (S.asymptoticallyIndependent_iff_prodSum.mpr hAI)).2.2.1
+
+
+section PathLawCriterion
+
+variable (P : ℕ → ProbabilityMeasure PathSpace) (J : ℕ → ProbabilityMeasure (PathSpace × PathSpace))
+
+/-- Adjacent half-paths become independent in bounded Lipschitz distance. -/
+def PathHalvesIndependent : Prop :=
+  Tendsto (fun m => dBL (J m : Measure (PathSpace × PathSpace)) ((P m).prod (P m) : Measure (PathSpace × PathSpace))) atTop (𝓝 0)
+
+private theorem path_chain (hCompact : IsCompact (closure (range P)))
+    (hStart : ∀ n, ∀ᵐ w ∂(P n : Measure PathSpace), w 0 = 0)
+    (hDouble : ∀ m ≥ 1, P (2 * m) = (J m).map concat)
+    (hOdd : Tendsto (fun n => dBL (P (2 * (n / 2)) : Measure PathSpace) (P n : Measure PathSpace)) atTop (𝓝 0))
+    (hAI : PathHalvesIndependent P J) (n : ℕ → ℕ) (hn : Tendsto n atTop atTop) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ Q : ℕ → ProbabilityMeasure PathSpace,
+      (∀ r : ℕ, Tendsto (fun l => P (n (φ l) / 2 ^ r)) atTop (𝓝 (Q r))) ∧
+      (∀ r : ℕ, (Q r : Measure PathSpace) = renormPath (Q (r + 1) : Measure PathSpace)) ∧
+      (∀ r : ℕ, ∀ᵐ w ∂(Q r : Measure PathSpace), w 0 = 0) := by
+  have hK : IsCompact (Set.pi univ fun _ : ℕ => closure (range P)) :=
+    isCompact_univ_pi fun _ => hCompact
+  obtain ⟨Q, -, φ, hφ, hlim⟩ := hK.tendsto_subseq (x := fun l (r : ℕ) => P (n l / 2 ^ r))
+    (fun l => Set.mem_univ_pi.2 fun r => subset_closure ⟨_, rfl⟩)
+  have hQ r : Tendsto (fun l => P (n (φ l) / 2 ^ r)) atTop (𝓝 (Q r)) :=
+    (tendsto_pi_nhds.1 hlim) r
+  have hk := hn.comp hφ.tendsto_atTop
+  refine ⟨φ, hφ, Q, hQ, ?_, ?_⟩
+  · intro r
+    let m (l : ℕ) := n (φ l) / 2 ^ (r + 1)
+    let N (l : ℕ) := n (φ l) / 2 ^ r
+    have hm : Tendsto m atTop atTop := fixed_tendsto_div_const hk _ (by positivity)
+    have hN : Tendsto N atTop atTop := fixed_tendsto_div_const hk _ (by positivity)
+    have hNm l : N l / 2 = m l := by simp [N, m, Nat.div_div_eq_div_mul, pow_succ]
+    have hPr : Tendsto (fun l => P (m l)) atTop (𝓝 (Q (r + 1))) := hQ (r + 1)
+    have hprod := (ProbabilityMeasure.continuous_prod.tendsto _).comp (hPr.prodMk_nhds hPr)
+    have hJ := Lemma_2_2_b _ _ _ hprod ((hAI.comp hm).congr fun l => dBL_comm _ _)
+    have hEven : Tendsto (fun l => P (2 * m l)) atTop
+        (𝓝 (((Q (r + 1)).prod (Q (r + 1))).map concat)) := by
+      refine (((ProbabilityMeasure.continuous_map continuous_concat).tendsto _).comp hJ).congr' ?_
+      filter_upwards [hm.eventually_ge_atTop 1] with l hl using (hDouble (m l) hl).symm
+    have hOdd' := (hOdd.comp hN).congr (f₂ := fun l => dBL (P (2 * m l) : Measure PathSpace) (P (N l) : Measure PathSpace))
+      (fun l => by simp only [Function.comp_apply, hNm])
+    have heq := tendsto_nhds_unique (hQ r) (Lemma_2_2_b _ _ _ hEven hOdd')
+    rw [heq]
+    simp [renormPath]
+  · intro r
+    have hF : IsClosed {w : PathSpace | w 0 = 0} :=
+      isClosed_eq (continuous_eval_const 0) continuous_const
+    have hOne (N : ℕ) : (P N : Measure PathSpace) {w | w 0 = 0} = 1 := by
+      rw [← prob_compl_eq_zero_iff hF.measurableSet]
+      exact ae_iff.mp (hStart N)
+    have hLim := ProbabilityMeasure.limsup_measure_closed_le_of_tendsto (hQ r) hF
+    simp only [hOne, limsup_const] at hLim
+    have heq : (Q r : Measure PathSpace) {w | w 0 = 0} = 1 := le_antisymm prob_le_one hLim
+    rw [ae_iff]
+    exact (prob_compl_eq_zero_iff hF.measurableSet).mpr heq
+
+/-- The law-level form of Theorem C, with a compact family of laws and uniform endpoint
+third moments in place of exponential mixing. -/
+theorem pathHalvesIndependent_iff_brownian
+    (hCompact : IsCompact (closure (range P)))
+    (hStart : ∀ n, ∀ᵐ w ∂(P n : Measure PathSpace), w 0 = 0)
+    (hJStart : ∀ m, ∀ᵐ z ∂(J m : Measure (PathSpace × PathSpace)), z.2 0 = 0)
+    (hDouble : ∀ m ≥ 1, P (2 * m) = (J m).map concat)
+    (hOdd : Tendsto (fun n => dBL (P (2 * (n / 2)) : Measure PathSpace) (P n : Measure PathSpace)) atTop (𝓝 0))
+    (hThird : ∃ C : ℝ, ∀ n, Integrable (fun w : PathSpace => |w 1| ^ 3) (P n : Measure PathSpace) ∧
+      ∫ w, |w 1| ^ 3 ∂(P n : Measure PathSpace) ≤ C)
+    (hMean : ∀ n, ∫ w, w 1 ∂(P n : Measure PathSpace) = 0)
+    {v : ℝ} (hv : 0 ≤ v)
+    (hVar : Tendsto (fun n => ∫ w, (w 1) ^ 2 ∂(P n : Measure PathSpace)) atTop (𝓝 v)) :
+    PathHalvesIndependent P J ↔ ∃ Q : ProbabilityMeasure PathSpace,
+      IsBrownianLaw (Real.sqrt v) (Q : Measure PathSpace) ∧ Tendsto P atTop (𝓝 Q) := by
+  constructor
+  · intro hAI
+    obtain ⟨C, hC⟩ := hThird
+    have key (n : ℕ → ℕ) (hn : Tendsto n atTop atTop) :
+        ∃ φ : ℕ → ℕ, ∃ Q : ProbabilityMeasure PathSpace,
+          IsBrownianLaw (Real.sqrt v) (Q : Measure PathSpace) ∧
+          Tendsto (fun l => P (n (φ l))) atTop (𝓝 Q) := by
+      obtain ⟨φ, hφ, Q, hQ, hrec, h0⟩ := path_chain P J hCompact hStart hDouble hOdd hAI n hn
+      let ν (r : ℕ) := (Q r).map (fun w : PathSpace => w 1)
+      have hm (r : ℕ) : (ν r : Measure ℝ) ∈ Mset v ∧ ∫ x, |x| ^ 3 ∂(ν r : Measure ℝ) ≤ C := by
+        let N (l : ℕ) := n (φ l) / 2 ^ r
+        have hN : Tendsto N atTop atTop :=
+          fixed_tendsto_div_const (hn.comp hφ.tendsto_atTop) _ (by positivity)
+        have he (l : ℕ) : AEMeasurable (fun w : PathSpace => w 1) (P (N l) : Measure PathSpace) :=
+          ident_continuous_eval_one.measurable.aemeasurable
+        let laws (l : ℕ) := (P (N l)).map (fun w : PathSpace => w 1)
+        have hConv : Tendsto laws atTop (𝓝 (ν r)) :=
+          ((ProbabilityMeasure.continuous_map ident_continuous_eval_one).tendsto _).comp (hQ r)
+        have hCube : Continuous (fun x : ℝ => |x| ^ 3) := continuous_abs.pow 3
+        have hi l : Integrable (fun x : ℝ => |x| ^ 3) (laws l : Measure ℝ) := by
+          change Integrable _ ((P (N l) : Measure PathSpace).map (fun w => w 1))
+          rw [integrable_map_measure hCube.aestronglyMeasurable (he l)]
+          exact (hC _).1
+        have hB l : ∫ x, |x| ^ 3 ∂(laws l : Measure ℝ) ≤ C := by
+          change (∫ x, |x| ^ 3 ∂((P (N l) : Measure PathSpace).map (fun w => w 1))) ≤ C
+          rw [integral_map (he l) hCube.aestronglyMeasurable]
+          exact (hC _).2
+        obtain ⟨⟨hi', hB'⟩, hMom⟩ := CitedProofs.moments_of_tendsto_of_thirdMoment hConv C hi hB
+        refine ⟨⟨inferInstance, hi', ?_, ?_⟩, hB'⟩
+        · have h1 := hMom 1 (by decide) (by decide)
+          simp only [pow_one] at h1
+          refine tendsto_nhds_unique h1 (tendsto_const_nhds.congr ?_)
+          intro l
+          change 0 = ∫ x, x ∂((P (N l) : Measure PathSpace).map (fun w => w 1))
+          rw [integral_map (he l) (show Continuous (fun x : ℝ => x) from continuous_id).aestronglyMeasurable, hMean]
+        · refine tendsto_nhds_unique (hMom 2 (by decide) (by decide)) ((hVar.comp hN).congr ?_)
+          intro l
+          change (∫ w, (w 1) ^ 2 ∂(P (N l) : Measure PathSpace)) =
+            ∫ x, x ^ 2 ∂((P (N l) : Measure PathSpace).map (fun w => w 1))
+          rw [integral_map (he l) (continuous_pow 2).aestronglyMeasurable]
+      have hRecν (r : ℕ) : (ν r : Measure ℝ) = renorm (ν (r + 1) : Measure ℝ) := by
+        change ((Q r : Measure PathSpace).map (fun w => w 1)) =
+          renorm ((Q (r + 1) : Measure PathSpace).map (fun w => w 1))
+        rw [hrec r]
+        exact ident_endpoint_renorm _ (h0 _)
+      have hg (r : ℕ) : (Q r : Measure PathSpace).map (fun w => w 1) = gaussianReal 0 v.toNNReal :=
+        ident_gaussian_of_chain hv (fun r => (ν r : Measure ℝ)) (fun r => (hm r).1)
+          (fun r => (hm r).2) hRecν r
+      refine ⟨φ, Q 0, ?_, by simpa using hQ 0⟩
+      refine isBrownianLaw_of_dyadicIncrements (Real.sqrt_nonneg _) _ (h0 0) fun r => ?_
+      rw [Lemma_4_12 Q hrec h0 0 r, zero_add, hg r, gaussianReal_map_div_const]
+      congr 1
+      funext i
+      congr 1
+      · simp
+      · apply NNReal.eq
+        rw [NNReal.coe_div, NNReal.coe_mk, Real.coe_toNNReal _ hv, Real.coe_toNNReal _ (by positivity),
+          Real.sq_sqrt hv, Real.sq_sqrt (by positivity)]
+    obtain ⟨-, Q, hQB, -⟩ := key id tendsto_id
+    refine ⟨Q, hQB, Filter.tendsto_of_subseq_tendsto fun n hn => ?_⟩
+    obtain ⟨φ, R, hRB, hR⟩ := key n hn
+    have heq : R = Q := ProbabilityMeasure.toMeasure_injective (IsBrownianLaw.unique hRB hQB)
+    exact ⟨φ, heq ▸ hR⟩
+  · rintro ⟨Q, hQ, hconv⟩
+    have hSplit : Q.map splitPath = Q.prod Q := by
+      apply ProbabilityMeasure.toMeasure_injective
+      change (Q : Measure PathSpace).map splitPath = (Q : Measure PathSpace).prod Q
+      conv_lhs => rw [← brownian_renormPath (Real.sqrt_nonneg v) hQ]
+      exact map_concat_map_splitPath _
+        ((measurePreserving_snd (μ := (Q : Measure PathSpace)) (ν := (Q : Measure PathSpace))).quasiMeasurePreserving.ae
+          (ident_ae_zero_of_isBrownianLaw hQ))
+    have hdouble : Tendsto (fun m : ℕ => 2 * m) atTop atTop :=
+      tendsto_atTop_mono (fun m => show m ≤ 2 * m by omega) tendsto_id
+    have hJ : Tendsto J atTop (𝓝 (Q.prod Q)) := by
+      rw [← hSplit]
+      refine (((ProbabilityMeasure.continuous_map continuous_splitPath).tendsto Q).comp
+        (hconv.comp hdouble)).congr' ?_
+      filter_upwards [eventually_ge_atTop (1 : ℕ)] with m hm
+      apply ProbabilityMeasure.toMeasure_injective
+      change ((P (2 * m) : Measure PathSpace)).map splitPath = (J m : Measure (PathSpace × PathSpace))
+      rw [hDouble m hm]
+      exact map_concat_map_splitPath _ (hJStart m)
+    have hProd := (ProbabilityMeasure.continuous_prod.tendsto _).comp (hconv.prodMk_nhds hconv)
+    have hJdist := dBL_tendsto_zero_of_tendsto J (Q.prod Q) hJ
+    have hPdist := dBL_tendsto_zero_of_tendsto (fun m => (P m).prod (P m)) (Q.prod Q) hProd
+    refine squeeze_zero (fun _ => dBL_nonneg _ _) (fun m => ?_) (by simpa using hJdist.add hPdist)
+    exact (dBL_triangle (J m : Measure (PathSpace × PathSpace))
+      ((Q : Measure PathSpace).prod (Q : Measure PathSpace))
+      ((P m : Measure PathSpace).prod (P m : Measure PathSpace))).trans_eq
+      (congrArg (dBL (J m : Measure (PathSpace × PathSpace)) _ + ·) (dBL_comm _ _))
+
+end PathLawCriterion
 
 end RenormalisationCLT
